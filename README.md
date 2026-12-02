@@ -103,6 +103,9 @@ Datenmodell mit pgTAP.
 
 ## Deployment
 
+Die [Projektdokumentation ist live](https://danthp1.github.io/MeshNetwork/);
+das Supabase-Datenmodell und die Produktionskonfiguration sind deployt.
+
 Pull Requests führen alle Prüfungen ohne Produktionszugriff aus. Nach einem
 Merge nach `main` deployt die Release-Pipeline bei erfolgreichen Prüfungen
 Supabase-Migrationen, die Produktionskonfiguration und die Projektdokumentation

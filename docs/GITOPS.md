@@ -16,6 +16,10 @@ es wird weder ein zweites Projekt erstellt noch ein vorhandenes zurückgesetzt.
 
 ## Pipeline
 
+Der erste vollständige Release wurde erfolgreich ausgeführt: 10 Python-Tests,
+53 SQL-Tests, Paket-/Dokumentationsbuild, Supabase-Migrationen/-Konfiguration
+und Pages-Deployment.
+
 ```text
 Pull Request
   ├── Ruff + Python-Tests + Paket-Builds (Python 3.11 / 3.13)

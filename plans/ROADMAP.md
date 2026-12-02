@@ -1,6 +1,6 @@
 # Umsetzungsplan
 
-Status: Datenbankgrundlage vorbereitet; die Anwendung ist noch kein fertiger Planner.
+Status: Datenbankgrundlage und GitOps-Release sind live; die Anwendung ist noch kein fertiger Planner.
 Jeder Schritt liefert eine prüfbare, kleine Erweiterung.
 
 ## 0 — Projektgrundlage und Datenbank (aktueller Schritt)
@@ -10,9 +10,9 @@ Jeder Schritt liefert eine prüfbare, kleine Erweiterung.
 - [x] Supabase CLI initialisieren; PostGIS-Migration und private Storage-Regeln.
 - [x] pgTAP-Tests für Nutzerisolation und Datenintegrität schreiben.
 - [x] Lokale Migration und 53 SQL-Tests erfolgreich ausführen.
-- [ ] Neue Cloud-Instanz in bestätigter Free-Organisation anlegen und migrieren.
+- [x] Neues Nutzerprojekt in bestätigter Free-Organisation übernehmen und migrieren.
 - [x] CI/Release, geschützte Deployment-Environments und Pages-Dokumentationsbuild aufsetzen.
-- [ ] Ersten automatischen Release auf main erfolgreich durchführen.
+- [x] Ersten automatischen Release auf main erfolgreich durchführen (10 Python- und 53 SQL-Tests).
 
 Abnahme: Zwei Testnutzer sehen strikt getrennte Daten; Browser können keine
 berechneten Resultate oder fremden Dateien manipulieren.

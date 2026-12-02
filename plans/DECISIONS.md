@@ -32,8 +32,9 @@
    sich; kein stillschweigender Wechsel zu Meshtastic oder LoRaWAN.
 2. **Funkregion und Hardware:** Land/Subband, Gerät, Antenne, Firmware und Last.
 3. **Pilotgebiet:** Ort und Größe; verfügbare amtliche 3D-/DEM-Daten.
-4. **Supabase Cloud:** erster automatischer Migrations-/Konfigurationsrelease.
-   Das neue Nutzerprojekt in „Uni“ (Free bestätigt) wird statt einer weiteren Instanz verwendet.
+4. **Supabase Cloud:** erstes Datenmodell und Produktionskonfiguration sind deployt.
+   Offen bleibt die spätere OAuth-Provider-/Frontend-Einrichtung. Das neue
+   Nutzerprojekt in „Uni“ (Free bestätigt) wird statt einer weiteren Instanz verwendet.
 5. **Hosting:** Render-Account sowie akzeptierte Cold Starts/Gratislimits.
 
 Diese Entscheidungen müssen vor einer belastbaren Funkplanung getroffen werden;
