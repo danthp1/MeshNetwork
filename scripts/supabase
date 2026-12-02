@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Thin wrapper that runs Supabase CLI via npx, pinned to the version used when
+# this project was initialised. Add /opt/homebrew/bin to PATH so the npx that
+# ships with Homebrew Node is found even when the shell's PATH is minimal.
+set -euo pipefail
+
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+exec npx --yes supabase@3.5.0 "$@"

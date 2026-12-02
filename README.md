@@ -1,5 +1,26 @@
 # MeshNetwork
 
+**Planungs- und Forschungsprojekt für LoRaMesh-Verbindungen zwischen Gebäuden**
+auf Basis von OSM-Gebäudedaten, ergänzenden 3D-/Geländedaten und erklärbaren
+Funk-/Graphmodellen. Supabase übernimmt künftig Login und persistente Projektdaten;
+das geplante Frontend wird statisch auf GitHub Pages gehostet.
+
+## Projektinformationen
+
+- [Zweck und MVP](docs/PROJECT.md)
+- [Architektur und Struktur](docs/ARCHITECTURE.md)
+- [LoRaMesh und Planungsalgorithmus](docs/LORA_MESH.md)
+- [Datenmodell](docs/DATA_MODEL.md) und [Login/Sicherheit](docs/AUTH.md)
+- [Kostenloses Hosting](docs/DEPLOYMENT.md)
+- [Umsetzungsplan](plans/ROADMAP.md) und [Entscheidungen](plans/DECISIONS.md)
+- [Supabase starten und Cloud-Projekt anlegen](supabase/README.md)
+
+Vorhanden: Python-Grundgerüst, Projektdokumentation und Supabase-Migration mit
+RLS-/Schema-Tests. Noch nicht vorhanden: OSM-Importer, Planner, API und Frontend.
+Die genaue LoRaMesh-Implementierung/Version ist noch zu bestätigen.
+
+## Python-Workspace
+
 Python-Monorepo mit einem [uv-Workspace](https://docs.astral.sh/uv/concepts/projects/workspaces/).
 Alle Anwendungen und Bibliotheken teilen sich eine virtuelle Umgebung und eine
 versionierte `uv.lock`.
@@ -12,6 +33,10 @@ MeshNetwork/
 │   └── meshnetwork-cli/       # CLI; nutzt meshnetwork-core aus dem Workspace
 ├── packages/
 │   └── meshnetwork-core/      # Gemeinsam genutzte Python-Bibliothek
+├── docs/                     # Zweck, Architektur, Funkmodell, Auth und Hosting
+├── plans/                    # Roadmap und Entscheidungen
+├── supabase/                 # Konfiguration, SQL-Migrationen und RLS-Tests
+├── scripts/supabase          # Versionierte Supabase CLI
 ├── .github/workflows/ci.yml  # Formatierung, Linting, Tests und Paket-Builds
 ├── pyproject.toml            # Workspace und gemeinsame Entwicklungstools
 └── uv.lock                   # Gemeinsamer Lockfile
@@ -72,3 +97,5 @@ uv add --dev <tool>
 
 `uv.lock` wird nach Abhängigkeitsänderungen mit eingecheckt. GitHub Actions prüft
 Formatierung, Linting, Tests und Builds auf Python 3.11 und 3.13 mit dem Lockfile.
+Ein zusätzlicher Job startet eine isolierte Supabase-Datenbank und prüft das
+Datenmodell mit pgTAP.

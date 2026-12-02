@@ -33,3 +33,17 @@ jobs:
         run: uv run --locked --all-packages pytest
       - name: Build packages
         run: uv build --all-packages
+
+  database:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Start isolated Supabase stack and apply migrations
+        run: ./scripts/supabase start
+      - name: Test schema and row-level security
+        run: ./scripts/supabase test db
+      - name: Check database functions
+        run: ./scripts/supabase db lint --schema public,private --level error --fail-on error
+      - name: Stop local stack
+        if: always()
+        run: ./scripts/supabase stop

@@ -22,3 +22,10 @@ dist/
 .idea/
 .vscode/
 .DS_Store
+
+# Generated project analysis and Supabase local state
+graphify-out/
+supabase/*.bak
+supabase/.temp/
+supabase/.branches/
+supabase/.env
