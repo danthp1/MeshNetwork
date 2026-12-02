@@ -1,9 +1,8 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
   pull_request:
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -17,6 +16,8 @@ jobs:
         python-version: ["3.11", "3.13"]
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
       - name: Install uv and Python
         uses: astral-sh/setup-uv@v10.4.1
         with:
@@ -29,6 +30,10 @@ jobs:
         run: uv run --locked --all-packages ruff format --check .
       - name: Lint
         run: uv run --locked --all-packages ruff check .
+      - name: Validate GitOps target and immutable migration history
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: uv run --locked --all-packages python scripts/check_gitops.py --base "$BASE_SHA"
       - name: Test
         run: uv run --locked --all-packages pytest
       - name: Build packages
@@ -36,6 +41,7 @@ jobs:
 
   database:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Start isolated Supabase stack and apply migrations
@@ -47,3 +53,19 @@ jobs:
       - name: Stop local stack
         if: always()
         run: ./scripts/supabase stop
+
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.1
+        with:
+          version: "0.9.18"
+          python-version: "3.13"
+          enable-cache: true
+      - name: Build static project documentation
+        run: uv run --locked --group docs python scripts/build_docs.py
+      - name: Upload tested Pages artifact
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: site

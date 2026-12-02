@@ -29,3 +29,5 @@ supabase/*.bak
 supabase/.temp/
 supabase/.branches/
 supabase/.env
+.build/
+site/

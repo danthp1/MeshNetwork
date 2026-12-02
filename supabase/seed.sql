@@ -1,0 +1,2 @@
+-- No shared demo users, passwords, or project data.
+-- Isolated fixtures are created transactionally in supabase/tests/.

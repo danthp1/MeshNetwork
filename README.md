@@ -12,6 +12,7 @@ das geplante Frontend wird statisch auf GitHub Pages gehostet.
 - [LoRaMesh und Planungsalgorithmus](docs/LORA_MESH.md)
 - [Datenmodell](docs/DATA_MODEL.md) und [Login/Sicherheit](docs/AUTH.md)
 - [Kostenloses Hosting](docs/DEPLOYMENT.md)
+- [GitOps: main → Supabase → GitHub Pages](docs/GITOPS.md)
 - [Umsetzungsplan](plans/ROADMAP.md) und [Entscheidungen](plans/DECISIONS.md)
 - [Supabase starten und Cloud-Projekt anlegen](supabase/README.md)
 
@@ -99,3 +100,16 @@ uv add --dev <tool>
 Formatierung, Linting, Tests und Builds auf Python 3.11 und 3.13 mit dem Lockfile.
 Ein zusätzlicher Job startet eine isolierte Supabase-Datenbank und prüft das
 Datenmodell mit pgTAP.
+
+## Deployment
+
+Pull Requests führen alle Prüfungen ohne Produktionszugriff aus. Nach einem
+Merge nach `main` deployt die Release-Pipeline bei erfolgreichen Prüfungen
+Supabase-Migrationen, die Produktionskonfiguration und die Projektdokumentation
+auf GitHub Pages. Das Karten-/Login-Frontend und die Python-API sind noch geplant.
+
+Dokumentationsbuild lokal:
+
+```bash
+uv run --locked --group docs python scripts/build_docs.py
+```

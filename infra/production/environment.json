@@ -1,0 +1,13 @@
+{
+  "name": "production",
+  "supabase": {
+    "project_ref": "ovybozhraazgetqdmezz",
+    "project_name": "MeshNetwork",
+    "organization_id": "wsvyatqdzginermiifem",
+    "region": "eu-west-1"
+  },
+  "pages": {
+    "url": "https://danthp1.github.io/MeshNetwork/",
+    "target": "project-documentation"
+  }
+}
