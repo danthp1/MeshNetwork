@@ -1,0 +1,16 @@
+[project]
+name = "meshnetwork-cli"
+version = "0.1.0"
+description = "Command-line entry point for MeshNetwork"
+requires-python = ">=3.11"
+dependencies = ["meshnetwork-core"]
+
+[project.scripts]
+meshnetwork = "meshnetwork_cli.main:main"
+
+[tool.uv.sources]
+meshnetwork-core = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.9.18,<0.10.0"]
+build-backend = "uv_build"

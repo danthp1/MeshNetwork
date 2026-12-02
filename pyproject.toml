@@ -1,0 +1,33 @@
+[project]
+name = "meshnetwork"
+version = "0.1.0"
+description = "MeshNetwork Python monorepo"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<10",
+    "ruff>=0.14,<1",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["apps/*", "packages/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["apps/meshnetwork-cli/tests", "packages/meshnetwork-core/tests"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["meshnetwork_cli", "meshnetwork_core"]
