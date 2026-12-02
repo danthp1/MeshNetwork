@@ -27,9 +27,9 @@ Build-Variablen: Supabase-URL, Publishable Key und öffentliche API-URL.
 Alles im Frontend-Build ist öffentlich; keine Secret- oder Service-Role-Variable
 in diesen Job geben. HashRouter und PKCE-Rücksprung siehe [AUTH.md](AUTH.md).
 
-Die GitOps-Pipeline veröffentlicht zunächst die Projektdokumentation. Das
-Karten-/Login-Frontend existiert noch nicht und wird später explizit als
-Build-Ziel ergänzt. Ablauf und Produktionskonfiguration: [GITOPS.md](GITOPS.md).
+Die GitOps-Pipeline veröffentlicht die React-App (Login, Szenarienliste, Details)
+und die Projektdokumentation unter `/docs/`. Die OSM-Karte und der Planner folgen.
+Ablauf und Produktionskonfiguration: [GITOPS.md](GITOPS.md).
 
 ## Supabase Free
 

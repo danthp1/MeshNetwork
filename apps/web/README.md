@@ -1,0 +1,54 @@
+# MeshNetwork frontend
+
+Vite + React + TypeScript, shadcn/ui (Radix), Lucide and Redux Toolkit.
+Minimal black UI with Inter and a restrained lavender accent. Design decisions:
+[`../../DESIGN.md`](../../DESIGN.md).
+
+## Start
+
+```bash
+cd apps/web
+npm ci
+cp .env.example .env.local
+# Set the URL and browser-safe Publishable Key in .env.local.
+npm run dev
+```
+
+Open `http://localhost:5173/MeshNetwork/`. GitHub Pages uses the same base path.
+Only `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` enter the browser.
+Never place an API secret, database password or CLI token in `VITE_*` variables.
+
+## First workflow
+
+- Sign in with an **application user** (not your Supabase dashboard account or DB password).
+- Registration requires confirming the email; production email delivery depends
+  on Supabase's SMTP configuration/limits.
+- Click “Beispielprojekt anlegen” once to create three private synthetic scenarios.
+- Open a scenario, inspect its sites/radio profile, and optionally export JSON.
+- A public `/#/demo` preview is separate from authenticated project data.
+- Sketches and example values are not OSM data or calculated radio predictions.
+
+The global Redux store holds workspace data and UI selection. Redux DevTools
+are enabled in all builds; auth summaries are sanitized, and passwords/access/
+refresh tokens never enter Redux actions or state. Supabase owns session storage.
+Logout/account changes clear private workspace data and ignore stale responses.
+
+## Checks
+
+```bash
+npm run lint
+npm run format:check
+npm run test
+npm run test:e2e
+npm run build
+```
+
+For real login tests against an already running, migrated **local** Supabase:
+
+```bash
+E2E_SUPABASE_LOCAL=1 npm run test:e2e
+```
+
+These tests create and remove temporary local users only, never cloud users.
+CI verifies desktop/mobile navigation and real login/scenario persistence. The
+main release builds this app and publishes documentation alongside it at `/docs/`.

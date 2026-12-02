@@ -18,6 +18,7 @@ package = false
 
 [tool.uv.workspace]
 members = ["apps/*", "packages/*"]
+exclude = ["apps/web"]
 
 [tool.pytest.ini_options]
 testpaths = ["apps/meshnetwork-cli/tests", "packages/meshnetwork-core/tests", "tests"]

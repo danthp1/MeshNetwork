@@ -14,6 +14,7 @@ nav:
   - LoRaMesh: docs/LORA_MESH.md
   - Datenmodell: docs/DATA_MODEL.md
   - Login und Sicherheit: docs/AUTH.md
+  - Frontend: docs/FRONTEND.md
   - Hosting: docs/DEPLOYMENT.md
   - GitOps: docs/GITOPS.md
   - Roadmap: plans/ROADMAP.md

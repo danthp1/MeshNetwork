@@ -29,12 +29,16 @@ Parametern. Keine erfundenen Protokollparameter oder Universal-Funkprofile.
 
 ## 2 — Frontend und Anmeldung
 
-- [ ] `apps/web` als separates Node-Projekt anlegen und aus uv ausschließen.
-- [ ] React/Vite/TypeScript, HashRouter und Supabase-Client mit PKCE.
+- [x] `apps/web` als separates Node-Projekt anlegen und aus uv ausschließen.
+- [x] React/Vite/TypeScript, HashRouter und Supabase-Client mit PKCE.
+- [x] Redux Toolkit mit DevTools; keine Tokens/Passwörter im Store.
+- [x] Minimale shadcn-/Lucide-UI mit E-Mail-Login, Szenarienliste und Details.
+- [x] Private, ausdrücklich synthetische Beispielprojekte per RPC.
 - [ ] GitHub OAuth, Session-Wiederherstellung und Logout.
 - [ ] Private Projektliste und Szenario-/Standortformulare.
-- [ ] Tests für unauthentifizierte und fremde Projektzugriffe.
-- [ ] Statischen Pages-Build und Deployment einrichten.
+- [x] Tests für unauthentifizierte und fremde Projektzugriffe.
+- [x] Desktop-/Mobiltests für reales lokales Login und Szenariodetails.
+- [x] Statischen App-/Dokumentationsbuild und Pages-Deployment einrichten.
 
 Abnahme: Login/Logout funktionieren unter `/MeshNetwork/`; Reload und OAuth-
 Rücksprung führen nicht auf Pages-404-Seiten. Keine Secrets im Browserbundle.

@@ -21,7 +21,7 @@ Das Frontend spricht andere Dienste über HTTPS an.
 apps/
   meshnetwork-cli/          vorhanden: Python-CLI
   meshnetwork-api/          geplant: FastAPI, JWT-Prüfung, Import und Berechnung
-  web/                     geplant: React + TypeScript + Vite + MapLibre
+  web/                     vorhanden: React/Vite, Redux, Login und Szenariodetails
 packages/
   meshnetwork-core/         vorhanden: gemeinsame Python-Basis
   meshnetwork-geodata/      geplant: OSM/3D/DEM-Normalisierung und CRS

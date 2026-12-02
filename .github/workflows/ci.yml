@@ -50,12 +50,24 @@ jobs:
         run: ./scripts/supabase test db
       - name: Check database functions
         run: ./scripts/supabase db lint --schema public,private --level error --fail-on error
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "24"
+      - name: Test actual login and scenario reads against isolated Supabase
+        working-directory: apps/web
+        env:
+          E2E_SUPABASE_LOCAL: "1"
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm run test:e2e
       - name: Stop local stack
         if: always()
         run: ./scripts/supabase stop
 
   site:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: astral-sh/setup-uv@v10.4.1
@@ -63,8 +75,36 @@ jobs:
           version: "0.9.18"
           python-version: "3.13"
           enable-cache: true
-      - name: Build static project documentation
-        run: uv run --locked --group docs python scripts/build_docs.py
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install frontend
+        run: npm ci --prefix apps/web
+      - name: Lint and test frontend
+        run: |
+          npm run lint --prefix apps/web
+          npm run format:check --prefix apps/web
+          npm run test --prefix apps/web
+      - name: Install browser for UI tests
+        working-directory: apps/web
+        run: npx playwright install --with-deps chromium
+      - name: Test login guard and scenario navigation
+        working-directory: apps/web
+        run: npm run test:e2e
+      - name: Build Vite application
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            test -n "$VITE_SUPABASE_URL"
+            test -n "$VITE_SUPABASE_PUBLISHABLE_KEY"
+          fi
+          npm run build --prefix apps/web
+      - name: Combine application and documentation
+        run: uv run --locked --group docs python scripts/build_site.py
       - name: Upload tested Pages artifact
         uses: actions/upload-pages-artifact@v5.0.0
         with:

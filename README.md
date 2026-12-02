@@ -16,8 +16,9 @@ das geplante Frontend wird statisch auf GitHub Pages gehostet.
 - [Umsetzungsplan](plans/ROADMAP.md) und [Entscheidungen](plans/DECISIONS.md)
 - [Supabase starten und Cloud-Projekt anlegen](supabase/README.md)
 
-Vorhanden: Python-Grundgerüst, Projektdokumentation und Supabase-Migration mit
-RLS-/Schema-Tests. Noch nicht vorhanden: OSM-Importer, Planner, API und Frontend.
+Vorhanden: Python-Grundgerüst, Projektdokumentation, Supabase-Datenmodell und
+React-Frontend mit Anmeldung, Szenarienliste und Detailansicht.
+Noch nicht vorhanden: OSM-Importer, Planner und Python-API.
 Die genaue LoRaMesh-Implementierung/Version ist noch zu bestätigen.
 
 ## Python-Workspace
@@ -103,13 +104,14 @@ Datenmodell mit pgTAP.
 
 ## Deployment
 
-Die [Projektdokumentation ist live](https://danthp1.github.io/MeshNetwork/);
+Die [App](https://danthp1.github.io/MeshNetwork/) und
+[Projektdokumentation](https://danthp1.github.io/MeshNetwork/docs/) werden gemeinsam veröffentlicht;
 das Supabase-Datenmodell und die Produktionskonfiguration sind deployt.
 
 Pull Requests führen alle Prüfungen ohne Produktionszugriff aus. Nach einem
 Merge nach `main` deployt die Release-Pipeline bei erfolgreichen Prüfungen
-Supabase-Migrationen, die Produktionskonfiguration und die Projektdokumentation
-auf GitHub Pages. Das Karten-/Login-Frontend und die Python-API sind noch geplant.
+Supabase-Migrationen, die Produktionskonfiguration und die React-App mit
+Dokumentation auf GitHub Pages. OSM-Import und Python-API sind noch geplant.
 
 Dokumentationsbuild lokal:
 

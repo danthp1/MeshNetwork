@@ -3,7 +3,7 @@
 ## Login-Plan
 
 - Supabase Auth verwaltet Nutzer, Sessions und Passwörter.
-- Login zuerst über **GitHub OAuth**: vermeidet für einen kostenlosen MVP die
+- Später optional **GitHub OAuth**: vermeidet für einen kostenlosen MVP die
   Einschränkungen des Supabase-Standard-Mailversands.
 - Optional E-Mail/Passwort mit E-Mail-Bestätigung, Passwort-Reset und geeignetem
   SMTP-Anbieter. Der Standard-Maildienst ist kein allgemeiner Produktions-Maildienst.
@@ -11,8 +11,10 @@
 - Ein Datenbanktrigger erzeugt `profiles`; Rollen werden nicht aus frei
   veränderbaren `raw_user_meta_data` übernommen.
 
-Der Auth-Dienst ist lokal konfiguriert. Login-Seiten, OAuth-Anwendung und die
-Cloud-Provider-Konfiguration sind noch nicht implementiert bzw. eingerichtet.
+Der Auth-Dienst und das E-Mail-/Passwort-Frontend sind eingerichtet.
+GitHub OAuth und ein produktionsgeeigneter Mailanbieter bleiben offen.
+Anmeldung, Session-Wiederherstellung und Logout wurden gegen eine lokale
+Supabase-Instanz auf Desktop und Mobil getestet.
 
 ## GitHub Pages und Rücksprung-URLs
 

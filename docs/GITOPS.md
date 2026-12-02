@@ -91,14 +91,13 @@ aber keine Produktionsjobs starten.
 
 ## Pages heute und später
 
-Heute wird die Projektdokumentation auf
-`https://danthp1.github.io/MeshNetwork/` veröffentlicht. Der Builder kopiert
+Heute wird die React-App auf `https://danthp1.github.io/MeshNetwork/` und die
+Projektdokumentation unter `/MeshNetwork/docs/` veröffentlicht. Der Builder kopiert
 nur Markdown aus freigegebenen Pfaden, nicht `.env`, Supabase-Zustand oder lokale
-Artefakte. Die eigentliche Karte, Login-Oberfläche und der Planner existieren
-noch nicht.
+Artefakte. Login, Szenarienliste und Details sind implementiert. OSM-Karte und
+Planner existieren noch nicht.
 
-Beim Aufbau von `apps/web` wird das Build-Artefakt explizit auf den getesteten
-Vite-Build umgestellt; die Dokumentation kann dann unter `/docs/` eingebunden
-werden. Es wird nicht anhand zufällig vorhandener Dateien automatisch zwischen
+Das Build-Artefakt besteht explizit aus dem getesteten Vite-Build und der
+Dokumentation unter `/docs/`. Es wird nicht anhand zufällig vorhandener Dateien automatisch zwischen
 Dokumentation und App gewechselt. Das Python-Backend benötigt weiterhin einen
 separaten Host; GitHub Pages startet keinen Serverprozess.
