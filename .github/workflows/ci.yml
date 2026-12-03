@@ -103,8 +103,10 @@ jobs:
             test -n "$VITE_SUPABASE_PUBLISHABLE_KEY"
           fi
           npm run build --prefix apps/web
-      - name: Combine application and documentation
+      - name: Combine application and Zensical documentation
         run: uv run --locked --group docs python scripts/build_site.py
+      - name: Check documentation search, themes and Pages paths
+        run: uv run --locked --group docs python scripts/check_docs.py
       - name: Upload tested Pages artifact
         uses: actions/upload-pages-artifact@v5.0.0
         with:

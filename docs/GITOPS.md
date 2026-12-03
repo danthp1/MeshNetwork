@@ -9,6 +9,7 @@
   nicht deklarierte Cloud-Einstellungen bleiben unverändert.
 - `.github/workflows/ci.yml`: wiederverwendbare Qualitätsprüfungen.
 - `.github/workflows/release.yml`: Release bei Push/Merge auf `main`.
+- `zensical.toml`: moderner Dokumentationsrenderer, Navigation und Strict-Build.
 
 Zielprojekt: `MeshNetwork`, Ref `ovybozhraazgetqdmezz`, Organisation „Uni“,
 Region `eu-west-1`. Das bereits vom Nutzer angelegte Projekt wird verwendet;
@@ -26,7 +27,7 @@ Pull Request
   ├── GitOps-Ziel und unveränderliche Migrationshistorie prüfen
   ├── isolierte lokale Supabase: Migrationen + 79 pgTAP-Tests + DB-Lint
   ├── Frontend: Zustand, Desktop-/Mobilablauf und Bewegungseinstellungen prüfen
-  └── statische Dokumentation streng bauen
+  └── Zensical-Dokumentation im Strict-Modus bauen
        kein Produktionszugriff
 
 Merge / Push auf main

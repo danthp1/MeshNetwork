@@ -1,0 +1,69 @@
+[project]
+site_name = "MeshNetwork"
+site_description = "LoRaMesh-Netzplanung zwischen Gebäuden: Projekt, Architektur und Entwicklung."
+site_url = "https://danthp1.github.io/MeshNetwork/docs/"
+repo_url = "https://github.com/danthp1/MeshNetwork"
+edit_uri = ""
+docs_dir = ".build/docs"
+site_dir = "site/docs"
+strict = true
+use_directory_urls = true
+extra_css = ["docs/stylesheets/zensical.css"]
+nav = [
+    { "Übersicht" = "index.md" },
+    { "Projekt" = [
+        { "Zweck und MVP" = "docs/PROJECT.md" },
+        { "Architektur" = "docs/ARCHITECTURE.md" },
+        { "LoRaMesh" = "docs/LORA_MESH.md" },
+    ] },
+    { "Anwendung" = [
+        { "Frontend" = "docs/FRONTEND.md" },
+        { "Login und Sicherheit" = "docs/AUTH.md" },
+    ] },
+    { "Entwicklung" = [
+        { "Datenmodell" = "docs/DATA_MODEL.md" },
+        { "Supabase" = "supabase/README.md" },
+        { "GitOps" = "docs/GITOPS.md" },
+        { "Hosting" = "docs/DEPLOYMENT.md" },
+        { "Dokumentation pflegen" = "docs/DOCUMENTATION.md" },
+    ] },
+    { "Planung" = [
+        { "Roadmap" = "plans/ROADMAP.md" },
+        { "Entscheidungen" = "plans/DECISIONS.md" },
+    ] },
+    { "App öffnen" = "https://danthp1.github.io/MeshNetwork/" },
+]
+
+[project.theme]
+variant = "modern"
+language = "de"
+font = false
+features = [
+    "navigation.instant",
+    "navigation.instant.progress",
+    "navigation.sections",
+    "navigation.path",
+    "navigation.top",
+    "toc.follow",
+    "content.code.copy",
+]
+
+[project.theme.icon]
+logo = "lucide/network"
+repo = "simple/github"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun"
+toggle.name = "Zum dunklen Modus wechseln"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/moon"
+toggle.name = "Zum hellen Modus wechseln"

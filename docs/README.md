@@ -13,6 +13,7 @@ nicht automatisch bereits implementiert.
 | [FRONTEND.md](FRONTEND.md) | Login, Szenarien, shadcn Sidebar, Zustand und Preferences |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | GitHub Pages und kostenlose Backend-Optionen |
 | [GITOPS.md](GITOPS.md) | Automatischer Release nach erfolgreichem Merge auf main |
+| [DOCUMENTATION.md](DOCUMENTATION.md) | Zensical bauen, Inhalte pflegen und veröffentlichen |
 | [../plans/ROADMAP.md](../plans/ROADMAP.md) | Umsetzungsschritte mit Abnahmekriterien |
 | [../plans/DECISIONS.md](../plans/DECISIONS.md) | Entscheidungen und offene Fragen |
 

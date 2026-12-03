@@ -2,8 +2,8 @@
 
 **Planungs- und Forschungsprojekt für LoRaMesh-Verbindungen zwischen Gebäuden**
 auf Basis von OSM-Gebäudedaten, ergänzenden 3D-/Geländedaten und erklärbaren
-Funk-/Graphmodellen. Supabase übernimmt künftig Login und persistente Projektdaten;
-das geplante Frontend wird statisch auf GitHub Pages gehostet.
+Funk-/Graphmodellen. Supabase übernimmt Login und persistente Projektdaten;
+das React-Frontend wird statisch auf GitHub Pages gehostet.
 
 ## Projektinformationen
 
@@ -32,7 +32,8 @@ versionierte `uv.lock`.
 ```text
 MeshNetwork/
 ├── apps/
-│   └── meshnetwork-cli/       # CLI; nutzt meshnetwork-core aus dem Workspace
+│   ├── meshnetwork-cli/       # CLI; nutzt meshnetwork-core aus dem Workspace
+│   └── web/                   # React/Vite-App, shadcn und Account-Einstellungen
 ├── packages/
 │   └── meshnetwork-core/      # Gemeinsam genutzte Python-Bibliothek
 ├── docs/                     # Zweck, Architektur, Funkmodell, Auth und Hosting
@@ -41,6 +42,7 @@ MeshNetwork/
 ├── scripts/supabase          # Versionierte Supabase CLI
 ├── .github/workflows/ci.yml  # Formatierung, Linting, Tests und Paket-Builds
 ├── pyproject.toml            # Workspace und gemeinsame Entwicklungstools
+├── zensical.toml             # Moderne Dokumentationsoberfläche
 └── uv.lock                   # Gemeinsamer Lockfile
 ```
 
@@ -114,6 +116,10 @@ Supabase-Migrationen, die Produktionskonfiguration und die React-App mit
 Dokumentation auf GitHub Pages. OSM-Import und Python-API sind noch geplant.
 
 Dokumentationsbuild lokal:
+
+Die Dokumentation nutzt [Zensical](https://zensical.org/) mit moderner Oberfläche,
+Suche und Hell/Dunkel. Konfiguration: `zensical.toml`; Anleitung:
+[Dokumentation pflegen](docs/DOCUMENTATION.md).
 
 ```bash
 uv run --locked --group docs python scripts/build_docs.py

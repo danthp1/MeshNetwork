@@ -65,3 +65,59 @@ def test_docs_symlinks_are_rejected(tmp_path: Path) -> None:
     (source / "docs/leak.md").symlink_to(secret)
     with pytest.raises(ValueError, match="symlink"):
         load_script("build_docs").stage_docs(source, tmp_path / "staged")
+
+
+def test_docs_stage_only_public_assets(tmp_path: Path) -> None:
+    source = tmp_path / "source"
+    for directory in (
+        "docs/assets/fonts",
+        "docs/assets/.private",
+        "docs/stylesheets",
+        "plans",
+        "supabase",
+    ):
+        (source / directory).mkdir(parents=True)
+    (source / "README.md").write_text("# Project")
+    (source / "supabase/README.md").write_text("# Supabase")
+    (source / "docs/assets/fonts/test.woff2").write_bytes(b"public-font")
+    (source / "docs/stylesheets/theme.css").write_text("body { color: black; }")
+    (source / "docs/assets/.private/leak.css").write_text("private")
+    (source / "docs/assets/credentials.env").write_text("SECRET=private")
+    (source / "docs/.internal.md").write_text("private")
+    staged = tmp_path / "staged"
+    load_script("build_docs").stage_docs(source, staged)
+    assert (staged / "docs/assets/fonts/test.woff2").exists()
+    assert (staged / "docs/stylesheets/theme.css").exists()
+    assert not (staged / "docs/assets/.private").exists()
+    assert not list(staged.rglob("*.env"))
+    assert not (staged / "docs/.internal.md").exists()
+
+
+def test_zensical_config_keeps_build_paths_isolated(tmp_path: Path) -> None:
+    source = tmp_path / "source"
+    source.mkdir()
+    text = (
+        '[project]\nsite_name = "Test"\ndocs_dir = "old"\nsite_dir = "old-site"\n'
+        '[project.theme]\nvariant = "modern"\n'
+    )
+    (source / "zensical.toml").write_text(text)
+    isolated = tmp_path / "build"
+    config = load_script("build_docs").prepare_build_config(
+        source,
+        isolated,
+        isolated / "content",
+        isolated / "site",
+        "https://example.com/docs/",
+    )
+    assert config["project"]["docs_dir"] == "content"
+    assert config["project"]["site_dir"] == "site"
+    assert config["project"]["theme"]["variant"] == "modern"
+    assert (source / "zensical.toml").read_text() == text
+    with pytest.raises(ValueError, match="isolated"):
+        load_script("build_docs").prepare_build_config(
+            source,
+            isolated,
+            isolated / "content",
+            tmp_path / "outside",
+            "https://example.com/docs/",
+        )
