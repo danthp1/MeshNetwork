@@ -1,6 +1,25 @@
 /* Product UI: quiet surfaces, compact typography, one task at a time. */
-.intro-action:has(a) { display: none; }
-.workspace-toolbar > svg:first-of-type { display: none; }
+.auth-page {
+    position: relative;
+    isolation: isolate;
+}
+.auth-page > .public-header,
+.auth-page > .auth-grid {
+    position: relative;
+    z-index: 1;
+}
+.auth-page > .public-header {
+    margin: 0 auto;
+}
+.auth-page > .auth-grid {
+    margin: auto;
+}
+.intro-action:has(a) {
+    display: none;
+}
+.workspace-toolbar > svg:first-of-type {
+    display: none;
+}
 .public-header {
     height: 60px;
     border-bottom: 0;

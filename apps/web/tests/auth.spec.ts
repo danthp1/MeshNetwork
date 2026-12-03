@@ -31,6 +31,7 @@ test("real local login, private examples, detail reload and logout", async ({
     const user = await created.json();
     try {
         await page.goto("#/login");
+        await expect(page.locator(".mesh-glyph-art")).toBeVisible();
         await page.getByLabel("E-Mail-Adresse").fill(email);
         await page.getByLabel("Passwort", { exact: true }).fill(password);
         await page.getByRole("button", { name: "Zum Workspace" }).click();
@@ -39,6 +40,7 @@ test("real local login, private examples, detail reload and logout", async ({
                 name: "Ein freier Platz für deinen ersten Plan.",
             }),
         ).toBeVisible();
+        await expect(page.locator(".mesh-glyph-art")).toHaveCount(0);
         await page
             .getByRole("button", { name: "Beispielprojekt anlegen" })
             .click();

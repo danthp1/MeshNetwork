@@ -5,9 +5,11 @@ Die aktuelle UI ist bewusst minimal: Anmeldung, kompakte Szenarienliste und
 Detailansicht mit Standorten und Funkprofil. Keine Marketing-Hero-Flächen oder
 dekorativen Statistik-/Karten-Kacheln.
 
-Art Direction: Nur Login/Registrierung darf einen dezenten, statischen
-Lo-Fi-Glyph-Hintergrund verwenden. Der Workspace bleibt ohne Illustration;
-das Artwork stellt keine realen Netzdaten dar.
+Art Direction: Nur Login/Registrierung verwendet einen dezenten Lo-Fi-Glyph-
+Hintergrund mit langsamer CSS-Rotation. Der Workspace bleibt ohne Hintergrundbild.
+Szenario-Skizzen nutzen dieselbe Pixel-Palette mit einfachen, statischen Quadraten;
+ohne Satelliten oder Rotation. Die Bewegung des Auth-Artworks stellt keinen
+Funkverkehr dar und lässt sich pausieren; „Bewegung reduzieren“ deaktiviert sie.
 
 ## Anmeldung und eigene Szenarien
 

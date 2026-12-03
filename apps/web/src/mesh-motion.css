@@ -1,0 +1,26 @@
+:root {
+    --mesh-auth-orbit-duration: 96s;
+}
+
+[data-motion="off"] .mesh-glyph-art__canvas {
+    animation-play-state: paused;
+}
+
+.sketch-node.interactive:focus .mesh-node-frame {
+    stroke: #a7b1ff;
+    stroke-width: 3;
+}
+.auth-page .motion-toggle {
+    margin-left: auto;
+    margin-right: 12px;
+    color: #9696a2;
+}
+.map-legend i {
+    border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mesh-glyph-art__canvas {
+        animation: none !important;
+    }
+}

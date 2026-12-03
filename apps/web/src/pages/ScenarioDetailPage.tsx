@@ -176,8 +176,8 @@ export function ScenarioDetailPage() {
                                         <i /> Relaiskandidat
                                     </span>
                                     <span className="sketch-disclaimer">
-                                        Verbindungslinien sind illustrativ,
-                                        nicht berechnet.
+                                        Verbindungen sind illustrativ, nicht
+                                        berechnet.
                                     </span>
                                 </div>
                             </Card>

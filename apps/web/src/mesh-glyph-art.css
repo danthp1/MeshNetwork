@@ -1,0 +1,77 @@
+/* Decorative artwork only. No application controls are styled here. */
+.mesh-glyph-art {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    background: #000;
+    contain: paint;
+}
+
+.mesh-glyph-art__canvas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: clamp(880px, 104vw, 1240px);
+    height: auto;
+    max-width: none;
+    transform: translate(-50%, -50%);
+    transform-origin: 50% 50%;
+    opacity: var(--mesh-glyph-opacity, 0.68);
+    animation: mesh-auth-orbit var(--mesh-auth-orbit-duration) linear infinite;
+}
+
+@keyframes mesh-auth-orbit {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* The veil is opaque even when artwork opacity is customized. */
+.mesh-glyph-art::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background:
+        linear-gradient(#000 0%, transparent 17%, transparent 81%, #000 100%),
+        radial-gradient(
+            ellipse 340px 410px at 50% 48%,
+            #000 0%,
+            #000 49%,
+            rgb(0 0 0 / 0.78) 65%,
+            rgb(0 0 0 / 0.3) 81%,
+            transparent 100%
+        );
+}
+
+@media (max-width: 640px) {
+    .mesh-glyph-art__canvas {
+        width: 880px;
+        opacity: var(--mesh-glyph-opacity, 0.48);
+    }
+
+    .mesh-glyph-art::after {
+        background:
+            linear-gradient(#000, transparent 24%, transparent 78%, #000),
+            radial-gradient(
+                ellipse 270px 430px at 50% 46%,
+                #000 0%,
+                #000 56%,
+                rgb(0 0 0 / 0.8) 79%,
+                transparent 100%
+            );
+    }
+}
+
+/* Standalone fallback; the shared motion stylesheet also enforces this. */
+@media (prefers-reduced-motion: reduce) {
+    .mesh-glyph-art__canvas {
+        animation: none;
+    }
+}

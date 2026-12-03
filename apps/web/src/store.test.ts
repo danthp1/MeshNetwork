@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+    toggleMotion,
     authChanged,
     enterWorkspace,
     loadDetail,
@@ -8,6 +9,18 @@ import {
 } from "./store";
 import { demoDetail } from "./lib/demo";
 describe("workspace state", () => {
+    it("preserves the motion pause preference when authentication changes", () => {
+        let state = workspaceReducer(undefined, toggleMotion());
+        state = workspaceReducer(
+            state,
+            authChanged({
+                status: "authenticated",
+                userId: "alice",
+                displayName: "Alice",
+            }),
+        );
+        expect(state.motionEnabled).toBe(false);
+    });
     it("keeps demo data explicitly separate from authentication", () => {
         const state = workspaceReducer(undefined, enterWorkspace("demo"));
         expect(state.scenarios).toHaveLength(3);

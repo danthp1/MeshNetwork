@@ -33,6 +33,11 @@ are enabled in all builds; auth summaries are sanitized, and passwords/access/
 refresh tokens never enter Redux actions or state. Supabase owns session storage.
 Logout/account changes clear private workspace data and ignore stale responses.
 
+Auth-only glyph artwork rotates slowly and is clearly visible outside the quiet
+form center. Scenario nodes reuse its palette as simple static squares, without
+satellites. The Redux pause control and reduced-motion preference stop auth motion.
+Animation never represents live packets or a computed radio connection.
+
 ## Checks
 
 ```bash

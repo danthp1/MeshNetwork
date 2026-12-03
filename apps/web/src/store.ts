@@ -14,6 +14,7 @@ import {
 import type { Scenario, ScenarioDetail } from "@/lib/types";
 
 type WorkspaceState = {
+    motionEnabled: boolean;
     auth: {
         status: "loading" | "authenticated" | "anonymous";
         userId: string | null;
@@ -35,6 +36,7 @@ type WorkspaceState = {
 };
 
 const initialState: WorkspaceState = {
+    motionEnabled: true,
     auth: { status: "loading", userId: null, displayName: "" },
     mode: "live",
     scenarios: [],
@@ -76,10 +78,14 @@ const slice = createSlice({
     name: "workspace",
     initialState,
     reducers: {
+        toggleMotion(state) {
+            state.motionEnabled = !state.motionEnabled;
+        },
         authChanged(state, action: PayloadAction<WorkspaceState["auth"]>) {
             if (state.auth.userId !== action.payload.userId) {
                 const mode = state.mode;
-                Object.assign(state, initialState, { mode });
+                const motionEnabled = state.motionEnabled;
+                Object.assign(state, initialState, { mode, motionEnabled });
             }
             state.auth = action.payload;
         },
@@ -173,6 +179,7 @@ const slice = createSlice({
 });
 
 export const {
+    toggleMotion,
     authChanged,
     enterWorkspace,
     setSearch,

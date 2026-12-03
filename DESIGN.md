@@ -44,12 +44,16 @@ Serif display styles below are reference tokens, not used in the current app UI.
 
 ### Auth-only art direction
 
-Original static lo-fi mesh glyphs may appear **only behind login/registration**:
+Lo-fi mesh glyph artwork may appear **only behind login/registration**:
 pixel squares, short orthogonal connections and dotted chains on black, inspired
 by the supplied reference. Multicolor is permitted inside this artwork, not as
 a new UI palette. Keep opacity low, the form's center quiet, and decoration
-non-interactive/accessibility-hidden. No animation or third-party asset requests.
-The logged-in workspace stays undecorated, as explicitly confirmed by the user.
+non-interactive/accessibility-hidden. Slow CSS rotation is allowed (96s, linear),
+with a pause control and a static reduced-motion fallback. No third-party asset requests.
+The logged-in workspace has no background artwork, as explicitly confirmed by the user.
+Scenario sketches reuse the pixel palette. Every site is a simple, static
+square, without satellites or rotation. Only the auth artwork moves; that
+motion is decorative, not a display of live packets or connectivity.
 
 The supplied Resend and Linear specifications are mixed: Resend's black canvas
 and editorial headings, Linear's compact sans-serif UI and scarce lavender.

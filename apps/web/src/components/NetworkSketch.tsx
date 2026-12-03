@@ -1,5 +1,6 @@
 import { useId } from "react";
 import type { Site } from "@/lib/types";
+import { MeshNodeGlyph } from "./MeshNodeGlyph";
 
 const anchors = [
     [170, 208],
@@ -80,14 +81,10 @@ export function NetworkSketch({
                         }
                     }}
                 >
-                    <circle
-                        r="20"
-                        fill={selected === site.id ? "#5e6ad2" : "#111116"}
-                        stroke={site.is_required ? "#a8a7de" : "#666673"}
-                    />
-                    <circle
-                        r="4"
-                        fill={site.is_required ? "#c2c0f0" : "#96969f"}
+                    <MeshNodeGlyph
+                        index={i}
+                        required={site.is_required}
+                        selected={selected === site.id}
                     />
                     {!compact && (
                         <>

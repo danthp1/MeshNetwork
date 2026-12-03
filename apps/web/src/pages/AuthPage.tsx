@@ -15,9 +15,14 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/lib/supabase";
 import { useAppSelector } from "@/store";
+import { MeshGlyphArtwork } from "@/components/MeshGlyphArtwork";
+import { MotionToggle } from "@/components/MotionToggle";
 
 export function AuthPage() {
     const auth = useAppSelector((state) => state.workspace.auth);
+    const motionEnabled = useAppSelector(
+        (state) => state.workspace.motionEnabled,
+    );
     const location = useLocation();
     const [mode, setMode] = useState("login");
     const [email, setEmail] = useState("");
@@ -86,12 +91,14 @@ export function AuthPage() {
         }
     }
     return (
-        <div className="auth-page">
+        <div className="auth-page" data-motion={motionEnabled ? "on" : "off"}>
+            <MeshGlyphArtwork />
             <header className="public-header">
                 <Link to="/" className="wordmark">
                     <Network size={23} />
                     <span>MeshNetwork</span>
                 </Link>
+                <MotionToggle />
                 <a
                     href={`${import.meta.env.BASE_URL}docs/`}
                     className="quiet-link"
