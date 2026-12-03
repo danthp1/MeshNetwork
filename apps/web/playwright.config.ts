@@ -12,6 +12,7 @@ const local = localAuth
     : null;
 const port = localAuth ? 5180 : 5173;
 export default defineConfig({
+    workers: 2,
     testDir: "./tests",
     use: {
         baseURL: `http://127.0.0.1:${port}/MeshNetwork/`,

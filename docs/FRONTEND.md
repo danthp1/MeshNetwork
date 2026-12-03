@@ -44,15 +44,26 @@ und veröffentlicht ihn zusammen mit der Dokumentation unter `/docs/`.
 
 Die Navigation basiert auf dem offiziellen shadcn-Block `sidebar-04`: floating
 Sidebar, mobile Sheet-Navigation, einklappbare Darstellung und Avatar-Menü unten.
-Im Benutzermenü befinden sich Einstellungen und Abmelden.
+Im Benutzermenü befinden sich Einstellungen und Abmelden. Einstellungen öffnen
+als Modal über dem aktuellen Szenario, mit eigener Navigation für Darstellung
+und Konto. Die Szenario-Auswahl und URL bleiben erhalten.
 
 `user_preferences` speichert für jeden Auth-Nutzer Theme (`dark`, `light`, `system`)
-und Akzentfarbe (`lavender`, `blue`, `green`, `amber`, `rose`, `neutral`). Ein
+und Farbschema (`lavender`, `blue`, `green`, `amber`, `rose`, `neutral`). Der bestehende
+Spaltenname `accent_color` bleibt kompatibel; der Wert wählt jetzt eine komplette
+Palette für Flächen, Text, Sidebar, Rahmen, Aktionen und Fokus. Ein
 Signup-Trigger legt Defaults an; bestehende Nutzer werden bei der Migration ergänzt.
 RLS erlaubt nur Zugriff auf den eigenen Datensatz.
 
-Einstellungen werden sofort als Vorschau angezeigt, aber erst mit „Speichern“
-in Supabase geschrieben. Fehler werden als nicht gespeichert angezeigt; Reload
+Auswahländerungen werden automatisch in Supabase gespeichert, ohne routinemäßige
+Speichern-/Verwerfen-Buttons. Während eines Schreibvorgangs sind die Auswahlfelder
+gesperrt, damit Änderungen nicht gegeneinander laufen. Fehler zeigen den nicht
+gespeicherten Zustand und eine Wiederholen-Aktion. Reload
 lädt den gespeicherten Stand. Ein Nutzerwechsel verwirft fremde/alte Antworten.
-Die öffentliche Demo kann die Darstellung nur lokal ausprobieren und speichert
-keine Preferences. Login/Registrierung behält den schwarzen Artwork-Hintergrund.
+Ohne Anmeldung wird die Darstellung als validiertes Browser-Preference-Objekt
+gespeichert und nach Reload wiederhergestellt; es enthält nur Modus/Farbschema,
+keine Account- oder Sessiondaten. Angemeldete Nutzer speichern ihre Auswahl immer
+in Supabase, auch beim Betrachten der Demo-Szenarien. Ein Browser-Guest-Cache
+überschreibt niemals geladene Account-Einstellungen. Login/Registrierung behält
+den schwarzen Artwork-Hintergrund.
+Frühere `/settings`-Links öffnen das Modal über der Szenarienliste.

@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
 import { AppSidebar } from "@/components/app-sidebar";
+import { SettingsDialog } from "@/components/SettingsDialog";
 import {
     enterWorkspace,
     loadWorkspace,
@@ -83,9 +84,11 @@ export function WorkspaceLayout({ mode }: { mode: "live" | "demo" }) {
                             {mode === "demo" && (
                                 <>
                                     <span className="preview-badge">DEMO</span>
-                                    <Button variant="outline" asChild>
-                                        <Link to="/login">Anmelden</Link>
-                                    </Button>
+                                    {!auth.userId && (
+                                        <Button variant="outline" asChild>
+                                            <Link to="/login">Anmelden</Link>
+                                        </Button>
+                                    )}
                                 </>
                             )}
                         </div>
@@ -94,6 +97,7 @@ export function WorkspaceLayout({ mode }: { mode: "live" | "demo" }) {
                         <Outlet />
                     </div>
                 </SidebarInset>
+                <SettingsDialog />
             </SidebarProvider>
         </TooltipProvider>
     );

@@ -4,6 +4,7 @@ import "./index.css";
 import "./mesh-motion.css";
 import "./minimal.css";
 import "./appearance.css";
+import "./settings-modal.css";
 import App from "./App.tsx";
 
 createRoot(document.getElementById("root")!).render(

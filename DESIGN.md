@@ -40,6 +40,12 @@ Workspace navigation uses the official shadcn `sidebar-04` block with a bottom
 avatar/user menu. Use semantic surface/text/sidebar tokens for both light and
 dark modes. Users can choose dark/light/system and an accent preset; these
 preferences live in Supabase `user_preferences`, not only browser storage.
+Settings use a shadcn Dialog with a compact internal sidebar (appearance/account),
+two Select controls for mode and complete color scheme, and autosave status.
+Show the actual save status and storage scope: Supabase for authenticated users,
+browser-only for guests. Both restore preferences after reload; never store
+account/session data in the guest cache. No routine Save/Discard footer or standalone settings page. Schemes define all
+semantic surfaces/text/navigation/borders/action colors for both light and dark.
 Zustand with `redux()` and `devtools()` is the central UI/preferences store.
 Login artwork remains on its black canvas; workspace appearance is configurable.
 

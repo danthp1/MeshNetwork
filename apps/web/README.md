@@ -62,6 +62,12 @@ For real login tests against an already running, migrated **local** Supabase:
 E2E_SUPABASE_LOCAL=1 npm run test:e2e
 ```
 
+Settings open as a modal with an internal sidebar, not a separate page. Mode and
+complete color-scheme selections autosave to Supabase for authenticated users;
+guest selections persist locally in the browser and survive reload. Account
+preferences always take precedence over guest settings. Existing `accent_color`
+identifiers remain database-compatible.
+
 These tests create and remove temporary local users only, never cloud users.
 CI verifies desktop/mobile navigation and real login/scenario persistence. The
 main release builds this app and publishes documentation alongside it at `/docs/`.

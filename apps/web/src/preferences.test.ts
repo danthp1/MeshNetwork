@@ -7,9 +7,36 @@ import {
     savePreferences,
     updateAppearanceDraft,
     discardAppearanceDraft,
+    restoreGuestPreferences,
 } from "@/preferences";
 
 describe("account preferences", () => {
+    it("does not replace account preferences with a guest browser cache", () => {
+        let state = preferencesReducer(undefined, setPreferenceOwner("alice"));
+        state = preferencesReducer(
+            state,
+            loadPreferences.pending("load", "alice"),
+        );
+        state = preferencesReducer(
+            state,
+            loadPreferences.fulfilled(
+                { theme_mode: "dark", accent_color: "green" },
+                "load",
+                "alice",
+            ),
+        );
+        state = preferencesReducer(
+            state,
+            restoreGuestPreferences({
+                theme_mode: "light",
+                accent_color: "blue",
+            }),
+        );
+        expect(state.values).toEqual({
+            theme_mode: "dark",
+            accent_color: "green",
+        });
+    });
     it("loads account settings and ignores a previous user response", () => {
         let state = preferencesReducer(undefined, setPreferenceOwner("alice"));
         state = preferencesReducer(

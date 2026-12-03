@@ -5,8 +5,11 @@ import {
 } from "@reduxjs/toolkit";
 import { DEFAULT_PREFERENCES, type UserPreferences } from "@/lib/appearance";
 import { fetchUserPreferences, persistUserPreferences } from "@/lib/supabase";
+import { persistGuestPreferences } from "@/lib/guest-preferences";
 
 type PreferencesState = {
+    settingsOpen: boolean;
+    settingsSection: "appearance" | "account";
     ownerId: string | null;
     values: UserPreferences;
     draft: UserPreferences;
@@ -17,6 +20,8 @@ type PreferencesState = {
     saveRequest: string | null;
 };
 const initialState: PreferencesState = {
+    settingsOpen: false,
+    settingsSection: "appearance",
     ownerId: null,
     values: { ...DEFAULT_PREFERENCES },
     draft: { ...DEFAULT_PREFERENCES },
@@ -35,10 +40,30 @@ export const savePreferences = createAsyncThunk(
     (args: { userId: string; preferences: UserPreferences }) =>
         persistUserPreferences(args.userId, args.preferences),
 );
+export const saveGuestPreferences = createAsyncThunk(
+    "preferences/saveGuest",
+    (preferences: UserPreferences) => persistGuestPreferences(preferences),
+);
 const slice = createSlice({
     name: "preferences",
     initialState,
     reducers: {
+        restoreGuestPreferences(state, action: PayloadAction<UserPreferences>) {
+            if (state.ownerId !== null) return;
+            state.values = action.payload;
+            state.draft = { ...action.payload };
+            state.status = "ready";
+        },
+        setSettingsOpen(state, action: PayloadAction<boolean>) {
+            state.settingsOpen = action.payload;
+            if (action.payload) state.settingsSection = "appearance";
+        },
+        setSettingsSection(
+            state,
+            action: PayloadAction<"appearance" | "account">,
+        ) {
+            state.settingsSection = action.payload;
+        },
         setPreferenceOwner(_state, action: PayloadAction<string | null>) {
             return {
                 ...initialState,
@@ -116,10 +141,31 @@ const slice = createSlice({
                 state.saveStatus = "error";
                 state.error =
                     action.error.message ?? "Speichern fehlgeschlagen.";
+            })
+            .addCase(saveGuestPreferences.pending, (state) => {
+                if (state.ownerId !== null) return;
+                state.saveStatus = "saving";
+                state.error = null;
+            })
+            .addCase(saveGuestPreferences.fulfilled, (state, action) => {
+                if (state.ownerId !== null) return;
+                state.values = action.payload;
+                state.draft = { ...action.payload };
+                state.saveStatus = "saved";
+            })
+            .addCase(saveGuestPreferences.rejected, (state, action) => {
+                if (state.ownerId !== null) return;
+                state.saveStatus = "error";
+                state.error =
+                    action.error.message ??
+                    "Speicherung im Browser fehlgeschlagen.";
             });
     },
 });
 export const {
+    restoreGuestPreferences,
+    setSettingsOpen,
+    setSettingsSection,
     setPreferenceOwner,
     updateAppearanceDraft,
     discardAppearanceDraft,

@@ -1,7 +1,13 @@
 import { useEffect, useLayoutEffect, useSyncExternalStore } from "react";
 import { useLocation } from "react-router-dom";
-import { ACCENT_PRESETS, DEFAULT_PREFERENCES } from "@/lib/appearance";
-import { loadPreferences, setPreferenceOwner } from "@/preferences";
+import { DEFAULT_PREFERENCES } from "@/lib/appearance";
+import { getColorSchemeTokens } from "@/lib/color-schemes";
+import {
+    loadPreferences,
+    restoreGuestPreferences,
+    setPreferenceOwner,
+} from "@/preferences";
+import { readGuestPreferences } from "@/lib/guest-preferences";
 import { useAppDispatch, useAppSelector } from "@/store";
 
 const mediaQuery = "(prefers-color-scheme: dark)";
@@ -27,6 +33,7 @@ export function AppearanceBridge() {
             const request = dispatch(loadPreferences(userId));
             return () => request.abort();
         }
+        dispatch(restoreGuestPreferences(readGuestPreferences()));
     }, [dispatch, userId]);
     const values =
         preferences.ownerId === userId
@@ -37,19 +44,21 @@ export function AppearanceBridge() {
         pathname === "/login" ||
         values.theme_mode === "dark" ||
         (values.theme_mode === "system" && darkSystem);
-    const accent = ACCENT_PRESETS[values.accent_color];
     useLayoutEffect(() => {
         const root = document.documentElement;
         root.classList.toggle("dark", dark);
         root.classList.toggle("light", !dark);
         root.dataset.theme = dark ? "dark" : "light";
         root.dataset.accent = values.accent_color;
-        root.style.setProperty("--primary", accent.color);
-        root.style.setProperty("--primary-foreground", accent.foreground);
-        root.style.setProperty("--ring", accent.color);
+        root.dataset.colorScheme = values.accent_color;
+        const tokens = getColorSchemeTokens(values.accent_color, dark);
+        if (pathname === "/login") tokens["--background"] = "#000000";
+        Object.entries(tokens).forEach(([name, value]) =>
+            root.style.setProperty(name, value),
+        );
         document
             .querySelector('meta[name="theme-color"]')
-            ?.setAttribute("content", dark ? "#000000" : "#ffffff");
-    }, [dark, accent, values.accent_color]);
+            ?.setAttribute("content", tokens["--background"]);
+    }, [dark, pathname, values.accent_color]);
     return null;
 }

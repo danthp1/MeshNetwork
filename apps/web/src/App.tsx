@@ -7,7 +7,7 @@ import { WorkspaceLayout } from "@/components/WorkspaceLayout";
 import { authChanged, useAppDispatch } from "@/store";
 import { supabase } from "@/lib/supabase";
 import { AppearanceBridge } from "@/components/AppearanceBridge";
-import { SettingsPage } from "@/pages/SettingsPage";
+import { SettingsRedirect } from "@/components/SettingsRedirect";
 
 const ScenarioDetailPage = lazy(() =>
     import("@/pages/ScenarioDetailPage").then((module) => ({
@@ -82,7 +82,10 @@ export default function App() {
                         element={<WorkspaceLayout mode="live" />}
                     >
                         <Route index element={<ScenarioListPage />} />
-                        <Route path="settings" element={<SettingsPage />} />
+                        <Route
+                            path="settings"
+                            element={<SettingsRedirect mode="live" />}
+                        />
                         <Route path=":id" element={<ScenarioDetailPage />} />
                     </Route>
                     <Route
@@ -90,7 +93,10 @@ export default function App() {
                         element={<WorkspaceLayout mode="demo" />}
                     >
                         <Route index element={<ScenarioListPage />} />
-                        <Route path="settings" element={<SettingsPage />} />
+                        <Route
+                            path="settings"
+                            element={<SettingsRedirect mode="demo" />}
+                        />
                         <Route path=":id" element={<ScenarioDetailPage />} />
                     </Route>
                     <Route path="*" element={<Navigate to="/" replace />} />

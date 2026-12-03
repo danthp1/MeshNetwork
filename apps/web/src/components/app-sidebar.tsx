@@ -33,7 +33,8 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useAppSelector } from "@/store";
+import { useAppDispatch, useAppSelector } from "@/store";
+import { setSettingsOpen } from "@/preferences";
 import { supabase } from "@/lib/supabase";
 
 export function AppSidebar({
@@ -41,13 +42,17 @@ export function AppSidebar({
     ...props
 }: ComponentProps<typeof Sidebar> & { mode: "live" | "demo" }) {
     const auth = useAppSelector((state) => state.workspace.auth);
+    const settingsOpen = useAppSelector(
+        (state) => state.preferences.settingsOpen,
+    );
+    const dispatch = useAppDispatch();
     const { pathname } = useLocation();
     const navigate = useNavigate();
     const { setOpenMobile, isMobile } = useSidebar();
     const [error, setError] = useState("");
     const base = mode === "demo" ? "/demo" : "/scenarios";
-    const name =
-        mode === "demo" ? "Demo Workspace" : auth.displayName || "Mein Konto";
+    const signedIn = auth.status === "authenticated" && Boolean(auth.userId);
+    const name = signedIn ? auth.displayName || "Mein Konto" : "Demo Workspace";
     const initials = name
         .split(/\s+/)
         .map((part) => part[0])
@@ -56,7 +61,7 @@ export function AppSidebar({
         .toUpperCase();
     function openSettings() {
         setOpenMobile(false);
-        navigate(`${base}/settings`);
+        dispatch(setSettingsOpen(true));
     }
     async function logout() {
         setError("");
@@ -157,7 +162,7 @@ export function AppSidebar({
                                     size="lg"
                                     aria-label="Benutzermenü öffnen"
                                     className="user-menu-trigger"
-                                    isActive={pathname.endsWith("/settings")}
+                                    isActive={settingsOpen}
                                 >
                                     <Avatar className="size-8 rounded-lg">
                                         <AvatarFallback className="rounded-lg bg-sidebar-accent">
@@ -169,9 +174,9 @@ export function AppSidebar({
                                             {name}
                                         </span>
                                         <span className="truncate text-xs text-muted-foreground">
-                                            {mode === "demo"
-                                                ? "Demo · nicht gespeichert"
-                                                : "Dein Konto"}
+                                            {signedIn
+                                                ? "Dein Konto"
+                                                : "Ohne Anmeldung"}
                                         </span>
                                     </div>
                                     <ChevronsUpDown className="ml-auto size-4 group-data-[collapsible=icon]:hidden" />
@@ -181,6 +186,9 @@ export function AppSidebar({
                                 side={isMobile ? "bottom" : "top"}
                                 align="start"
                                 className="min-w-56"
+                                onCloseAutoFocus={(event) => {
+                                    if (settingsOpen) event.preventDefault();
+                                }}
                             >
                                 <DropdownMenuLabel className="max-w-64 truncate">
                                     {name}
@@ -191,7 +199,7 @@ export function AppSidebar({
                                     Einstellungen
                                 </DropdownMenuItem>
                                 <DropdownMenuSeparator />
-                                {mode === "live" ? (
+                                {signedIn ? (
                                     <DropdownMenuItem
                                         onSelect={() => void logout()}
                                     >
