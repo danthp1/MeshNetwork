@@ -7,7 +7,7 @@
 }
 
 .sketch-node.interactive:focus .mesh-node-frame {
-    stroke: #a7b1ff;
+    stroke: var(--ring);
     stroke-width: 3;
 }
 .auth-page .motion-toggle {

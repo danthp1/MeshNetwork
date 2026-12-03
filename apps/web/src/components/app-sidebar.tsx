@@ -1,0 +1,224 @@
+// Adapted from the official shadcn sidebar-04 floating sidebar block.
+import { useState, type ComponentProps } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import {
+    BookOpen,
+    ChevronsUpDown,
+    LayoutGrid,
+    LogIn,
+    LogOut,
+    Network,
+    RadioTower,
+    Settings,
+} from "lucide-react";
+import {
+    Sidebar,
+    SidebarContent,
+    SidebarFooter,
+    SidebarGroup,
+    SidebarGroupLabel,
+    SidebarHeader,
+    SidebarMenu,
+    SidebarMenuButton,
+    SidebarMenuItem,
+    SidebarTrigger,
+    useSidebar,
+} from "@/components/ui/sidebar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { useAppSelector } from "@/store";
+import { supabase } from "@/lib/supabase";
+
+export function AppSidebar({
+    mode,
+    ...props
+}: ComponentProps<typeof Sidebar> & { mode: "live" | "demo" }) {
+    const auth = useAppSelector((state) => state.workspace.auth);
+    const { pathname } = useLocation();
+    const navigate = useNavigate();
+    const { setOpenMobile, isMobile } = useSidebar();
+    const [error, setError] = useState("");
+    const base = mode === "demo" ? "/demo" : "/scenarios";
+    const name =
+        mode === "demo" ? "Demo Workspace" : auth.displayName || "Mein Konto";
+    const initials = name
+        .split(/\s+/)
+        .map((part) => part[0])
+        .slice(0, 2)
+        .join("")
+        .toUpperCase();
+    function openSettings() {
+        setOpenMobile(false);
+        navigate(`${base}/settings`);
+    }
+    async function logout() {
+        setError("");
+        const result = await supabase?.auth.signOut();
+        if (result?.error)
+            setError("Abmelden fehlgeschlagen. Bitte erneut versuchen.");
+    }
+    return (
+        <Sidebar
+            variant="floating"
+            collapsible="icon"
+            className="app-navigation"
+            {...props}
+        >
+            <SidebarHeader>
+                <SidebarMenu>
+                    <SidebarMenuItem>
+                        <div className="flex items-center gap-1">
+                            <SidebarMenuButton size="lg" asChild>
+                                <Link
+                                    to={base}
+                                    onClick={() => setOpenMobile(false)}
+                                >
+                                    <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+                                        <Network className="size-4" />
+                                    </div>
+                                    <div className="grid text-left text-sm leading-tight group-data-[collapsible=icon]:hidden">
+                                        <span className="font-medium">
+                                            MeshNetwork
+                                        </span>
+                                        <span className="text-xs text-muted-foreground">
+                                            {mode === "demo"
+                                                ? "Öffentliche Demo"
+                                                : "Privater Workspace"}
+                                        </span>
+                                    </div>
+                                </Link>
+                            </SidebarMenuButton>
+                            <SidebarTrigger
+                                className="md:hidden"
+                                aria-label="Menü schließen"
+                            />
+                        </div>
+                    </SidebarMenuItem>
+                </SidebarMenu>
+            </SidebarHeader>
+            <SidebarContent>
+                <SidebarGroup>
+                    <SidebarGroupLabel>Planung</SidebarGroupLabel>
+                    <SidebarMenu>
+                        <SidebarMenuItem>
+                            <SidebarMenuButton
+                                asChild
+                                tooltip="Szenarien"
+                                isActive={!pathname.endsWith("/settings")}
+                            >
+                                <Link
+                                    to={base}
+                                    onClick={() => setOpenMobile(false)}
+                                >
+                                    <LayoutGrid />
+                                    <span>Szenarien</span>
+                                </Link>
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
+                    </SidebarMenu>
+                </SidebarGroup>
+                <SidebarGroup>
+                    <SidebarGroupLabel>Projekt</SidebarGroupLabel>
+                    <SidebarMenu>
+                        <SidebarMenuItem>
+                            <SidebarMenuButton asChild tooltip="Dokumentation">
+                                <a href={`${import.meta.env.BASE_URL}docs/`}>
+                                    <BookOpen />
+                                    <span>Dokumentation</span>
+                                </a>
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
+                        <SidebarMenuItem>
+                            <SidebarMenuButton asChild tooltip="LoRaMesh">
+                                <a
+                                    href={`${import.meta.env.BASE_URL}docs/docs/LORA_MESH/`}
+                                >
+                                    <RadioTower />
+                                    <span>LoRaMesh-Grundlagen</span>
+                                </a>
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
+                    </SidebarMenu>
+                </SidebarGroup>
+            </SidebarContent>
+            <SidebarFooter>
+                <SidebarMenu>
+                    <SidebarMenuItem>
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                                <SidebarMenuButton
+                                    size="lg"
+                                    aria-label="Benutzermenü öffnen"
+                                    className="user-menu-trigger"
+                                    isActive={pathname.endsWith("/settings")}
+                                >
+                                    <Avatar className="size-8 rounded-lg">
+                                        <AvatarFallback className="rounded-lg bg-sidebar-accent">
+                                            {initials}
+                                        </AvatarFallback>
+                                    </Avatar>
+                                    <div className="grid flex-1 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden">
+                                        <span className="truncate font-medium">
+                                            {name}
+                                        </span>
+                                        <span className="truncate text-xs text-muted-foreground">
+                                            {mode === "demo"
+                                                ? "Demo · nicht gespeichert"
+                                                : "Dein Konto"}
+                                        </span>
+                                    </div>
+                                    <ChevronsUpDown className="ml-auto size-4 group-data-[collapsible=icon]:hidden" />
+                                </SidebarMenuButton>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent
+                                side={isMobile ? "bottom" : "top"}
+                                align="start"
+                                className="min-w-56"
+                            >
+                                <DropdownMenuLabel className="max-w-64 truncate">
+                                    {name}
+                                </DropdownMenuLabel>
+                                <DropdownMenuSeparator />
+                                <DropdownMenuItem onSelect={openSettings}>
+                                    <Settings />
+                                    Einstellungen
+                                </DropdownMenuItem>
+                                <DropdownMenuSeparator />
+                                {mode === "live" ? (
+                                    <DropdownMenuItem
+                                        onSelect={() => void logout()}
+                                    >
+                                        <LogOut />
+                                        Abmelden
+                                    </DropdownMenuItem>
+                                ) : (
+                                    <DropdownMenuItem
+                                        onSelect={() => {
+                                            setOpenMobile(false);
+                                            navigate("/login");
+                                        }}
+                                    >
+                                        <LogIn />
+                                        Anmelden
+                                    </DropdownMenuItem>
+                                )}
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                    </SidebarMenuItem>
+                </SidebarMenu>
+                {error && (
+                    <p className="form-message error" role="alert">
+                        {error}
+                    </p>
+                )}
+            </SidebarFooter>
+        </Sidebar>
+    );
+}

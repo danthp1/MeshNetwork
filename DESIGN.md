@@ -34,6 +34,15 @@ rounded:
 
 # MeshNetwork design system
 
+## Account appearance
+
+Workspace navigation uses the official shadcn `sidebar-04` block with a bottom
+avatar/user menu. Use semantic surface/text/sidebar tokens for both light and
+dark modes. Users can choose dark/light/system and an accent preset; these
+preferences live in Supabase `user_preferences`, not only browser storage.
+Zustand with `redux()` and `devtools()` is the central UI/preferences store.
+Login artwork remains on its black canvas; workspace appearance is configurable.
+
 ## Current product direction: minimal first
 
 The user's latest feedback takes precedence over the reference marketing pages.
@@ -61,6 +70,10 @@ Use shadcn/ui and Lucide, not a
 marketing-page clone. All example buildings/sites are explicitly synthetic.
 
 ## Colors
+
+The tokens below describe the default dark theme. Runtime semantic variables
+in `src/appearance.css` support light mode; the user's saved accent replaces
+the default lavender for actions, navigation and focus.
 
 - `{colors.canvas}`: `#000000` — every page background.
 - `{colors.ink}`: `#f7f8f8` — primary text.

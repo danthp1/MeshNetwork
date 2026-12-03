@@ -1,13 +1,15 @@
 # Supabase/PostGIS-Datenmodell
 
-Quelle der Wahrheit: `supabase/migrations/20261202140738_initial_loramesh_schema.sql`.
-Dieses Schema ist implementiert; Import, API, Planner und Frontend sind noch geplant.
+Quelle der Wahrheit: `supabase/migrations/`.
+Datenmodell, Frontend und Account-Einstellungen sind implementiert;
+OSM-Import, Python-API und Planner sind noch geplant.
 
 ## Tabellen
 
 | Tabelle | Zweck | Browser-Schreibzugriff |
 | --- | --- | --- |
 | `profiles` | Profil zu `auth.users`; keine Passwortkopie | eigener Anzeigename |
+| `user_preferences` | Theme und Akzentfarbe pro Auth-Nutzer | eigene Einstellungen |
 | `projects` | privates Gebiet, Eigentümer, Funkregion | erstellen / fachliche Felder ändern |
 | `datasets` | Herkunft, Lizenz, Attribution, Importzeit und Hash | nein; Importdienst |
 | `buildings` | OSM-Identität, Gebäudeteile, Footprint, Höhenquellen | nein; Importdienst |
@@ -25,6 +27,7 @@ Dieses Schema ist implementiert; Import, API, Planner und Frontend sind noch gep
 
 ```text
 auth.users ── profiles
+     ├── user_preferences
      └── projects
           ├── datasets ── buildings ── sites
           │      └── model_assets
@@ -33,9 +36,18 @@ auth.users ── profiles
           └── link_measurements ── sites
 ```
 
-Jede fachliche Tabelle hat `project_id`. Zusammengesetzte Fremdschlüssel
+Projektbezogene Tabellen haben `project_id`; `profiles` und `user_preferences`
+sind direkt dem Auth-Nutzer zugeordnet. Zusammengesetzte Fremdschlüssel
 verhindern, dass beispielsweise ein Szenario in Projekt A einen Standort aus B
 nutzt. Kanten dürfen nur Knoten desselben Projekts **und desselben Laufs** verbinden.
+
+## Account-Einstellungen
+
+`user_preferences` ist der persistente Preferences-Store: ein Datensatz pro
+`auth.users.id`, mit validierten Feldern `theme_mode` und `accent_color`.
+Defaults werden bei Signup bzw. per Migration angelegt. RLS und Spaltengrants
+erlauben nur eigene Darstellungsänderungen, keine Übertragung der Nutzer-ID.
+Die Vorschau im UI-Store ist nicht mit einer erfolgreichen DB-Speicherung gleichzusetzen.
 
 ## Raumdaten und Herkunft
 

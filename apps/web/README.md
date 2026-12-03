@@ -1,7 +1,7 @@
 # MeshNetwork frontend
 
-Vite + React + TypeScript, shadcn/ui (Radix), Lucide and Redux Toolkit.
-Minimal black UI with Inter and a restrained lavender accent. Design decisions:
+Vite + React + TypeScript, shadcn/ui (Radix), Lucide and Zustand.
+Minimal UI with Inter, light/dark/system appearance and selectable accent colors. Design decisions:
 [`../../DESIGN.md`](../../DESIGN.md).
 
 ## Start
@@ -28,17 +28,25 @@ Never place an API secret, database password or CLI token in `VITE_*` variables.
 - A public `/#/demo` preview is separate from authenticated project data.
 - Sketches and example values are not OSM data or calculated radio predictions.
 
-The global Redux store holds workspace data and UI selection. Redux DevTools
+The central Zustand store uses the `redux()` and `devtools()` middleware.
+Redux Toolkit provides reducer/async-command helpers only; there is no separate
+Redux store or React-Redux provider. Redux DevTools
 are enabled in all builds; auth summaries are sanitized, and passwords/access/
 refresh tokens never enter Redux actions or state. Supabase owns session storage.
 Logout/account changes clear private workspace data and ignore stale responses.
 
 Auth-only glyph artwork rotates slowly and is clearly visible outside the quiet
 form center. Scenario nodes reuse its palette as simple static squares, without
-satellites. The Redux pause control and reduced-motion preference stop auth motion.
+satellites. The store-controlled pause button and reduced-motion preference stop auth motion.
 Animation never represents live packets or a computed radio connection.
 
 ## Checks
+
+The floating navigation comes from shadcn `sidebar-04` with an avatar menu at
+the bottom. Open **Einstellungen** to preview and save appearance preferences.
+Supabase `user_preferences` is the canonical store; local preview alone is not
+persisted. Account changes discard old preference responses. Demo changes are
+preview-only and cannot be saved to the database.
 
 ```bash
 npm run lint

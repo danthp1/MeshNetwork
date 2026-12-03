@@ -58,7 +58,8 @@ test("real local login, private examples, detail reload and logout", async ({
         ).toBeVisible();
         if (isMobile)
             await page.getByRole("button", { name: "Menü öffnen" }).click();
-        await page.getByRole("button", { name: "Abmelden" }).click();
+        await page.getByRole("button", { name: "Benutzermenü öffnen" }).click();
+        await page.getByRole("menuitem", { name: "Abmelden" }).click();
         await expect(
             page.getByRole("heading", { name: "Dein Workspace wartet." }),
         ).toBeVisible();

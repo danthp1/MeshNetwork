@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Scenario, ScenarioDetail } from "./types";
+import { parsePreferences, type UserPreferences } from "./appearance";
 
 const url = import.meta.env.VITE_SUPABASE_URL;
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -63,4 +64,40 @@ export async function createExamples(): Promise<void> {
         throw new Error(
             "Das Beispielprojekt konnte nicht erstellt werden. Bitte erneut versuchen.",
         );
+}
+
+export async function fetchUserPreferences(
+    userId: string,
+): Promise<UserPreferences> {
+    if (!supabase) throw new Error("Supabase ist nicht konfiguriert.");
+    const { data, error } = await supabase
+        .from("user_preferences")
+        .select("theme_mode,accent_color")
+        .eq("user_id", userId)
+        .maybeSingle();
+    if (error) throw new Error("Einstellungen konnten nicht geladen werden.");
+    if (!data)
+        throw new Error(
+            "Deine gespeicherten Einstellungen sind nicht verfügbar.",
+        );
+    return parsePreferences(data);
+}
+
+export async function persistUserPreferences(
+    userId: string,
+    preferences: UserPreferences,
+): Promise<UserPreferences> {
+    if (!supabase) throw new Error("Supabase ist nicht konfiguriert.");
+    const validated = parsePreferences(preferences);
+    const { data, error } = await supabase
+        .from("user_preferences")
+        .update(validated)
+        .eq("user_id", userId)
+        .select("theme_mode,accent_color")
+        .single();
+    if (error)
+        throw new Error(
+            "Speichern fehlgeschlagen. Deine Änderungen sind noch nicht gespeichert.",
+        );
+    return parsePreferences(data);
 }

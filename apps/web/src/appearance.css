@@ -1,0 +1,278 @@
+/* Shared semantic colors, including portal surfaces and the floating sidebar. */
+:root {
+    --sidebar: #0a0a0d;
+    --sidebar-foreground: var(--foreground);
+    --sidebar-accent: #1a1a22;
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+    --input-surface: #0e0e13;
+    --detail-surface: #0d0d12;
+    --sketch-line: #7775b1;
+}
+:root[data-theme="light"] {
+    color-scheme: light;
+    --background: #ffffff;
+    --foreground: #18181b;
+    --card: #ffffff;
+    --popover: #ffffff;
+    --secondary: #f4f4f5;
+    --muted: #f4f4f5;
+    --muted-foreground: #62626f;
+    --accent: #f0f0f3;
+    --border: #e4e4e7;
+    --input: #d4d4d8;
+    --destructive: #b91c1c;
+    --sidebar: #f8f8fa;
+    --sidebar-accent: #ededf2;
+    --input-surface: #ffffff;
+    --detail-surface: #fafafa;
+    --sketch-line: #9292ab;
+}
+[data-slot="card"],
+[data-slot="dropdown-menu-content"] {
+    background: var(--card);
+    color: var(--foreground);
+    border-color: var(--border);
+}
+[data-slot="input"],
+.search-field input {
+    background: var(--input-surface);
+    color: var(--foreground);
+    border-color: var(--input);
+}
+[data-slot="label"] {
+    color: var(--foreground);
+}
+[data-slot="badge"],
+[data-slot="select-trigger"],
+[data-slot="tabs-trigger"] {
+    color: var(--muted-foreground);
+}
+[data-slot="button"][data-variant="default"]:hover {
+    background: color-mix(in srgb, var(--primary) 90%, black);
+}
+[data-slot="tabs-trigger"][data-state="active"],
+[data-slot="tabs-trigger"][data-active] {
+    background: var(--secondary);
+    color: var(--foreground);
+    border-color: var(--border);
+}
+.form-message.error {
+    color: var(--destructive);
+}
+.app-shell {
+    background: var(--background);
+}
+.app-inset {
+    min-width: 0;
+    min-height: 100svh;
+}
+.app-navigation [data-slot="sidebar-inner"] {
+    border: 1px solid var(--sidebar-border);
+    box-shadow: none !important;
+}
+[data-slot="sidebar-gap"],
+[data-slot="sidebar-container"] {
+    transition: none;
+}
+[data-slot="sidebar-menu-button"]:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+[data-slot="sidebar-trigger"] {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+}
+.app-shell .workspace-toolbar {
+    color: var(--foreground);
+    border-color: var(--border);
+    gap: 12px;
+}
+.app-shell .workspace-content {
+    min-width: 0;
+}
+.app-shell .scenario-grid,
+.app-shell .scenario-card {
+    border-color: var(--border);
+}
+.app-shell .scenario-card:hover {
+    background: var(--muted);
+}
+.app-shell .scenario-card h3,
+.app-shell .detail-title-row h1,
+.app-shell .empty-state h2,
+.app-shell .state-panel h2 {
+    color: var(--foreground);
+}
+.app-shell .page-intro p,
+.app-shell .scenario-card p,
+.app-shell .card-status,
+.app-shell .scenario-card-meta span,
+.app-shell .search-field svg,
+.app-shell .workspace-disclaimer,
+.app-shell .back-link,
+.app-shell .detail-heading p,
+.app-shell .panel-header p,
+.app-shell .map-legend,
+.app-shell .sketch-disclaimer,
+.app-shell .parameter-note,
+.app-shell .calculation-panel h2,
+.app-shell .state-panel,
+.app-shell .empty-state p,
+.app-shell .preview-badge {
+    color: var(--muted-foreground);
+}
+.app-shell .example-label {
+    background: var(--secondary);
+    color: var(--muted-foreground);
+    border-color: var(--border);
+}
+.app-shell .map-panel {
+    background: var(--detail-surface);
+}
+.app-shell .map-panel .panel-header,
+.app-shell .map-legend,
+.app-shell .parameter-panel,
+.app-shell .parameter-panel > .panel-header,
+.app-shell .parameter-panel dl > div,
+.app-shell .radio-grid > div,
+.app-shell .empty-state {
+    border-color: var(--border);
+}
+.app-shell .parameter-panel {
+    background: var(--card);
+}
+.app-shell dt {
+    color: var(--muted-foreground);
+}
+.app-shell dd,
+.app-shell table td {
+    color: var(--foreground);
+}
+.app-shell table th {
+    background: var(--muted);
+    color: var(--muted-foreground);
+}
+.app-shell table td,
+.app-shell table th {
+    border-color: var(--border);
+}
+.app-shell .map-legend i {
+    border-color: var(--muted-foreground);
+}
+.app-shell .map-legend .legend-required {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+.settings-page {
+    max-width: 850px;
+}
+.settings-heading {
+    margin-bottom: 30px;
+}
+.settings-heading h1 {
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.7px;
+}
+.settings-heading p {
+    margin-top: 8px;
+    color: var(--muted-foreground);
+    font-size: 12px;
+}
+.settings-panel {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+}
+.settings-row {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+    padding: 24px;
+    border-bottom: 1px solid var(--border);
+}
+.settings-row > div > p {
+    margin-top: 8px;
+    color: var(--muted-foreground);
+    font-size: 11px;
+    line-height: 1.6;
+}
+.settings-row [data-slot="select-trigger"] {
+    width: 220px;
+}
+.accent-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.accent-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+.accent-option label {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 12px;
+}
+.accent-swatch {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+}
+.settings-footer {
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+}
+.settings-footer p {
+    font-size: 11px;
+    color: var(--muted-foreground);
+}
+.settings-footer p.error {
+    color: var(--destructive);
+}
+.settings-actions {
+    display: flex;
+    gap: 9px;
+    flex-shrink: 0;
+}
+.settings-actions button {
+    font-size: 12px;
+}
+@media (max-width: 767px) {
+    [data-mobile="true"] [data-slot="sidebar-menu-button"] {
+        min-height: 44px;
+    }
+    [data-slot="sidebar-trigger"] {
+        width: 44px;
+        height: 44px;
+    }
+    .settings-row {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 20px;
+    }
+    .settings-row [data-slot="select-trigger"] {
+        width: 100%;
+    }
+    .settings-footer {
+        flex-wrap: wrap;
+        padding: 20px;
+    }
+    .settings-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}

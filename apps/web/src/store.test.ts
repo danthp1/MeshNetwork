@@ -6,9 +6,22 @@ import {
     loadDetail,
     selectSite,
     workspaceReducer,
+    store,
 } from "./store";
 import { demoDetail } from "./lib/demo";
 describe("workspace state", () => {
+    it("dispatches reducer actions through the Zustand redux middleware", () => {
+        const initial = store.getState().workspace.motionEnabled;
+        let updates = 0;
+        const unsubscribe = store.subscribe(() => {
+            updates += 1;
+        });
+        store.getState().dispatch(toggleMotion());
+        expect(store.getState().workspace.motionEnabled).toBe(!initial);
+        expect(updates).toBe(1);
+        store.getState().dispatch(toggleMotion());
+        unsubscribe();
+    });
     it("preserves the motion pause preference when authentication changes", () => {
         let state = workspaceReducer(undefined, toggleMotion());
         state = workspaceReducer(

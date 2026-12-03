@@ -10,7 +10,7 @@ nicht automatisch bereits implementiert.
 | [LORA_MESH.md](LORA_MESH.md) | LoRaMesh, Funkmodell und Planungsalgorithmus |
 | [DATA_MODEL.md](DATA_MODEL.md) | Supabase/PostGIS-Datenmodell |
 | [AUTH.md](AUTH.md) | Login, Berechtigungen und Geheimnisse |
-| [FRONTEND.md](FRONTEND.md) | Implementierter Login-/Szenario-Ablauf und Redux |
+| [FRONTEND.md](FRONTEND.md) | Login, Szenarien, shadcn Sidebar, Zustand und Preferences |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | GitHub Pages und kostenlose Backend-Optionen |
 | [GITOPS.md](GITOPS.md) | Automatischer Release nach erfolgreichem Merge auf main |
 | [../plans/ROADMAP.md](../plans/ROADMAP.md) | Umsetzungsschritte mit Abnahmekriterien |

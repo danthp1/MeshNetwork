@@ -1,10 +1,16 @@
 import {
-    configureStore,
+    combineReducers,
     createAsyncThunk,
     createSlice,
 } from "@reduxjs/toolkit";
-import type { PayloadAction } from "@reduxjs/toolkit";
-import { useDispatch, useSelector } from "react-redux";
+import type {
+    PayloadAction,
+    ThunkAction,
+    ThunkDispatch,
+    UnknownAction,
+} from "@reduxjs/toolkit";
+import { create } from "zustand";
+import { devtools, redux } from "zustand/middleware";
 import { demoDetail, demoScenarios } from "@/lib/demo";
 import {
     createExamples,
@@ -12,6 +18,7 @@ import {
     fetchScenarios,
 } from "@/lib/supabase";
 import type { Scenario, ScenarioDetail } from "@/lib/types";
+import { preferencesReducer } from "@/preferences";
 
 type WorkspaceState = {
     motionEnabled: boolean;
@@ -187,10 +194,25 @@ export const {
     selectSite,
     setDetailTab,
 } = slice.actions;
-export const store = configureStore({
-    reducer: { workspace: slice.reducer },
-    devTools: {
+const combinedReducer = combineReducers({
+    workspace: slice.reducer,
+    preferences: preferencesReducer,
+});
+export type RootState = ReturnType<typeof combinedReducer>;
+const rootReducer = (
+    state: RootState | undefined,
+    action: UnknownAction,
+): RootState =>
+    combinedReducer(
+        state
+            ? { workspace: state.workspace, preferences: state.preferences }
+            : undefined,
+        action,
+    );
+export const store = create(
+    devtools(redux(rootReducer, rootReducer(undefined, { type: "@@INIT" })), {
         name: "MeshNetwork · Workspace",
+        enabled: true,
         stateSanitizer: <S>(state: S): S => {
             const value = state as { workspace: WorkspaceState };
             return {
@@ -205,9 +227,20 @@ export const store = configureStore({
             action.type === authChanged.type
                 ? ({ ...action, payload: "[auth summary redacted]" } as A)
                 : action,
-    },
-});
-export type RootState = ReturnType<typeof store.getState>;
-export const useAppDispatch = useDispatch.withTypes<typeof store.dispatch>();
-export const useAppSelector = useSelector.withTypes<RootState>();
+    }),
+);
+type AppDispatch = ThunkDispatch<RootState, undefined, UnknownAction>;
+// redux() handles plain reducer actions. This adapter also runs cancellable
+// async commands; it does not create another Redux store or React provider.
+const appDispatch: AppDispatch = ((
+    action:
+        | UnknownAction
+        | ThunkAction<unknown, RootState, undefined, UnknownAction>,
+) =>
+    typeof action === "function"
+        ? action(appDispatch, () => store.getState(), undefined)
+        : store.getState().dispatch(action)) as AppDispatch;
+export const useAppDispatch = () => appDispatch;
+export const useAppSelector = <T>(selector: (state: RootState) => T): T =>
+    store(selector);
 export const workspaceReducer = slice.reducer;

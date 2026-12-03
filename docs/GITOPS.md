@@ -24,7 +24,7 @@ und Pages-Deployment.
 Pull Request
   ├── Ruff + Python-Tests + Paket-Builds (Python 3.11 / 3.13)
   ├── GitOps-Ziel und unveränderliche Migrationshistorie prüfen
-  ├── isolierte lokale Supabase: Migrationen + 66 pgTAP-Tests + DB-Lint
+  ├── isolierte lokale Supabase: Migrationen + 79 pgTAP-Tests + DB-Lint
   ├── Frontend: Zustand, Desktop-/Mobilablauf und Bewegungseinstellungen prüfen
   └── statische Dokumentation streng bauen
        kein Produktionszugriff

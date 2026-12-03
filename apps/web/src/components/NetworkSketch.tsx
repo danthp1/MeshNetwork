@@ -45,12 +45,12 @@ export function NetworkSketch({
                     height="28"
                     patternUnits="userSpaceOnUse"
                 >
-                    <circle cx="1" cy="1" r="0.65" fill="#34343d" />
+                    <circle cx="1" cy="1" r="0.65" fill="var(--border)" />
                 </pattern>
             </defs>
             <rect width="820" height="355" fill={`url(#${id})`} />
             <g
-                stroke="#7775b1"
+                stroke="var(--sketch-line)"
                 strokeWidth="1.2"
                 strokeDasharray="5 7"
                 fill="none"
@@ -94,13 +94,13 @@ export function NetworkSketch({
                                 width="132"
                                 height="23"
                                 rx="5"
-                                fill="#101015"
-                                stroke="#2b2b34"
+                                fill="var(--card)"
+                                stroke="var(--border)"
                             />
                             <text
                                 y="43"
                                 textAnchor="middle"
-                                fill="#bdbdc8"
+                                fill="var(--muted-foreground)"
                                 fontSize="10"
                                 fontFamily="Inter"
                             >

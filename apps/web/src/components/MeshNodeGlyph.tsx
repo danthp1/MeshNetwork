@@ -19,7 +19,13 @@ export function MeshNodeGlyph({
                 width="24"
                 height="24"
                 fill={MESH_GLYPH_PALETTE[index % MESH_GLYPH_PALETTE.length]}
-                stroke={selected ? "#fcfdff" : required ? "#a59ac1" : "#555562"}
+                stroke={
+                    selected
+                        ? "var(--foreground)"
+                        : required
+                          ? "var(--primary)"
+                          : "var(--muted-foreground)"
+                }
                 strokeWidth={selected ? 2 : 1}
             />
         </g>

@@ -31,7 +31,9 @@ Parametern. Keine erfundenen Protokollparameter oder Universal-Funkprofile.
 
 - [x] `apps/web` als separates Node-Projekt anlegen und aus uv ausschließen.
 - [x] React/Vite/TypeScript, HashRouter und Supabase-Client mit PKCE.
-- [x] Redux Toolkit mit DevTools; keine Tokens/Passwörter im Store.
+- [x] Zustand mit Redux-/DevTools-Middleware; keine Tokens/Passwörter im Store.
+- [x] shadcn sidebar-04 mit Avatar-Menü und persönlichen Darstellungseinstellungen.
+- [x] Supabase-Preferences für Theme/Akzentfarbe mit RLS und Reload-Tests.
 - [x] Minimale shadcn-/Lucide-UI mit E-Mail-Login, Szenarienliste und Details.
 - [x] Private, ausdrücklich synthetische Beispielprojekte per RPC.
 - [ ] GitHub OAuth, Session-Wiederherstellung und Logout.
