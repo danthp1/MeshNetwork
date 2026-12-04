@@ -56,6 +56,20 @@ Im Environment `production`:
 | `SUPABASE_ACCESS_TOKEN` | Secret | Supabase Management-/CLI-Zugriff |
 | `SUPABASE_PROJECT_REF` | Variable | muss mit dem GitOps-Manifest übereinstimmen |
 
+Als Repository-Actions-Secret wird außerdem `MAPBOX_PUBLIC_TOKEN` benötigt. Es
+ist absichtlich ein öffentlicher, auf `https://danthp1.github.io` beschränkter
+`pk.`-Browser-Token mit minimalen Lese-Scopes (`styles:read`, `fonts:read`). Der
+Main-Build reicht ihn als `VITE_MAPBOX_PUBLIC_TOKEN` an Vite weiter; im
+ausgelieferten JavaScript ist ein Browser-Token grundsätzlich sichtbar. URL-
+Einschränkung, minimale Scopes, Nutzungsüberwachung und Rotation sind daher der
+Schutz. `sk.`-Tokens werden vom Build-Preflight abgewiesen.
+
+Für lokale Entwicklung kann eine nicht eingecheckte `apps/web/.env.local` einen
+separaten, auf `localhost` beschränkten `pk.`-Token enthalten. Ohne Token zeigt
+die App die Standortskizze und erzeugt keine Mapbox-Anfragen. Tokens nicht aus
+GitHub auslesen oder in Logs/Chat kopieren; bei Verdacht im Mapbox-Dashboard
+rotieren. Map Loads und Billing dort überwachen.
+
 CLI 3.5.0 erstellt für `db push` temporäre Datenbank-Login-Credentials. Im
 Release wird deshalb kein dauerhafter DB-Admin-Passwort-Secret benötigt.
 Publishable Keys sind Frontend-Konfiguration, keine Deployment-Credentials.
@@ -96,8 +110,8 @@ aber keine Produktionsjobs starten.
 Heute wird die React-App auf `https://danthp1.github.io/MeshNetwork/` und die
 Projektdokumentation unter `/MeshNetwork/docs/` veröffentlicht. Der Builder kopiert
 nur Markdown aus freigegebenen Pfaden, nicht `.env`, Supabase-Zustand oder lokale
-Artefakte. Login, Szenarienliste und Details sind implementiert. OSM-Karte und
-Planner existieren noch nicht.
+Artefakte. Login, Szenarienliste, Details und ein Mapbox-Standard-3D-Viewer sind
+implementiert. Eigene analytische OSM-Daten und der Planner existieren noch nicht.
 
 Das Build-Artefakt besteht explizit aus dem getesteten Vite-Build und der
 Dokumentation unter `/docs/`. Es wird nicht anhand zufällig vorhandener Dateien automatisch zwischen

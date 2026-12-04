@@ -3,6 +3,9 @@ name: CI
 on:
   pull_request:
   workflow_call:
+    secrets:
+      MAPBOX_PUBLIC_TOKEN:
+        required: false
   workflow_dispatch:
 
 permissions:
@@ -97,10 +100,12 @@ jobs:
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_MAPBOX_PUBLIC_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.MAPBOX_PUBLIC_TOKEN || '' }}
         run: |
           if [ "$GITHUB_REF" = "refs/heads/main" ]; then
             test -n "$VITE_SUPABASE_URL"
             test -n "$VITE_SUPABASE_PUBLISHABLE_KEY"
+            export MESHNETWORK_REQUIRE_MAPBOX_TOKEN=1
           fi
           npm run build --prefix apps/web
       - name: Combine application and Zensical documentation

@@ -1,0 +1,68 @@
+@import "mapbox-gl/dist/mapbox-gl.css";
+
+.scenario-map-viewer {
+    position: relative;
+    min-width: 0;
+}
+.scenario-map-canvas {
+    width: 100%;
+    height: 440px;
+    background: var(--muted);
+}
+.scenario-map-loading {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 8px 12px;
+    background: var(--popover);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    pointer-events: none;
+}
+.scenario-map-notice,
+.scenario-map-disclaimer {
+    margin: 0;
+    padding: 12px 20px;
+    color: var(--muted-foreground);
+    font-size: 12px;
+    line-height: 1.5;
+}
+.scenario-map-notice {
+    background: var(--muted);
+}
+.scenario-map-marker {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+.scenario-map-marker-square {
+    display: block;
+    width: 12px;
+    height: 12px;
+    background: var(--card);
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 0 2px var(--card);
+    border-radius: 0;
+}
+.scenario-map-marker.required .scenario-map-marker-square {
+    background: var(--primary);
+}
+.scenario-map-marker[aria-pressed="true"] .scenario-map-marker-square {
+    outline: 2px solid var(--foreground);
+    outline-offset: 4px;
+}
+.scenario-map-marker:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+@media (max-width: 640px) {
+    .scenario-map-canvas {
+        height: 350px;
+    }
+}

@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
-import { NetworkSketch } from "@/components/NetworkSketch";
+import { ScenarioMapViewer } from "@/components/ScenarioMapViewer";
 import { ErrorState, LoadingState } from "@/components/States";
 import {
     loadDetail,
@@ -140,7 +140,11 @@ export function ScenarioDetailPage() {
                     </TabsTrigger>
                     <TabsTrigger value="radio">Funkprofil</TabsTrigger>
                 </TabsList>
-                <TabsContent value="overview">
+                <TabsContent
+                    value="overview"
+                    forceMount
+                    hidden={state.detailTab !== "overview"}
+                >
                     <div className="detail-grid">
                         <div>
                             <Card className="map-panel">
@@ -148,16 +152,16 @@ export function ScenarioDetailPage() {
                                     <div>
                                         <h2>Standorte im Zusammenhang</h2>
                                         <p>
-                                            Schematische Vorschau deiner Planung
+                                            3D-Kartenansicht · Mapbox Standard
                                         </p>
                                     </div>
                                     <span className="preview-badge">
                                         {detail.scenario.settings.example
                                             ? "FIKTIVE DATEN"
-                                            : "STANDORTSKIZZE"}
+                                            : "NUR VIEWER"}
                                     </span>
                                 </div>
-                                <NetworkSketch
+                                <ScenarioMapViewer
                                     sites={detail.sites}
                                     selected={state.selectedSite}
                                     onSelect={(value) =>
@@ -176,8 +180,9 @@ export function ScenarioDetailPage() {
                                         <i /> Relaiskandidat
                                     </span>
                                     <span className="sketch-disclaimer">
-                                        Verbindungen sind illustrativ, nicht
-                                        berechnet.
+                                        {detail.scenario.settings.example
+                                            ? "Fiktive Standorte, keine geprüften Gebäudezuordnungen."
+                                            : "Keine berechneten Funkverbindungen."}
                                     </span>
                                 </div>
                             </Card>

@@ -2,8 +2,8 @@
 
 `apps/web` enthält Vite/React/TypeScript, shadcn (Radix), Lucide und Zustand.
 Die aktuelle UI ist bewusst minimal: Anmeldung, kompakte Szenarienliste und
-Detailansicht mit Standorten und Funkprofil. Keine Marketing-Hero-Flächen oder
-dekorativen Statistik-/Karten-Kacheln.
+Detailansicht mit 3D-Kartenviewer, Standorten und Funkprofil. Keine Marketing-
+Hero-Flächen oder dekorativen Statistik-/Karten-Kacheln.
 
 Art Direction: Nur Login/Registrierung verwendet einen dezenten Lo-Fi-Glyph-
 Hintergrund mit langsamer CSS-Rotation. Der Workspace bleibt ohne Hintergrundbild.
@@ -25,6 +25,21 @@ als GeoJSON; fremde Details bleiben unzugänglich.
 Die öffentliche Demo ist davon getrennt. Sie erzeugt keinen Fake-Login und
 keine Cloud-Daten. Verbindungen sind nur Skizzen, keine Funkberechnung.
 
+## 3D-Kartenviewer
+
+Die Planungsübersicht lädt Mapbox GL JS erst, wenn ein gültiger öffentlicher
+`pk.`-Token vorhanden ist. Sie verwendet Mapbox Standard mit 3D-Gebäuden,
+passt den Tag-/Nachtstil an die Darstellung an und hält genau eine Karteninstanz
+pro geöffneter Szenarioansicht in React-Refs. Standortauswahl, Themewechsel und
+neue Standortdaten aktualisieren diese Instanz ohne Neuinitialisierung. Marker
+bleiben statische Quadrate.
+
+Die Karte ist nur ein Viewer. Sichtbare Mapbox-Geometrie wird weder in Zustand
+kopiert noch als vollständiger OSM-Datensatz für Routing oder Funkberechnung
+behandelt. Dafür werden später eigene, versionierte Analyse-Daten in Supabase
+benötigt; Zustand hält dann nur den begrenzten Arbeitsausschnitt. Bei fehlendem
+Token, WebGL- oder Netzwerkfehler bleibt die Standortskizze nutzbar.
+
 ## Zustand und Tests
 
 Ein Zustand-Store mit `redux()`- und `devtools()`-Middleware verwaltet Szenarien,
@@ -37,8 +52,9 @@ alte asynchrone Antworten dürfen keine fremde Session wieder befüllen.
 Tests: Store/Reducer, SQL-RLS/RPC, Desktop-/Mobilnavigation und tatsächliches
 lokales Login → Beispielszenarien → Detail → Reload → Logout.
 
-Die CI erzeugt den Vite-Build mit ausschließlich öffentlichen Supabase-Variablen
-und veröffentlicht ihn zusammen mit der Dokumentation unter `/docs/`.
+Die CI erzeugt den Vite-Build mit ausschließlich öffentlichen Supabase- und
+Mapbox-Browservariablen und veröffentlicht ihn zusammen mit der Dokumentation
+unter `/docs/`. Pull Requests und Browsertests verwenden keinen Live-Mapbox-Token.
 
 ## Sidebar und Preferences
 

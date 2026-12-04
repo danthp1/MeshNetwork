@@ -10,7 +10,7 @@ const local = localAuth
           ),
       )
     : null;
-const port = localAuth ? 5180 : 5173;
+const port = localAuth ? 5180 : 5181;
 export default defineConfig({
     workers: 2,
     testDir: "./tests",
@@ -19,15 +19,19 @@ export default defineConfig({
         trace: "retain-on-failure",
     },
     webServer: {
-        command: `npm run dev -- --host 127.0.0.1 --port ${port}${localAuth ? " --bypass-lock" : ""}`,
+        command: `npm run dev -- --host 127.0.0.1 --port ${port} --bypass-lock`,
         url: `http://127.0.0.1:${port}/MeshNetwork/`,
-        reuseExistingServer: !localAuth && !process.env.CI,
-        env: localAuth
-            ? {
-                  VITE_SUPABASE_URL: "http://127.0.0.1:54321",
-                  VITE_SUPABASE_PUBLISHABLE_KEY: local.PUBLISHABLE_KEY,
-              }
-            : undefined,
+        reuseExistingServer: false,
+        env: {
+            VITE_MAPBOX_PUBLIC_TOKEN: "",
+            MESHNETWORK_REQUIRE_MAPBOX_TOKEN: "0",
+            ...(localAuth
+                ? {
+                      VITE_SUPABASE_URL: "http://127.0.0.1:54321",
+                      VITE_SUPABASE_PUBLISHABLE_KEY: local.PUBLISHABLE_KEY,
+                  }
+                : {}),
+        },
     },
     projects: [
         { name: "chromium", use: { ...devices["Desktop Chrome"] } },

@@ -68,6 +68,11 @@ guest selections persist locally in the browser and survive reload. Account
 preferences always take precedence over guest settings. Existing `accent_color`
 identifiers remain database-compatible.
 
+Scenario planning includes a lazily loaded Mapbox Standard 3D viewer when
+`VITE_MAPBOX_PUBLIC_TOKEN` contains a public `pk.` token. Without it, the same
+static-square site selection remains available as an offline schematic. Mapbox
+is viewer-only; analytical OSM/building data remains a separate future dataset.
+
 These tests create and remove temporary local users only, never cloud users.
 CI verifies desktop/mobile navigation and real login/scenario persistence. The
 main release builds this app and publishes documentation alongside it at `/docs/`.
