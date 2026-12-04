@@ -135,7 +135,7 @@ it("uses a reduced side-view map and marks 3D buildings instead of point markers
             bearing: -35,
             config: {
                 basemap: expect.objectContaining({
-                    theme: "monochrome",
+                    theme: "default",
                     show3dObjects: true,
                     show3dBuildings: true,
                     show3dFacades: true,
@@ -163,6 +163,11 @@ it("uses a reduced side-view map and marks 3D buildings instead of point markers
         expect.anything(),
         expect.objectContaining({ select: true }),
     );
+    const coverage = map.sources.get("mesh-coverage-preview");
+    await waitFor(() => expect(coverage.setData).toHaveBeenCalled());
+    expect(coverage.setData.mock.calls.at(-1)[0].features).toHaveLength(4);
+    expect(screen.getByText("Reichweitenvorschau")).toBeVisible();
+    expect(screen.getByText("0–600 m · qualitativ")).toBeVisible();
     const interaction = map.interactions.get("mesh-building-click");
     act(() => interaction.handler({ feature: mock.features[0] }));
     expect(next).toHaveBeenCalledWith(sites[0].id);
@@ -200,6 +205,13 @@ it("draws a connected illustrative network and updates it without rebuilding the
             id: "mesh-building-connections-line",
             type: "line",
             slot: "top",
+        }),
+    );
+    expect(map.addLayer).toHaveBeenCalledWith(
+        expect.objectContaining({
+            id: "mesh-coverage-preview-fill",
+            type: "fill",
+            slot: "middle",
         }),
     );
     const source = map.sources.get("mesh-building-connections");

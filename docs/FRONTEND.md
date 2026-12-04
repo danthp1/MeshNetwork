@@ -42,6 +42,14 @@ Die Linien zwischen diesen Gebäudeknoten bilden einen zusammenhängenden,
 illustrativen Entwurf und kein berechnetes Funkergebnis. Die Offline-
 Standortskizze behält ihre statischen Quadrate.
 
+Ein Klick auf einen zugeordneten Baukörper zeigt vier farbige, konzentrische
+Signalbänder bis 600 m. Diese Fläche ist ausdrücklich eine qualitative
+Interaktions- und Darstellungsvorschau. Anders als der Meshtastic Site Planner
+verwendet sie noch kein ITM/Longley-Rice-Modell, kein SRTM-Geländeraster und
+keine berechneten dBm-Werte. Eine belastbare Coverage-Heatmap muss später aus
+versionierten Eingabedaten und einem getesteten Berechnungslauf stammen; die
+Viewer-Schicht kann dessen Raster oder Iso-Konturen anschließend darstellen.
+
 Die Karte ist nur ein Viewer. Sichtbare Mapbox-Geometrie wird weder in Zustand
 kopiert noch als vollständiger OSM-Datensatz für Routing oder Funkberechnung
 behandelt. Dafür werden später eigene, versionierte Analyse-Daten in Supabase

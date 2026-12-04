@@ -184,6 +184,10 @@ export function ScenarioDetailPage() {
                                         <i className="legend-connection" />{" "}
                                         Entwurfsverbindung
                                     </span>
+                                    <span>
+                                        <i className="legend-coverage" />{" "}
+                                        Qualitative Reichweite nach Klick
+                                    </span>
                                     <span className="sketch-disclaimer">
                                         {detail.scenario.settings.example
                                             ? "Fiktive Standorte werden nur visuell dem nächsten Gebäude zugeordnet."

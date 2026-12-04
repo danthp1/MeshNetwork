@@ -19,6 +19,10 @@ const BUILDINGS_TARGET = {
 const BUILDING_RADII = [4, 10, 20, 36];
 const CONNECTION_SOURCE = "mesh-building-connections";
 const CONNECTION_LAYER = "mesh-building-connections-line";
+const COVERAGE_SOURCE = "mesh-coverage-preview";
+const COVERAGE_FILL_LAYER = "mesh-coverage-preview-fill";
+const COVERAGE_LINE_LAYER = "mesh-coverage-preview-line";
+const COVERAGE_RADIUS_M = 600;
 
 type BuildingNode = {
     siteId: string;
@@ -54,10 +58,60 @@ function featureKey(feature: TargetFeature) {
     return `${feature.namespace ?? "building"}:${String(feature.id)}`;
 }
 function mapColors() {
-    const style = getComputedStyle(document.documentElement);
+    const root = document.documentElement;
+    const style = getComputedStyle(root);
+    const dark = root.dataset.theme !== "light";
     return {
         highlight: style.getPropertyValue("--ring").trim() || "#828fff",
         selected: style.getPropertyValue("--primary").trim() || "#5e6ad2",
+        land: dark ? "#18191f" : "#e9e9ec",
+        water: dark ? "#111820" : "#dce8ed",
+        roads: dark ? "#363842" : "#c4c6cc",
+        buildings: dark ? "#292b33" : "#c9cbd1",
+    };
+}
+type CoverageData = {
+    type: "FeatureCollection";
+    features: {
+        type: "Feature";
+        properties: { strength: number; label: string };
+        geometry: { type: "Polygon"; coordinates: [number, number][][] };
+    }[];
+};
+function coverageData(
+    center: [number, number] | null,
+    radiusM = COVERAGE_RADIUS_M,
+): CoverageData {
+    if (!center) return { type: "FeatureCollection", features: [] };
+    const bands = [
+        { fraction: 1, strength: 1, label: "Randbereich" },
+        { fraction: 0.75, strength: 2, label: "Schwach" },
+        { fraction: 0.5, strength: 3, label: "Mittel" },
+        { fraction: 0.25, strength: 4, label: "Stark" },
+    ];
+    const [lng, lat] = center;
+    const latitudeRadians = (lat * Math.PI) / 180;
+    return {
+        type: "FeatureCollection",
+        features: bands.map(({ fraction, strength, label }) => {
+            const radius = radiusM * fraction;
+            const latitudeRadius = radius / 111_320;
+            const longitudeRadius =
+                radius / (111_320 * Math.max(0.01, Math.cos(latitudeRadians)));
+            const coordinates: [number, number][] = [];
+            for (let index = 0; index <= 64; index += 1) {
+                const angle = (index / 64) * Math.PI * 2;
+                coordinates.push([
+                    lng + Math.cos(angle) * longitudeRadius,
+                    lat + Math.sin(angle) * latitudeRadius,
+                ]);
+            }
+            return {
+                type: "Feature",
+                properties: { strength, label },
+                geometry: { type: "Polygon", coordinates: [coordinates] },
+            };
+        }),
     };
 }
 type ConnectionData = {
@@ -145,11 +199,13 @@ export function ScenarioMapViewer(props: Props) {
     );
     const [notice, setNotice] = useState<string | null>(config.error);
     const [mappedBuildings, setMappedBuildings] = useState(0);
+    const [coverageSiteId, setCoverageSiteId] = useState<string | null>(null);
     const container = useRef<HTMLDivElement>(null);
     const mapRef = useRef<Map | null>(null);
     const buildingNodes = useRef<BuildingNode[]>([]);
     const latest = useRef(props);
     const syncSites = useRef<(() => void) | null>(null);
+    const syncCoverage = useRef<((siteId: string | null) => void) | null>(null);
 
     useEffect(() => {
         latest.current = props;
@@ -165,6 +221,7 @@ export function ScenarioMapViewer(props: Props) {
                 // A tile can leave the viewport between selection and repaint.
             }
         });
+        syncCoverage.current?.(props.selected);
     }, [props]);
     useEffect(() => {
         syncSites.current?.();
@@ -197,6 +254,7 @@ export function ScenarioMapViewer(props: Props) {
             }
             buildingNodes.current = [];
             if (!cancelled) setMappedBuildings(0);
+            syncCoverage.current?.(null);
         }
 
         function dispose() {
@@ -208,6 +266,7 @@ export function ScenarioMapViewer(props: Props) {
             canvas?.removeEventListener("webglcontextlost", contextLost);
             clearBuildingNodes();
             syncSites.current = null;
+            syncCoverage.current = null;
             map?.removeInteraction("mesh-building-click");
             map?.off("load", onLoad);
             map?.off("error", onError);
@@ -256,6 +315,24 @@ export function ScenarioMapViewer(props: Props) {
                 "colorBuildingSelect",
                 colors.selected,
             );
+            map.setConfigProperty("basemap", "colorLand", colors.land);
+            map.setConfigProperty("basemap", "colorWater", colors.water);
+            map.setConfigProperty("basemap", "colorRoads", colors.roads);
+            map.setConfigProperty("basemap", "colorMotorways", colors.roads);
+            map.setConfigProperty("basemap", "colorTrunks", colors.roads);
+            map.setConfigProperty(
+                "basemap",
+                "colorBuildings",
+                colors.buildings,
+            );
+            for (const property of [
+                "colorCommercial",
+                "colorEducation",
+                "colorMedical",
+                "colorIndustrial",
+                "colorGreenspace",
+            ])
+                map.setConfigProperty("basemap", property, colors.land);
             map.setPaintProperty(
                 CONNECTION_LAYER,
                 "line-color",
@@ -308,7 +385,18 @@ export function ScenarioMapViewer(props: Props) {
                                 showTransitLabels: false,
                                 showAdminBoundaries: false,
                                 showPedestrianRoads: false,
-                                theme: "monochrome",
+                                theme: "default",
+                                colorLand: colors.land,
+                                colorWater: colors.water,
+                                colorRoads: colors.roads,
+                                colorMotorways: colors.roads,
+                                colorTrunks: colors.roads,
+                                colorBuildings: colors.buildings,
+                                colorCommercial: colors.land,
+                                colorEducation: colors.land,
+                                colorMedical: colors.land,
+                                colorIndustrial: colors.land,
+                                colorGreenspace: colors.land,
                                 colorBuildingHighlight: colors.highlight,
                                 colorBuildingSelect: colors.selected,
                             },
@@ -423,13 +511,74 @@ export function ScenarioMapViewer(props: Props) {
                                         nodes.map((node) => node.coordinate),
                                     ),
                                 );
+                                syncCoverage.current?.(latest.current.selected);
                                 if (!cancelled)
                                     setMappedBuildings(nodes.length);
                             });
                         }
                     };
+                    syncCoverage.current = (siteId) => {
+                        if (!map || disposed) return;
+                        const source = map.getSource(COVERAGE_SOURCE) as
+                            GeoJSONSource | undefined;
+                        const node = buildingNodes.current.find(
+                            (item) => item.siteId === siteId,
+                        );
+                        source?.setData(coverageData(node?.coordinate ?? null));
+                        if (!cancelled) setCoverageSiteId(node?.siteId ?? null);
+                    };
                     map.once("style.load", () => {
                         if (!map || disposed) return;
+                        map.addSource(COVERAGE_SOURCE, {
+                            type: "geojson",
+                            data: coverageData(null),
+                        });
+                        map.addLayer({
+                            id: COVERAGE_FILL_LAYER,
+                            type: "fill",
+                            source: COVERAGE_SOURCE,
+                            slot: "middle",
+                            layout: {
+                                "fill-sort-key": ["get", "strength"],
+                            },
+                            paint: {
+                                "fill-color": [
+                                    "match",
+                                    ["get", "strength"],
+                                    4,
+                                    "#22c55e",
+                                    3,
+                                    "#eab308",
+                                    2,
+                                    "#f97316",
+                                    "#ef4444",
+                                ],
+                                "fill-opacity": 0.22,
+                                "fill-emissive-strength": 0.55,
+                            },
+                        });
+                        map.addLayer({
+                            id: COVERAGE_LINE_LAYER,
+                            type: "line",
+                            source: COVERAGE_SOURCE,
+                            slot: "middle",
+                            paint: {
+                                "line-color": [
+                                    "match",
+                                    ["get", "strength"],
+                                    4,
+                                    "#22c55e",
+                                    3,
+                                    "#eab308",
+                                    2,
+                                    "#f97316",
+                                    "#ef4444",
+                                ],
+                                "line-width": 1,
+                                "line-opacity": 0.65,
+                                "line-emissive-strength": 0.7,
+                            },
+                        });
                         map.addSource(CONNECTION_SOURCE, {
                             type: "geojson",
                             data: connectionData(latest.current.sites),
@@ -525,6 +674,16 @@ export function ScenarioMapViewer(props: Props) {
                             {mappedBuildings}/{props.sites.length} Gebäude als
                             Mesh-Knoten markiert
                         </p>
+                    )}
+                    {coverageSiteId && (
+                        <div
+                            className="scenario-coverage-status"
+                            aria-live="polite"
+                        >
+                            <strong>Reichweitenvorschau</strong>
+                            <span>0–{COVERAGE_RADIUS_M} m · qualitativ</span>
+                            <i aria-hidden="true" />
+                        </div>
                     )}
                 </>
             )}

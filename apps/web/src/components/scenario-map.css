@@ -45,6 +45,37 @@
     line-height: 1.3;
     pointer-events: none;
 }
+.scenario-coverage-status {
+    position: absolute;
+    top: 54px;
+    left: 14px;
+    display: grid;
+    gap: 3px;
+    min-width: 168px;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--popover) 92%, transparent);
+    color: var(--foreground);
+    font-size: 10px;
+    line-height: 1.3;
+    pointer-events: none;
+}
+.scenario-coverage-status strong {
+    font-size: 11px;
+    font-weight: 500;
+}
+.scenario-coverage-status span {
+    color: var(--muted-foreground);
+}
+.scenario-coverage-status i {
+    display: block;
+    width: 100%;
+    height: 4px;
+    margin-top: 4px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #22c55e, #eab308, #f97316, #ef4444);
+}
 @media (max-width: 640px) {
     .scenario-map-canvas {
         height: 350px;
