@@ -11,47 +11,66 @@ import { demoDetail } from "@/lib/demo";
 import { ScenarioMapViewer } from "./ScenarioMapViewer";
 
 const mock = vi.hoisted(() => {
-    const instances: {
-        container: HTMLElement;
-        canvas: HTMLCanvasElement;
-        handlers: globalThis.Map<string, () => void>;
-        fitBounds: ReturnType<typeof vi.fn>;
-        setConfigProperty: ReturnType<typeof vi.fn>;
-        resize: ReturnType<typeof vi.fn>;
-        remove: ReturnType<typeof vi.fn>;
-    }[] = [];
+    type Callback = (...args: any[]) => void;
+    const instances: any[] = [];
+    const features: any[] = [];
     const supported = vi.fn(() => true);
     const Map = vi.fn(function (
-        this: (typeof instances)[number],
+        this: any,
         options: { container: HTMLElement },
     ) {
         this.container = options.container;
         this.canvas = document.createElement("canvas");
         this.container.appendChild(this.canvas);
-        this.handlers = new globalThis.Map();
+        this.handlers = new globalThis.Map<string, Callback>();
+        this.interactions = new globalThis.Map<string, any>();
+        this.sources = new globalThis.Map<string, any>();
         this.fitBounds = vi.fn();
         this.setConfigProperty = vi.fn();
+        this.setPaintProperty = vi.fn();
+        this.setFeatureState = vi.fn();
+        this.queryRenderedFeatures = vi.fn(
+            (box: [[number, number], [number, number]]) => {
+                const center = ((box[0][0] + box[1][0]) / 2).toFixed(3);
+                const feature = {
+                    id: `building-${center}`,
+                    namespace: "test",
+                    properties: { group: "building-3d" },
+                };
+                features.push(feature);
+                return [feature];
+            },
+        );
+        this.project = vi.fn(([lng, lat]: [number, number]) => ({
+            x: lng * 1000,
+            y: lat * 1000,
+        }));
         this.resize = vi.fn();
-        this.remove = vi.fn(() => this.container.replaceChildren());
+        this.remove = vi.fn(() => {
+            this.handlers.clear();
+            this.container.replaceChildren();
+        });
         instances.push(this);
         return Object.assign(this, {
             addControl: vi.fn(),
-            on: (event: string, callback: () => void) =>
+            addInteraction: vi.fn((id: string, interaction: any) =>
+                this.interactions.set(id, interaction),
+            ),
+            removeInteraction: vi.fn((id: string) =>
+                this.interactions.delete(id),
+            ),
+            addSource: vi.fn((id: string, source: any) =>
+                this.sources.set(id, { ...source, setData: vi.fn() }),
+            ),
+            getSource: vi.fn((id: string) => this.sources.get(id)),
+            addLayer: vi.fn(),
+            on: (event: string, callback: Callback) =>
+                this.handlers.set(event, callback),
+            once: (event: string, callback: Callback) =>
                 this.handlers.set(event, callback),
             off: (event: string) => this.handlers.delete(event),
             getCanvas: () => this.canvas,
         });
-    });
-    const Marker = vi.fn(function (options: { element: HTMLElement }) {
-        const marker = {
-            setLngLat: vi.fn().mockReturnThis(),
-            addTo: vi.fn((map: (typeof instances)[number]) => {
-                map.container.appendChild(options.element);
-                return marker;
-            }),
-            remove: vi.fn(() => options.element.remove()),
-        };
-        return marker;
     });
     const bounds: unknown[] = [];
     const LngLatBounds = vi.fn(function () {
@@ -59,16 +78,18 @@ const mock = vi.hoisted(() => {
             extend: vi.fn((coordinates: unknown) => bounds.push(coordinates)),
         };
     });
-    return { instances, Map, Marker, LngLatBounds, bounds, supported };
+    return { instances, Map, LngLatBounds, bounds, features, supported };
 });
 vi.mock("mapbox-gl", () => ({
     default: { ...mock, NavigationControl: class {} },
 }));
+
 const resizeDisconnect = vi.fn();
 beforeEach(() => {
     vi.clearAllMocks();
     mock.instances.length = 0;
     mock.bounds.length = 0;
+    mock.features.length = 0;
     mock.supported.mockReturnValue(true);
     vi.stubEnv("VITE_MAPBOX_PUBLIC_TOKEN", "pk.test.signature");
     vi.stubGlobal(
@@ -86,14 +107,18 @@ afterEach(() => {
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
 });
+
 const sites = demoDetail("demo-1").sites;
 async function mapReady() {
     await waitFor(() => expect(mock.Map).toHaveBeenCalledTimes(1));
-    act(() => mock.instances[0].handlers.get("load")?.());
-    return mock.instances[0];
+    const map = mock.instances[0];
+    act(() => map.handlers.get("style.load")?.());
+    act(() => map.handlers.get("load")?.());
+    act(() => map.handlers.get("idle")?.());
+    return map;
 }
 
-it("creates one Standard map in StrictMode and reuses it for selection, theme and callback updates", async () => {
+it("uses a reduced side-view map and marks 3D buildings instead of point markers", async () => {
     const first = vi.fn(),
         next = vi.fn();
     const view = render(
@@ -106,10 +131,25 @@ it("creates one Standard map in StrictMode and reuses it for selection, theme an
         expect.objectContaining({
             style: "mapbox://styles/mapbox/standard",
             accessToken: "pk.test.signature",
-            pitch: 55,
+            pitch: 70,
+            bearing: -35,
+            config: {
+                basemap: expect.objectContaining({
+                    theme: "monochrome",
+                    show3dObjects: true,
+                    show3dBuildings: true,
+                    show3dFacades: true,
+                    showPointOfInterestLabels: false,
+                }),
+            },
         }),
     );
-    expect(mock.Marker).toHaveBeenCalledTimes(5);
+    expect(view.container.querySelector(".scenario-map-marker")).toBeNull();
+    expect(
+        screen.getByText(/5\/5 Gebäude als Mesh-Knoten markiert/),
+    ).toBeVisible();
+    expect(map.setFeatureState).toHaveBeenCalledTimes(5);
+
     view.rerender(
         <StrictMode>
             <ScenarioMapViewer
@@ -119,49 +159,67 @@ it("creates one Standard map in StrictMode and reuses it for selection, theme an
             />
         </StrictMode>,
     );
-    const marker = screen.getByRole("button", {
-        name: "Standort Hauptgebäude auswählen",
-    });
-    expect(marker).toHaveAttribute("aria-pressed", "true");
-    fireEvent.click(marker);
+    expect(map.setFeatureState).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.objectContaining({ select: true }),
+    );
+    const interaction = map.interactions.get("mesh-building-click");
+    act(() => interaction.handler({ feature: mock.features[0] }));
     expect(next).toHaveBeenCalledWith(sites[0].id);
     expect(first).not.toHaveBeenCalled();
+
     await act(async () => {
         document.documentElement.dataset.theme = "light";
     });
-    expect(map.setConfigProperty).toHaveBeenLastCalledWith(
+    expect(map.setConfigProperty).toHaveBeenCalledWith(
         "basemap",
         "lightPreset",
         "day",
     );
+    expect(map.setPaintProperty).toHaveBeenCalledWith(
+        "mesh-building-connections-line",
+        "line-color",
+        expect.any(String),
+    );
     expect(mock.Map).toHaveBeenCalledTimes(1);
-    expect(mock.Marker).toHaveBeenCalledTimes(5);
     expect(map.fitBounds).toHaveBeenCalledTimes(1);
     view.unmount();
+    expect(map.removeInteraction).toHaveBeenCalledWith("mesh-building-click");
     expect(map.remove).toHaveBeenCalledTimes(1);
     expect(resizeDisconnect).toHaveBeenCalledTimes(1);
     expect(map.handlers.size).toBe(0);
 });
-it("updates sites and bounds without rebuilding the map and treats names as text", async () => {
+
+it("draws a connected illustrative network and updates it without rebuilding the map", async () => {
     const view = render(
         <ScenarioMapViewer sites={sites} selected={null} onSelect={vi.fn()} />,
     );
     const map = await mapReady();
-    const name = '<img src=x onerror="alert(1)">';
+    expect(map.addLayer).toHaveBeenCalledWith(
+        expect.objectContaining({
+            id: "mesh-building-connections-line",
+            type: "line",
+            slot: "top",
+        }),
+    );
+    const source = map.sources.get("mesh-building-connections");
+    expect(source.data.features).toHaveLength(4);
     view.rerender(
         <ScenarioMapViewer
-            sites={[{ ...sites[0], name }]}
+            sites={sites.slice(0, 3)}
             selected={null}
             onSelect={vi.fn()}
         />,
     );
-    expect(
-        screen.getByRole("button", { name: `Standort ${name} auswählen` }),
-    ).toHaveAttribute("title", name);
-    expect(view.container.querySelector("img")).toBeNull();
+    expect(source.setData).toHaveBeenCalledWith(
+        expect.objectContaining({ features: expect.any(Array) }),
+    );
+    const update = source.setData.mock.calls.at(-1)[0];
+    expect(update.features).toHaveLength(2);
     expect(map.fitBounds).toHaveBeenCalledTimes(2);
     expect(mock.Map).toHaveBeenCalledTimes(1);
 });
+
 it("does not load the SDK or create map requests without a token", () => {
     vi.stubEnv("VITE_MAPBOX_PUBLIC_TOKEN", "");
     render(
@@ -176,6 +234,7 @@ it("does not load the SDK or create map requests without a token", () => {
         screen.getByRole("button", { name: "Standort Hauptgebäude auswählen" }),
     ).toBeVisible();
 });
+
 it("refuses secret tokens without exposing them in the UI", () => {
     vi.stubEnv("VITE_MAPBOX_PUBLIC_TOKEN", "sk.do-not-expose.signature");
     render(
@@ -187,6 +246,7 @@ it("refuses secret tokens without exposing them in the UI", () => {
     expect(document.body).not.toHaveTextContent("do-not-expose");
     expect(mock.Map).not.toHaveBeenCalled();
 });
+
 it("uses an interactive fallback when WebGL is unsupported", async () => {
     mock.supported.mockReturnValue(false);
     render(
@@ -197,6 +257,7 @@ it("uses an interactive fallback when WebGL is unsupported", async () => {
     );
     expect(mock.Map).not.toHaveBeenCalled();
 });
+
 it("disposes failed initialization and never renders request errors with credentials", async () => {
     render(
         <ScenarioMapViewer sites={sites} selected={null} onSelect={vi.fn()} />,
@@ -212,6 +273,7 @@ it("disposes failed initialization and never renders request errors with credent
         screen.getByRole("button", { name: "Standort Hauptgebäude auswählen" }),
     ).toBeVisible();
 });
+
 it("keeps the map for later tile errors but falls back on lost WebGL", async () => {
     render(
         <ScenarioMapViewer sites={sites} selected={null} onSelect={vi.fn()} />,
@@ -226,7 +288,8 @@ it("keeps the map for later tile errors but falls back on lost WebGL", async () 
         "3D-Grafik ist nicht mehr verfügbar",
     );
 });
-it("skips invalid coordinates instead of sending them to Mapbox", async () => {
+
+it("skips invalid coordinates instead of querying Mapbox buildings", async () => {
     render(
         <ScenarioMapViewer
             sites={[
@@ -240,9 +303,10 @@ it("skips invalid coordinates instead of sending them to Mapbox", async () => {
         />,
     );
     const map = await mapReady();
-    expect(mock.Marker).not.toHaveBeenCalled();
+    expect(map.queryRenderedFeatures).not.toHaveBeenCalled();
     expect(map.fitBounds).not.toHaveBeenCalled();
 });
+
 it("cancels an unmounted viewer before the lazy import initializes a map", async () => {
     const view = render(
         <ScenarioMapViewer sites={sites} selected={null} onSelect={vi.fn()} />,

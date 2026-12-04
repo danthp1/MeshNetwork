@@ -24,7 +24,7 @@ test("token-free browser tests use the schematic without live Mapbox requests", 
     await expect(page.locator(".scenario-map-viewer")).toBeVisible();
     await expect(
         page.getByText(
-            "Fiktive Standorte, keine geprüften Gebäudezuordnungen.",
+            "Fiktive Standorte werden nur visuell dem nächsten Gebäude zugeordnet.",
         ),
     ).toBeVisible();
     expect(requests).toEqual([]);

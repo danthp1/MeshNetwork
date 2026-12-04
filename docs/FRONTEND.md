@@ -30,9 +30,17 @@ keine Cloud-Daten. Verbindungen sind nur Skizzen, keine Funkberechnung.
 Die Planungsübersicht lädt Mapbox GL JS erst, wenn ein gültiger öffentlicher
 `pk.`-Token vorhanden ist. Sie verwendet Mapbox Standard mit 3D-Gebäuden,
 passt den Tag-/Nachtstil an die Darstellung an und hält genau eine Karteninstanz
-pro geöffneter Szenarioansicht in React-Refs. Standortauswahl, Themewechsel und
-neue Standortdaten aktualisieren diese Instanz ohne Neuinitialisierung. Marker
-bleiben statische Quadrate.
+pro geöffneter Szenarioansicht in React-Refs. Die Basiskarte ist monochrom und
+reduziert Beschriftungen, POIs, Bäume und Landmarken zugunsten einer seitlichen
+3D-Gebäudeansicht. Standortauswahl, Themewechsel und neue Standortdaten
+aktualisieren diese Instanz ohne Neuinitialisierung.
+
+Im Mapbox-Viewer ersetzen hervorgehobene 3D-Baukörper die Punktmarker. Bis
+eigene OSM-Gebäude importiert und per `sites.building_id` verbunden sind, wird
+jeder Standort nur visuell dem nächsten gerenderten Mapbox-Gebäude zugeordnet.
+Die Linien zwischen diesen Gebäudeknoten bilden einen zusammenhängenden,
+illustrativen Entwurf und kein berechnetes Funkergebnis. Die Offline-
+Standortskizze behält ihre statischen Quadrate.
 
 Die Karte ist nur ein Viewer. Sichtbare Mapbox-Geometrie wird weder in Zustand
 kopiert noch als vollständiger OSM-Datensatz für Routing oder Funkberechnung

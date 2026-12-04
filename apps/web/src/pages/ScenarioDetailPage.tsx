@@ -173,16 +173,21 @@ export function ScenarioDetailPage() {
                                 />
                                 <div className="map-legend">
                                     <span>
-                                        <i className="legend-required" />{" "}
-                                        Pflichtstandort
+                                        <i className="legend-building" />{" "}
+                                        Gebäudeknoten
                                     </span>
                                     <span>
-                                        <i /> Relaiskandidat
+                                        <i className="legend-building-selected" />{" "}
+                                        Ausgewähltes Gebäude
+                                    </span>
+                                    <span>
+                                        <i className="legend-connection" />{" "}
+                                        Entwurfsverbindung
                                     </span>
                                     <span className="sketch-disclaimer">
                                         {detail.scenario.settings.example
-                                            ? "Fiktive Standorte, keine geprüften Gebäudezuordnungen."
-                                            : "Keine berechneten Funkverbindungen."}
+                                            ? "Fiktive Standorte werden nur visuell dem nächsten Gebäude zugeordnet."
+                                            : "Gebäudezuordnung im Viewer ist noch nicht persistent."}
                                     </span>
                                 </div>
                             </Card>

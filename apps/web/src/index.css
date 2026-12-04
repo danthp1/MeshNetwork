@@ -965,6 +965,23 @@ input,
     border-color: #b3b1de;
     background: #9e9ccc;
 }
+.map-legend i.legend-building {
+    border-color: var(--ring);
+    background: var(--ring);
+    border-radius: 2px;
+}
+.map-legend i.legend-building-selected {
+    border-color: var(--primary);
+    background: var(--primary);
+    border-radius: 2px;
+}
+.map-legend i.legend-connection {
+    width: 14px;
+    height: 2px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ring);
+}
 .sketch-disclaimer {
     width: 100%;
     color: #7c7c8b;
