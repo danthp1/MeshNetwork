@@ -2,8 +2,10 @@
 
 Stand: **9. Dezember 2026**. Dies ist eine experimentelle Entwicklungsarchitektur,
 keine Freigabe für verlässliche reale Funkabdeckung. Die CNN-/MLP-Baseline ist
-trainiert; die begrenzte AutoML-Suche wurde gestartet. Testgebiete bleiben für die abschließende Evaluation
-reserviert.
+trainiert und blieb nach acht AutoML-Versuchen der Gewinner. Modell und Schwelle
+wurden vor der einmaligen Auswertung der zurückgehaltenen Testgebiete eingefroren.
+Die Ziele sind auf qualifizierten Simulationsreferenzen erfüllt, nicht im Feld
+oder auf der vollständigen Karte.
 
 ## Beschlossener Ablauf
 
@@ -33,7 +35,7 @@ vordefinierte Relaisstandorte oder eine separate Relais-Geräteklasse.
 | Referenz-Qualitätsprüfung | Seed-/Budget-Konsistenz, eindeutige Pfade, Quarantäne | Lokal implementiert; Gesamtprüfung noch nicht bestanden |
 | Profilgenerator | Höhen-/Hindernisprofile und zusätzliche Geometriemerkmale | Lokal für 92.279 qualifizierte Referenzen erzeugt |
 | Datenprüfung und Samplinggewichte | Duplikate, Einheiten, Split-Leakage und ausgewogene Trainingsverluste | Prüfung bestanden; keine Originaldaten verändert |
-| CNN-/MLP-Student | Schnelle Verlust-/Abdeckungsschätzung | Baseline trainiert; finale Tests noch geschlossen |
+| CNN-/MLP-Student | Schnelle Verlust-/Abdeckungsschätzung | Baseline nach AutoML beibehalten; qualifizierter Test bestanden, experimentell |
 | ONNX-Inferenz | Kleine portable Modellgraphen, ohne PyTorch oder Sionna zur Laufzeit | Experimentelle Implementierung |
 | Planner | Gebäude auswählen, Funkkanten und zusammenhängendes Netz optimieren | Separater lokaler Entwicklungsbaustein |
 | FastAPI-Dienst | Autorisierte, begrenzte Import-/Berechnungsschnittstelle | Geplant; kein produktiver Trainingsdienst |
@@ -69,9 +71,11 @@ mit einer vollständigen oder vermessenen Funkkarte.
 | Kalibrierung | 3 | 11.734 |
 | Abschließender Test | 3 | 9.634 |
 
-Die Testgebiete wurden noch nicht am neuen Studenten ausgewertet. Bei einer
-späteren Evaluation müssen ausgeschlossene Referenzen und die geringe Zahl
-unabhängiger geografischer Gebiete neben den Modellmetriken berichtet werden.
+Die drei neuen Testgebiete wurden nach abgeschlossener Modell-/Schwellenwahl
+genau einmal ausgewertet. Von 12.544 rohen Testreferenzen waren **2.910 ungeklärt**
+und ausgeschlossen; die Ergebnisse gelten nur für die verbleibenden 9.634 Punkte.
+Die geringe Zahl unabhängiger Gebiete und korrelierte Punkte/Höhenszenarien
+begrenzen die Aussagekraft. Dieser Test darf nicht mehr zur Modellwahl dienen.
 
 ### Datenbereinigung und Aufbereitung
 
@@ -92,6 +96,22 @@ nicht zu korrekten Labels. Gültige stark abgeschattete Fälle werden nicht als
 „Ausreißer“ gelöscht; fehlende Pfadverluste werden nicht als null aufgefüllt.
 
 ## Modellarchitektur
+
+![CNN und MLP im Funkmodell: lokale Profilfilter und vollständig verbundene Skalar-Schichten](assets/radio/cnn-vs-mlp.png)
+
+**Blau: CNN** – kleine Filter verarbeiten benachbarte Streckenpositionen und
+verwenden dieselben Gewichte entlang des Profils. So lernt das Netz räumliche
+Muster wie Hindernisfolgen. Mittelwert-/Max-Pooling ergibt 48 Profilmerkmale.
+
+**Violett: MLP** – vollständig verbundene Schichten kombinieren die 16 Kennzahlen
+mit fester Merkmalsreihenfolge, etwa Distanz, Frequenz und Antennenhöhen. Jede
+Verbindung hat eigene Gewichte; eine räumliche Nachbarschaft ist nicht eingebaut.
+Das ergibt 32 Skalarmerkmale. Beide Zweige speisen den gemeinsamen MLP-Kopf.
+
+Die Grafik ist schematisch, keine Darstellung gelernter Filter oder Aktivierungen.
+[SVG herunterladen](assets/radio/cnn-vs-mlp.svg) ·
+[Editierbares FigJam-Diagramm](https://www.figma.com/board/mztmpfPLxnjiVbZUfyRqkr) ·
+[Detaildiagramm als PNG](assets/radio/cnn-mlp-figjam.png)
 
 ```text
 OSM-Gebäude + Gelände + Sender-/Empfängerpositionen
@@ -176,13 +196,18 @@ Validierungs-Abdeckungsgrenzen erfüllen. Das verhindert eine zu großzügige
 Kalibrierungsschwelle, die bekannte Entwicklungsszenen verschlechtert.
 
 AutoML ist eine **begrenzte Hyperparametersuche**, kein Ersatz für Referenzqualität:
-Die gestartete Optuna-Suche umfasst acht Versuche mit höchstens 24 Epochen,
+Die abgeschlossene Optuna-Suche umfasste acht Versuche mit höchstens 24 Epochen,
 Lernraten 0,0001–0,003, Breitenfaktoren 0,5/0,75/1 und Negativgewichten 1–8.
 Der bereits trainierte Baseline-Checkpoint wird als Kandidat wiederverwendet,
-nicht nochmals trainiert.
+nicht nochmals trainiert. Kein Versuch übertraf ihn nach den festgelegten
+Auswahlkriterien; finale Gewichte und ONNX-Graph sind identisch zur Baseline
+(Epoche 13, Negativgewicht 1, Lernrate 0,001, Breitenfaktor 1).
 Ein klares Trial-/Zeitbudget, geografische Entwicklungs-Splits und feste Ziele
-begrenzen die Suche. Die abschließenden Testgebiete bleiben während Baseline und
-AutoML geschlossen; ein wiederholt betrachteter Test wäre nur noch diagnostisch.
+begrenzen die Suche. Die abschließenden Testgebiete blieben während Baseline und
+AutoML geschlossen. Nach der einmaligen Auswertung verhindern lokale
+Evaluationsmarker erneute frische Tests bzw. Rekalibrierung des ausgewerteten
+Modells. Weitere Modellwahl benötigt neue Testgebiete; derselbe Test wäre nur
+noch diagnostisch.
 
 | Messgröße | Ziel |
 | --- | ---: |
@@ -202,7 +227,7 @@ separate Annahme, nicht der Nachweis LoRa-Abdeckung für Menschen.
 ### CNN-/MLP-Baseline auf Entwicklungsszenen
 
 Die Baseline hat **13.155 Parameter**, einen etwa **57 KB** großen ONNX-Graphen
-und lokal **10,8 ms P95-Inferenz für 1.600 vorbereitete Punkte**. Die ursprüngliche
+und im finalen Lauf **11,2 ms P95-Inferenz für 1.600 vorbereitete Punkte**. Die ursprüngliche
 reine Kalibrierungsschwelle 0,13 war auf Validierung zu großzügig. Der neue,
 gemeinsam geprüfte Betriebspunkt ist **0,39**:
 
@@ -213,8 +238,30 @@ gemeinsam geprüfte Betriebspunkt ist **0,39**:
 
 Diese Zahlen beziehen sich auf qualifizierte Referenzpunkte und die bekannten
 Entwicklungsszenen. Sie sind **keine unabhängigen Test- oder Feldzahlen** und
-keine Modellfreigabe. Die AutoML-Suche und die abschließende Testauswertung sind
-separate Schritte; die Testgebiete bleiben bis zur endgültigen Modellwahl geschlossen.
+keine Modellfreigabe.
+
+### Eingefrorenes Modell: einmaliger geografischer Test
+
+| Messgröße | Qualifizierter Test | Ziel |
+| --- | ---: | ---: |
+| Recall | **96,58 %** | ≥ 80 % |
+| Falsche Zusagen: FP / (TP + FP) | **2,09 %** | ≤ 5 % |
+| Pfadverlust-MAE auf gültigen Verlustlabels | **3,39 dB** | ≤ 8 dB |
+| P95-Inferenz, 1.600 vorbereitete Punkte | **11,2 ms** | ≤ 100 ms |
+| Positive Vorhersagen | **8.618** | ≥ 20 |
+
+Konfusionsmatrix: TP 8.438, FP 180, FN 299, TN 717. Alle drei Testgebiete erfüllen
+die Zielgrenzen auf ihren qualifizierten Punkten. Modell und Schwelle **0,39**
+wurden nicht anhand des Tests verändert.
+
+**Wichtig:** Die 2.910 ausgeschlossenen Testreferenzen und die insgesamt 26.761
+ungeklärten Referenzen verhindern eine vollständige Kartenfreigabe. Es fehlen
+weiterhin Feldmessungen sowie bestätigte Antennen-/Empfindlichkeitsdaten.
+
+Das lokale eingefrorene Modell liegt unter
+`.build/radio/neural-profile-v1/final-evaluation/` als `model.json`, `model.onnx`
+und `report.json`. Der ONNX-SHA256 lautet
+`0358ecab9d37ab75fb66acec6efddcf016364950100971483c3a7f7923437189`.
 
 Die lokale experimentelle Implementierung liegt in `packages/meshnetwork-radio`:
 
@@ -228,6 +275,7 @@ Die lokale experimentelle Implementierung liegt in `packages/meshnetwork-radio`:
 | CLI `prepare-neural-radio-features` | reproduzierbare Geometrieeingaben erzeugen |
 | CLI `train-neural-radio --defer-test` | Baseline trainieren, Test zurückhalten |
 | CLI `calibrate-neural-radio` | Betriebspunkt auf Entwicklungssplits prüfen |
+| CLI `evaluate-neural-radio` | einmaliger zurückgehaltener Test, Markierung und finaler Export |
 | CLI `predict-neural-radio` | portable experimentelle Vorhersagen |
 
 Trainingsprofile werden als NPY-Dateien mit JSON-Index/Hashes gespeichert.
