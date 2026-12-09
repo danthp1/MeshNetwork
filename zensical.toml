@@ -28,6 +28,7 @@ nav = [
         { "Dokumentation pflegen" = "docs/DOCUMENTATION.md" },
     ] },
     { "Planung" = [
+        { "Neuronales Funkmodell" = "docs/RADIO_NEURAL_MODEL.md" },
         { "Roadmap" = "plans/ROADMAP.md" },
         { "Entscheidungen" = "plans/DECISIONS.md" },
     ] },
