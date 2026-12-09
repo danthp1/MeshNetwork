@@ -1,8 +1,8 @@
 # Funkmodell: Plan, Architektur und Komponenten
 
 Stand: **9. Dezember 2026**. Dies ist eine experimentelle Entwicklungsarchitektur,
-keine Freigabe für verlässliche reale Funkabdeckung. Das neue neuronale Baseline-
-Training läuft lokal; endgültige Testgebiete bleiben für die abschließende Evaluation
+keine Freigabe für verlässliche reale Funkabdeckung. Die CNN-/MLP-Baseline ist
+trainiert; die begrenzte AutoML-Suche wurde gestartet. Testgebiete bleiben für die abschließende Evaluation
 reserviert.
 
 ## Beschlossener Ablauf
@@ -32,7 +32,8 @@ vordefinierte Relaisstandorte oder eine separate Relais-Geräteklasse.
 | Sionna-Referenzgenerator | Physikalische Simulationslabels, keine Standortoptimierung | Lokal implementiert |
 | Referenz-Qualitätsprüfung | Seed-/Budget-Konsistenz, eindeutige Pfade, Quarantäne | Lokal implementiert; Gesamtprüfung noch nicht bestanden |
 | Profilgenerator | Höhen-/Hindernisprofile und zusätzliche Geometriemerkmale | Lokal für 92.279 qualifizierte Referenzen erzeugt |
-| CNN-/MLP-Student | Schnelle Verlust-/Abdeckungsschätzung | Experimentelle Implementierung, Baseline-Training läuft lokal |
+| Datenprüfung und Samplinggewichte | Duplikate, Einheiten, Split-Leakage und ausgewogene Trainingsverluste | Prüfung bestanden; keine Originaldaten verändert |
+| CNN-/MLP-Student | Schnelle Verlust-/Abdeckungsschätzung | Baseline trainiert; finale Tests noch geschlossen |
 | ONNX-Inferenz | Kleine portable Modellgraphen, ohne PyTorch oder Sionna zur Laufzeit | Experimentelle Implementierung |
 | Planner | Gebäude auswählen, Funkkanten und zusammenhängendes Netz optimieren | Separater lokaler Entwicklungsbaustein |
 | FastAPI-Dienst | Autorisierte, begrenzte Import-/Berechnungsschnittstelle | Geplant; kein produktiver Trainingsdienst |
@@ -170,10 +171,15 @@ ein separater späterer Vergleich, nicht interoperabel mit Meshtastic.
 Die Baseline nutzt deterministisches CPU-Training, FSPL-Residualfehler,
 Pfadklassifikation und budgetabhängige Abdeckungsfehler. Mehrere Negativgewichte
 werden ausschließlich auf Validierung verglichen. Die abschließende Schwelle
-wird nur auf Kalibrierung gewählt.
+wird auf Kalibrierung gewählt, aber nur unter Betriebspunkten, die auch die
+Validierungs-Abdeckungsgrenzen erfüllen. Das verhindert eine zu großzügige
+Kalibrierungsschwelle, die bekannte Entwicklungsszenen verschlechtert.
 
 AutoML ist eine **begrenzte Hyperparametersuche**, kein Ersatz für Referenzqualität:
-Optuna darf später Lernrate, kleine Netzbreiten und Verlustgewichte variieren.
+Die gestartete Optuna-Suche umfasst acht Versuche mit höchstens 24 Epochen,
+Lernraten 0,0001–0,003, Breitenfaktoren 0,5/0,75/1 und Negativgewichten 1–8.
+Der bereits trainierte Baseline-Checkpoint wird als Kandidat wiederverwendet,
+nicht nochmals trainiert.
 Ein klares Trial-/Zeitbudget, geografische Entwicklungs-Splits und feste Ziele
 begrenzen die Suche. Die abschließenden Testgebiete bleiben während Baseline und
 AutoML geschlossen; ein wiederholt betrachteter Test wäre nur noch diagnostisch.
@@ -193,6 +199,23 @@ separate Annahme, nicht der Nachweis LoRa-Abdeckung für Menschen.
 
 ## Artefakte, Komponentenpfade und Betrieb
 
+### CNN-/MLP-Baseline auf Entwicklungsszenen
+
+Die Baseline hat **13.155 Parameter**, einen etwa **57 KB** großen ONNX-Graphen
+und lokal **10,8 ms P95-Inferenz für 1.600 vorbereitete Punkte**. Die ursprüngliche
+reine Kalibrierungsschwelle 0,13 war auf Validierung zu großzügig. Der neue,
+gemeinsam geprüfte Betriebspunkt ist **0,39**:
+
+| Entwicklungssplit | Recall | Falsche Zusagen | Pfadverlust-MAE |
+| --- | ---: | ---: | ---: |
+| Validierung | 98,18 % | 4,99 % | 3,31 dB |
+| Kalibrierung | 96,54 % | 2,02 % | 3,04 dB |
+
+Diese Zahlen beziehen sich auf qualifizierte Referenzpunkte und die bekannten
+Entwicklungsszenen. Sie sind **keine unabhängigen Test- oder Feldzahlen** und
+keine Modellfreigabe. Die AutoML-Suche und die abschließende Testauswertung sind
+separate Schritte; die Testgebiete bleiben bis zur endgültigen Modellwahl geschlossen.
+
 Die lokale experimentelle Implementierung liegt in `packages/meshnetwork-radio`:
 
 | Datei/Komponente | Verantwortung |
@@ -200,9 +223,11 @@ Die lokale experimentelle Implementierung liegt in `packages/meshnetwork-radio`:
 | `reference.py`, `reference_quality.py` | Lehrer-Geometrie, Pfadsimulation, Qualität |
 | `reference_cache.py`, `reference_storage.py` | sichere Checkpoints, Wiederaufnahme, Export |
 | `neural_features.py` | Profil-/Merkmalscache mit Herkunfts-Hashes |
-| `neural.py` | CNN/MLP-Training, ONNX-Export und Inferenz |
+| `neural_audit.py` | Datenprüfung und Trainingsgewichte, ohne Labeländerung |
+| `neural.py` | CNN/MLP, begrenzte AutoML-Suche, Betriebspunktprüfung, ONNX und Inferenz |
 | CLI `prepare-neural-radio-features` | reproduzierbare Geometrieeingaben erzeugen |
 | CLI `train-neural-radio --defer-test` | Baseline trainieren, Test zurückhalten |
+| CLI `calibrate-neural-radio` | Betriebspunkt auf Entwicklungssplits prüfen |
 | CLI `predict-neural-radio` | portable experimentelle Vorhersagen |
 
 Trainingsprofile werden als NPY-Dateien mit JSON-Index/Hashes gespeichert.
