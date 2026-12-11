@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      frontend_only:
+        description: Deploy only the frontend; do not access Supabase production
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -14,14 +20,65 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  scope:
+    runs-on: ubuntu-latest
+    outputs:
+      frontend_only: ${{ steps.scope.outputs.frontend_only }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Classify the release without production credentials
+        id: scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.before }}
+          FRONTEND_ONLY: ${{ inputs.frontend_only }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import subprocess
+
+          frontend = os.environ.get("FRONTEND_ONLY") == "true"
+          if os.environ["EVENT_NAME"] == "push":
+              base = os.environ.get("BASE_SHA", "")
+              frontend = False
+              if len(base) == 40 and base != "0" * 40:
+                  changed = subprocess.check_output(
+                      ["git", "diff", "--name-only", "-z", base, "HEAD"]
+                  ).decode().strip("\0").split("\0")
+                  allowed = {
+                      ".github/workflows/release.yml",
+                      ".github/workflows/frontend.yml",
+                      "docs/GITOPS.md",
+                      "docs/contracts/radio-cache-v1.fixture.json",
+                  }
+                  frontend = bool(changed) and all(
+                      name.startswith("apps/web/") or name in allowed
+                      for name in changed
+                  )
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"frontend_only={str(frontend).lower()}\n")
+          print("Release scope:", "frontend only" if frontend else "full GitOps")
+          PY
+
   verify:
+    needs: scope
+    if: needs.scope.outputs.frontend_only != 'true'
     uses: ./.github/workflows/ci.yml
     secrets:
       MAPBOX_PUBLIC_TOKEN: ${{ secrets.MAPBOX_PUBLIC_TOKEN }}
 
+  frontend:
+    needs: scope
+    if: needs.scope.outputs.frontend_only == 'true'
+    uses: ./.github/workflows/frontend.yml
+    secrets:
+      MAPBOX_PUBLIC_TOKEN: ${{ secrets.MAPBOX_PUBLIC_TOKEN }}
+
   supabase:
-    if: github.ref == 'refs/heads/main'
-    needs: verify
+    if: github.ref == 'refs/heads/main' && needs.scope.outputs.frontend_only != 'true'
+    needs: [scope, verify]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: production
@@ -38,8 +95,12 @@ jobs:
         run: uv run --locked --all-packages python scripts/deploy_supabase.py
 
   pages:
-    if: github.ref == 'refs/heads/main'
-    needs: [verify, supabase]
+    if: >-
+      always() && github.ref == 'refs/heads/main' &&
+      needs.scope.result == 'success' &&
+      ((needs.scope.outputs.frontend_only == 'true' && needs.frontend.result == 'success') ||
+      (needs.scope.outputs.frontend_only != 'true' && needs.verify.result == 'success' && needs.supabase.result == 'success'))
+    needs: [scope, verify, frontend, supabase]
     runs-on: ubuntu-latest
     permissions:
       pages: write

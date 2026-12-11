@@ -1,5 +1,17 @@
 import { useEffect, useRef, useState } from "react";
-import type { GeoJSONSource, Map, TargetFeature } from "mapbox-gl";
+import type {
+    GeoJSONSource,
+    ImageSource,
+    Map,
+    MapMouseEvent,
+    TargetFeature,
+} from "mapbox-gl";
+import type { RadioResource } from "@/lib/radio-artifacts";
+import { findRawCell, type RadioMode, type RawCell } from "@/lib/radio-display";
+import {
+    RadioCellInfo,
+    RadioGeoreferencedPreview,
+} from "./RadioCoverageControls";
 import type { Site } from "@/lib/types";
 import { publicMapboxToken } from "@/lib/mapbox-config";
 import { NetworkSketch } from "./NetworkSketch";
@@ -10,6 +22,9 @@ type Props = {
     selected: string | null;
     onSelect: (id: string) => void;
     variant?: number;
+    radio?: RadioResource;
+    radioMode?: RadioMode;
+    rawGrid?: boolean;
 };
 
 const BUILDINGS_TARGET = {
@@ -200,12 +215,14 @@ export function ScenarioMapViewer(props: Props) {
     const [notice, setNotice] = useState<string | null>(config.error);
     const [mappedBuildings, setMappedBuildings] = useState(0);
     const [coverageSiteId, setCoverageSiteId] = useState<string | null>(null);
+    const [radioCell, setRadioCell] = useState<RawCell | null>(null);
     const container = useRef<HTMLDivElement>(null);
     const mapRef = useRef<Map | null>(null);
     const buildingNodes = useRef<BuildingNode[]>([]);
     const latest = useRef(props);
     const syncSites = useRef<(() => void) | null>(null);
     const syncCoverage = useRef<((siteId: string | null) => void) | null>(null);
+    const syncRadio = useRef<(() => void) | null>(null);
 
     useEffect(() => {
         latest.current = props;
@@ -222,6 +239,7 @@ export function ScenarioMapViewer(props: Props) {
             }
         });
         syncCoverage.current?.(props.selected);
+        syncRadio.current?.();
     }, [props]);
     useEffect(() => {
         syncSites.current?.();
@@ -238,6 +256,22 @@ export function ScenarioMapViewer(props: Props) {
         let theme: MutationObserver | null = null;
         let timeout: ReturnType<typeof setTimeout> | undefined;
         let canvas: HTMLCanvasElement | undefined;
+        let onStyleLoad: (() => void) | undefined;
+        let rasterBinding:
+            { entryId: string; url: string; source: ImageSource } | undefined;
+
+        function clearRaster() {
+            if (
+                map &&
+                rasterBinding &&
+                map.getSource("mesh-radio-raster") === rasterBinding.source
+            ) {
+                if (map.getLayer("mesh-radio-raster-fill"))
+                    map.removeLayer("mesh-radio-raster-fill");
+                map.removeSource("mesh-radio-raster");
+            }
+            rasterBinding = undefined;
+        }
 
         function clearBuildingNodes() {
             if (map) {
@@ -267,9 +301,14 @@ export function ScenarioMapViewer(props: Props) {
             clearBuildingNodes();
             syncSites.current = null;
             syncCoverage.current = null;
+            syncRadio.current = null;
+            clearRaster();
             map?.removeInteraction("mesh-building-click");
             map?.off("load", onLoad);
             map?.off("error", onError);
+            map?.off("mousemove", inspectRadio);
+            map?.off("click", inspectRadio);
+            if (onStyleLoad) map?.off("style.load", onStyleLoad);
             map?.remove();
             mapRef.current = null;
         }
@@ -345,10 +384,19 @@ export function ScenarioMapViewer(props: Props) {
             clearTimeout(timeout);
             try {
                 applyTheme();
+                syncRadio.current?.();
                 setStatus("ready");
             } catch {
                 fail("Der 3D-Kartenstil konnte nicht eingerichtet werden.");
             }
+        }
+        function inspectRadio(event: MapMouseEvent) {
+            const radio = latest.current.radio;
+            if (!radio || !event.lngLat || cancelled || disposed) return;
+            setRadioCell(
+                findRawCell(radio.raw, event.lngLat.lng, event.lngLat.lat)
+                    ?.properties ?? null,
+            );
         }
 
         // Awaiting the SDK also cancels StrictMode's first effect before a billable Map is built.
@@ -411,6 +459,8 @@ export function ScenarioMapViewer(props: Props) {
                     map.addControl(new sdk.NavigationControl(), "top-right");
                     map.on("load", onLoad);
                     map.on("error", onError);
+                    map.on("mousemove", inspectRadio);
+                    map.on("click", inspectRadio);
                     map.addInteraction("mesh-building-click", {
                         type: "click",
                         target: BUILDINGS_TARGET,
@@ -524,11 +574,157 @@ export function ScenarioMapViewer(props: Props) {
                         const node = buildingNodes.current.find(
                             (item) => item.siteId === siteId,
                         );
-                        source?.setData(coverageData(node?.coordinate ?? null));
-                        if (!cancelled) setCoverageSiteId(node?.siteId ?? null);
+                        source?.setData(
+                            coverageData(
+                                latest.current.radio
+                                    ? null
+                                    : (node?.coordinate ?? null),
+                            ),
+                        );
+                        if (!cancelled)
+                            setCoverageSiteId(
+                                latest.current.radio
+                                    ? null
+                                    : (node?.siteId ?? null),
+                            );
                     };
-                    map.once("style.load", () => {
-                        if (!map || disposed) return;
+                    let lastRadio: RadioResource | undefined;
+                    syncRadio.current = () => {
+                        if (
+                            !map ||
+                            cancelled ||
+                            disposed ||
+                            mapRef.current !== map
+                        )
+                            return;
+                        const radio = latest.current.radio,
+                            empty = {
+                                type: "FeatureCollection" as const,
+                                features: [],
+                            };
+                        const entryId = radio?.manifest.entry_id;
+                        const current = () =>
+                            !cancelled &&
+                            !disposed &&
+                            mapRef.current === map &&
+                            latest.current.radio === radio &&
+                            latest.current.radio?.manifest.entry_id === entryId;
+                        // Remove the old image even if a replacement style's vector sources are not ready yet.
+                        if (
+                            !radio?.rasterUrl ||
+                            rasterBinding?.entryId !== entryId ||
+                            rasterBinding?.url !== radio.rasterUrl ||
+                            map.getSource("mesh-radio-raster") !==
+                                rasterBinding?.source
+                        )
+                            clearRaster();
+                        const rawSource = map.getSource("mesh-radio-raw") as
+                            GeoJSONSource | undefined;
+                        if (!rawSource) return;
+                        if (lastRadio !== radio) {
+                            rawSource.setData(radio?.visible ?? empty);
+                            (
+                                map.getSource(
+                                    "mesh-radio-classes",
+                                ) as GeoJSONSource
+                            ).setData(radio?.classes ?? empty);
+                            (
+                                map.getSource(
+                                    "mesh-radio-contours",
+                                ) as GeoJSONSource
+                            ).setData(radio?.contours ?? empty);
+                            (
+                                map.getSource(
+                                    "mesh-radio-mask",
+                                ) as GeoJSONSource
+                            ).setData(radio?.masked ?? empty);
+                            setRadioCell(null);
+                            lastRadio = radio;
+                        }
+                        if (radio?.rasterUrl && !rasterBinding && current()) {
+                            const coordinates = radio.manifest.grid
+                                .corners_wgs84 as [
+                                [number, number],
+                                [number, number],
+                                [number, number],
+                                [number, number],
+                            ];
+                            // PNG scanlines are north-first already: never flip them again.
+                            // Replacing the source detaches old async image loads; the Map instance is preserved.
+                            map.addSource("mesh-radio-raster", {
+                                type: "image",
+                                url: radio.rasterUrl,
+                                coordinates,
+                            });
+                            rasterBinding = {
+                                entryId: radio.manifest.entry_id,
+                                url: radio.rasterUrl,
+                                source: map.getSource(
+                                    "mesh-radio-raster",
+                                ) as ImageSource,
+                            };
+                            if (!current()) {
+                                clearRaster();
+                                return;
+                            }
+                            map.addLayer({
+                                id: "mesh-radio-raster-fill",
+                                type: "raster",
+                                source: "mesh-radio-raster",
+                                slot: "middle",
+                                layout: { visibility: "none" },
+                                paint: {
+                                    "raster-opacity": 0.72,
+                                    "raster-resampling": "nearest",
+                                    "raster-fade-duration": 0,
+                                },
+                            });
+                        }
+                        if (!current()) return;
+                        const mode = latest.current.radioMode ?? "raw";
+                        const visible = (id: string, on: boolean) =>
+                            map?.setLayoutProperty(
+                                id,
+                                "visibility",
+                                radio && on ? "visible" : "none",
+                            );
+                        visible("mesh-radio-loss", mode === "raw");
+                        visible(
+                            "mesh-radio-grid",
+                            mode === "raw" || Boolean(latest.current.rawGrid),
+                        );
+                        visible("mesh-radio-criterion", mode === "criterion");
+                        visible("mesh-radio-contour-line", mode === "contours");
+                        visible("mesh-radio-mask-fill", true);
+                        if (map.getLayer("mesh-radio-raster-fill"))
+                            visible(
+                                "mesh-radio-raster-fill",
+                                mode === "smooth" &&
+                                    Boolean(radio?.rasterUrl) &&
+                                    rasterBinding?.entryId === entryId &&
+                                    rasterBinding?.url === radio?.rasterUrl &&
+                                    map.getSource("mesh-radio-raster") ===
+                                        rasterBinding?.source,
+                            );
+                    };
+                    onStyleLoad = () => {
+                        if (
+                            !map ||
+                            cancelled ||
+                            disposed ||
+                            mapRef.current !== map
+                        )
+                            return;
+                        // Repeated/late style events always bind current props, never the previous entry.
+                        if (
+                            map.getSource("mesh-radio-raw") &&
+                            map.getSource(CONNECTION_SOURCE)
+                        ) {
+                            syncRadio.current?.();
+                            return;
+                        }
+                        clearRaster();
+                        lastRadio = undefined;
                         map.addSource(COVERAGE_SOURCE, {
                             type: "geojson",
                             data: coverageData(null),
@@ -599,7 +795,89 @@ export function ScenarioMapViewer(props: Props) {
                                 "line-emissive-strength": 0.8,
                             },
                         });
-                    });
+                        for (const source of [
+                            "raw",
+                            "classes",
+                            "contours",
+                            "mask",
+                        ])
+                            map.addSource(`mesh-radio-${source}`, {
+                                type: "geojson",
+                                data: {
+                                    type: "FeatureCollection",
+                                    features: [],
+                                },
+                            });
+                        map.addLayer({
+                            id: "mesh-radio-loss",
+                            type: "fill",
+                            source: "mesh-radio-raw",
+                            slot: "middle",
+                            paint: {
+                                "fill-color": [
+                                    "interpolate",
+                                    ["linear"],
+                                    ["get", "estimated_path_loss_db"],
+                                    65,
+                                    "rgb(0,190,220)",
+                                    160,
+                                    "rgb(255,0,0)",
+                                ],
+                                "fill-opacity": 0.55,
+                            },
+                        });
+                        map.addLayer({
+                            id: "mesh-radio-grid",
+                            type: "line",
+                            source: "mesh-radio-raw",
+                            slot: "middle",
+                            paint: {
+                                "line-color": "#64748b",
+                                "line-width": 0.5,
+                                "line-opacity": 0.65,
+                            },
+                        });
+                        map.addLayer({
+                            id: "mesh-radio-criterion",
+                            type: "fill",
+                            source: "mesh-radio-classes",
+                            slot: "middle",
+                            paint: {
+                                "fill-color": [
+                                    "match",
+                                    ["get", "model_criterion"],
+                                    2,
+                                    "#22a17a",
+                                    3,
+                                    "#b78c39",
+                                    "#64748b",
+                                ],
+                                "fill-opacity": 0.5,
+                            },
+                        });
+                        map.addLayer({
+                            id: "mesh-radio-contour-line",
+                            type: "line",
+                            source: "mesh-radio-contours",
+                            slot: "middle",
+                            paint: {
+                                "line-color": "#64748b",
+                                "line-width": 1.2,
+                            },
+                        });
+                        map.addLayer({
+                            id: "mesh-radio-mask-fill",
+                            type: "fill",
+                            source: "mesh-radio-mask",
+                            slot: "middle",
+                            paint: {
+                                "fill-color": "#64748b",
+                                "fill-opacity": 0.32,
+                            },
+                        });
+                        syncRadio.current?.();
+                    };
+                    map.on("style.load", onStyleLoad);
                     syncSites.current();
                     resize = new ResizeObserver(() => {
                         if (!disposed) map?.resize();
@@ -648,6 +926,9 @@ export function ScenarioMapViewer(props: Props) {
                             "3D-Karte noch nicht konfiguriert. Standortskizze ohne Mapbox-Anfragen."}
                     </p>
                     <NetworkSketch {...props} />
+                    {props.radio && config.token && (
+                        <RadioGeoreferencedPreview resource={props.radio} />
+                    )}
                 </>
             ) : (
                 <>
@@ -685,6 +966,15 @@ export function ScenarioMapViewer(props: Props) {
                             <i aria-hidden="true" />
                         </div>
                     )}
+                    {props.radio && (
+                        <div className="scenario-coverage-status">
+                            <strong>Experimentelle CNN-Modellschätzung</strong>
+                            <span>
+                                RX 1,5 m · 50-m-Zielraster · nicht feldvalidiert
+                            </span>
+                        </div>
+                    )}
+                    {props.radio && <RadioCellInfo cell={radioCell} />}
                 </>
             )}
             <p className="scenario-map-disclaimer">

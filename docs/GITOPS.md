@@ -17,6 +17,30 @@ es wird weder ein zweites Projekt erstellt noch ein vorhandenes zurückgesetzt.
 
 ## Pipeline
 
+### Frontend-only-Release
+
+Reine Änderungen unter `apps/web/`, dem synthetischen Radio-Vertragsfixture und
+den beiden Release-Workflow-Dateien werden auf `main` als Frontend-only
+klassifiziert. Auch dieses Dokument darf Teil einer solchen Änderung sein.
+Der neue wiederverwendbare `frontend.yml` prüft zuerst die bestehende RLS auf
+einer isolierten lokalen Supabase-Instanz sowie echte Login-/Preferences-
+Browsertests, ohne Produktionscredentials. Danach prüft er Lint, Format, Unit-Tests,
+Browsernavigation und ausdrücklich synthetische Radio-Regressionsfälle,
+baut die App und erhält die vorhandene Dokumentation im Pages-Artefakt.
+Der Job `supabase` wird dabei **übersprungen** und erhält keine Gelegenheit,
+Produktionsmigrationen oder -konfiguration anzuwenden. Andere Änderungen
+behalten die vollständige bisherige GitOps-Kette. Releases bleiben serialisiert.
+
+Manuell: „Deploy production → Run workflow → frontend_only = true“ auf `main`.
+Nur geprüfte Frontend-Artefakte werden publiziert; ein gescheiterter Frontendjob
+verhindert Pages. Die Produktions-Auth-Konfiguration bleibt bestehen. Es werden
+keine API-/Worker-/Supabase-Deployments, Radio-Daten oder Modelle mitveröffentlicht.
+`VITE_RADIO_CACHE_ENABLED=0` und leere Radio-API-/Regionsvariablen zeigen den
+noch nicht veröffentlichten CNN-Dienst ausdrücklich an, ohne neue RPCs/POSTs.
+Ein späterer Backendrelease muss diese Funktion bewusst und geprüft aktivieren.
+Lokale echte Auth/RLS-Integration ist separat geprüft; Mocktests sind kein RLS-
+oder Feldnachweis.
+
 Der erste vollständige Release wurde erfolgreich ausgeführt: 10 Python-Tests,
 53 SQL-Tests, Paket-/Dokumentationsbuild, Supabase-Migrationen/-Konfiguration
 und Pages-Deployment.
@@ -51,10 +75,10 @@ damit ein erfolgreicher Merge automatisch deployt.
 
 Im Environment `production`:
 
-| Name | Typ | Verwendung |
-| --- | --- | --- |
-| `SUPABASE_ACCESS_TOKEN` | Secret | Supabase Management-/CLI-Zugriff |
-| `SUPABASE_PROJECT_REF` | Variable | muss mit dem GitOps-Manifest übereinstimmen |
+| Name                    | Typ      | Verwendung                                  |
+| ----------------------- | -------- | ------------------------------------------- |
+| `SUPABASE_ACCESS_TOKEN` | Secret   | Supabase Management-/CLI-Zugriff            |
+| `SUPABASE_PROJECT_REF`  | Variable | muss mit dem GitOps-Manifest übereinstimmen |
 
 Als Repository-Actions-Secret wird außerdem `MAPBOX_PUBLIC_TOKEN` benötigt. Es
 ist absichtlich ein öffentlicher, auf `https://danthp1.github.io` beschränkter

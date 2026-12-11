@@ -19,6 +19,8 @@ import {
 } from "@/lib/supabase";
 import type { Scenario, ScenarioDetail } from "@/lib/types";
 import { preferencesReducer } from "@/preferences";
+import { abortRadio, radioReducer, resetRadio } from "@/radio";
+import { radioResources } from "@/lib/radio-client";
 
 type WorkspaceState = {
     motionEnabled: boolean;
@@ -197,6 +199,7 @@ export const {
 const combinedReducer = combineReducers({
     workspace: slice.reducer,
     preferences: preferencesReducer,
+    radio: radioReducer,
 });
 export type RootState = ReturnType<typeof combinedReducer>;
 const rootReducer = (
@@ -205,7 +208,11 @@ const rootReducer = (
 ): RootState =>
     combinedReducer(
         state
-            ? { workspace: state.workspace, preferences: state.preferences }
+            ? {
+                  workspace: state.workspace,
+                  preferences: state.preferences,
+                  radio: state.radio,
+              }
             : undefined,
         action,
     );
@@ -244,3 +251,29 @@ export const useAppDispatch = () => appDispatch;
 export const useAppSelector = <T>(selector: (state: RootState) => T): T =>
     store(selector);
 export const workspaceReducer = slice.reducer;
+
+// Purge private resources synchronously on auth/mode changes; reducers stay pure.
+store.subscribe((next, previous) => {
+    const a = next.workspace,
+        b = previous.workspace;
+    if (
+        a.auth.userId !== b.auth.userId ||
+        a.auth.status !== b.auth.status ||
+        a.mode !== b.mode
+    ) {
+        abortRadio();
+        radioResources.purge();
+        radioResources.changeOwner(
+            a.auth.status === "authenticated" && a.mode === "live"
+                ? a.auth.userId
+                : null,
+        );
+        next.dispatch(resetRadio());
+    } else if (
+        a.detailRequest !== b.detailRequest ||
+        a.selectedSite !== b.selectedSite
+    ) {
+        abortRadio();
+        next.dispatch(resetRadio());
+    }
+});

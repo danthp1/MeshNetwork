@@ -1,19 +1,13 @@
-import { lazy, Suspense, useEffect } from "react";
+import { useEffect } from "react";
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthPage } from "@/pages/AuthPage";
 import { ScenarioListPage } from "@/pages/ScenarioListPage";
-import { LoadingState } from "@/components/States";
+import { ScenarioDetailPage } from "@/pages/ScenarioDetailPage";
 import { WorkspaceLayout } from "@/components/WorkspaceLayout";
 import { authChanged, useAppDispatch } from "@/store";
 import { supabase } from "@/lib/supabase";
 import { AppearanceBridge } from "@/components/AppearanceBridge";
 import { SettingsRedirect } from "@/components/SettingsRedirect";
-
-const ScenarioDetailPage = lazy(() =>
-    import("@/pages/ScenarioDetailPage").then((module) => ({
-        default: module.ScenarioDetailPage,
-    })),
-);
 
 function AuthBridge() {
     const dispatch = useAppDispatch();
@@ -70,38 +64,33 @@ export default function App() {
         <HashRouter>
             <AuthBridge />
             <AppearanceBridge />
-            <Suspense fallback={<LoadingState />}>
-                <Routes>
+            <Routes>
+                <Route
+                    path="/"
+                    element={<Navigate to="/scenarios" replace />}
+                />
+                <Route path="/login" element={<AuthPage />} />
+                <Route
+                    path="/scenarios"
+                    element={<WorkspaceLayout mode="live" />}
+                >
+                    <Route index element={<ScenarioListPage />} />
                     <Route
-                        path="/"
-                        element={<Navigate to="/scenarios" replace />}
+                        path="settings"
+                        element={<SettingsRedirect mode="live" />}
                     />
-                    <Route path="/login" element={<AuthPage />} />
+                    <Route path=":id" element={<ScenarioDetailPage />} />
+                </Route>
+                <Route path="/demo" element={<WorkspaceLayout mode="demo" />}>
+                    <Route index element={<ScenarioListPage />} />
                     <Route
-                        path="/scenarios"
-                        element={<WorkspaceLayout mode="live" />}
-                    >
-                        <Route index element={<ScenarioListPage />} />
-                        <Route
-                            path="settings"
-                            element={<SettingsRedirect mode="live" />}
-                        />
-                        <Route path=":id" element={<ScenarioDetailPage />} />
-                    </Route>
-                    <Route
-                        path="/demo"
-                        element={<WorkspaceLayout mode="demo" />}
-                    >
-                        <Route index element={<ScenarioListPage />} />
-                        <Route
-                            path="settings"
-                            element={<SettingsRedirect mode="demo" />}
-                        />
-                        <Route path=":id" element={<ScenarioDetailPage />} />
-                    </Route>
-                    <Route path="*" element={<Navigate to="/" replace />} />
-                </Routes>
-            </Suspense>
+                        path="settings"
+                        element={<SettingsRedirect mode="demo" />}
+                    />
+                    <Route path=":id" element={<ScenarioDetailPage />} />
+                </Route>
+                <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
         </HashRouter>
     );
 }

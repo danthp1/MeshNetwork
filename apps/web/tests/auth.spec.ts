@@ -16,7 +16,7 @@ test("real local login, private examples, detail reload and logout", async ({
             encoding: "utf8",
         }),
     );
-    const local = "http://127.0.0.1:54321";
+    const local = process.env.E2E_SUPABASE_URL ?? status.API_URL;
     const email = `ui-${randomUUID()}@example.test`;
     const password = `${randomUUID()}Aa!`;
     const headers = {

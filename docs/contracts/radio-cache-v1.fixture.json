@@ -1,0 +1,97 @@
+{
+    "schema": "meshnetwork_radio_cache_v1",
+    "contract_version": "radio-cache-v1",
+    "identity_protocol": "canonical-f64-v1",
+    "kind": "L",
+    "project_id": "11111111-1111-4111-8111-111111111111",
+    "entry_id": "22222222-2222-4222-8222-222222222222",
+    "cache_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "input_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source_hashes": {
+        "buildings": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "terrain": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "dataset": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "model_graph_sha256": "0358ecab9d37ab75fb66acec6efddcf016364950100971483c3a7f7923437189",
+    "model_metadata_sha256": null,
+    "parents": [
+        {
+            "kind": "P",
+            "entry_id": "33333333-3333-4333-8333-333333333333",
+            "cache_key": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "manifest_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+    ],
+    "grid": {
+        "grid_version": "berlin-2km-50m-v1",
+        "epsg": 25833,
+        "origin_easting_m": 390000,
+        "origin_northing_m": 5818000,
+        "rows": 40,
+        "columns": 40,
+        "cell_size_m": 50,
+        "row_order": "south_to_north",
+        "sampling": "cell_center",
+        "corner_order": "nw_ne_se_sw",
+        "corners_wgs84": [
+            [13.377, 52.52],
+            [13.407, 52.52],
+            [13.407, 52.502],
+            [13.377, 52.502]
+        ]
+    },
+    "transmitter": {
+        "source_site_id": "44444444-4444-4444-8444-444444444444",
+        "source_building_id": "synthetic-roof",
+        "source_building_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "easting_m": 391000,
+        "northing_m": 5819000,
+        "ground_elevation_m": 40,
+        "height_agl_m": 10,
+        "absolute_elevation_m": 50,
+        "ground_source": "synthetic-terrain-v1",
+        "height_source": "synthetic-height-v1",
+        "vertical_datum": "synthetic-datum-v1",
+        "geometry_rule_version": "own-roof-retained-v1"
+    },
+    "receiver": {
+        "height_agl_m": 1.5,
+        "ground_source": "synthetic-terrain-v1",
+        "height_source": "outdoor-agl-v1",
+        "vertical_datum": "synthetic-datum-v1"
+    },
+    "frequency_hz": 869525000,
+    "antenna_pattern": "isotropic",
+    "assets": [
+        {
+            "role": "base_outputs",
+            "bucket_id": "radio-artifacts",
+            "object_path": "11111111-1111-4111-8111-111111111111/22222222-2222-4222-8222-222222222222/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/coefficients.bin",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "encoded_bytes": 19200,
+            "expanded_bytes": 19200,
+            "mime_type": "application/octet-stream",
+            "dtype": "float32-le",
+            "shape": [40, 40, 3],
+            "order": "C",
+            "encoding": "binary"
+        },
+        {
+            "role": "mask",
+            "bucket_id": "radio-artifacts",
+            "object_path": "11111111-1111-4111-8111-111111111111/22222222-2222-4222-8222-222222222222/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/masks.bin",
+            "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "encoded_bytes": 4800,
+            "expanded_bytes": 4800,
+            "mime_type": "application/octet-stream",
+            "dtype": "uint8",
+            "shape": [40, 40, 3],
+            "order": "C",
+            "encoding": "binary"
+        }
+    ],
+    "warnings": ["synthetic_fixture_not_geodetic_reference"],
+    "release_status": "experimental",
+    "field_validated": false,
+    "output_statement": "Experimental outdoor model estimate; not field validated; not packet probability; 50 m target-cell sampling."
+}
