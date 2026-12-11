@@ -111,6 +111,14 @@ Backend-Konfiguration ausschließlich GitHub-/Host-Secrets verwenden.
 
 ## Migrationsregeln und Wiederholung
 
+Bei Pushes ohne Änderungen unter `infra/production/` führt der Supabase-Job nur
+Migrationen aus (`--migrations-only`). Er prüft weiterhin die Zielidentität und
+den Dry Run, lässt aber bestehende Auth-/Cloud-Konfiguration unangetastet.
+Änderungen der deklarierten Produktionskonfiguration verwenden weiterhin den
+vollständigen Config-Abgleich. Manuelle Releases können `migrations_only=true`
+ausdrücklich auswählen; die bisherige manuelle Wiederherstellung der verwalteten
+Konfiguration bleibt mit `false` verfügbar.
+
 - Bestehende Migrationen weder bearbeiten, löschen noch umbenennen. CI vergleicht
   sie mit dem PR-Basiskommit bzw. dem vorherigen Stand von `main`.
 - Neue Änderungen als neue Migration ergänzen und auf einer frischen lokalen

@@ -10,6 +10,11 @@ on:
         type: boolean
         required: false
         default: false
+      migrations_only:
+        description: Leave managed production configuration unchanged
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -24,6 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       frontend_only: ${{ steps.scope.outputs.frontend_only }}
+      migrations_only: ${{ steps.scope.outputs.migrations_only }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -34,12 +40,14 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           BASE_SHA: ${{ github.event.before }}
           FRONTEND_ONLY: ${{ inputs.frontend_only }}
+          MIGRATIONS_ONLY: ${{ inputs.migrations_only }}
         run: |
           python3 - <<'PY'
           import os
           import subprocess
 
           frontend = os.environ.get("FRONTEND_ONLY") == "true"
+          migrations = os.environ.get("MIGRATIONS_ONLY") == "true"
           if os.environ["EVENT_NAME"] == "push":
               base = os.environ.get("BASE_SHA", "")
               frontend = False
@@ -57,9 +65,12 @@ jobs:
                       name.startswith("apps/web/") or name in allowed
                       for name in changed
                   )
+                  migrations = not any(name.startswith("infra/production/") for name in changed)
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               output.write(f"frontend_only={str(frontend).lower()}\n")
+              output.write(f"migrations_only={str(migrations).lower()}\n")
           print("Release scope:", "frontend only" if frontend else "full GitOps")
+          print("Supabase scope:", "migrations only" if migrations else "migrations and managed configuration")
           PY
 
   verify:
@@ -92,7 +103,13 @@ jobs:
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
-        run: uv run --locked --all-packages python scripts/deploy_supabase.py
+          SUPABASE_MIGRATIONS_ONLY: ${{ needs.scope.outputs.migrations_only }}
+        run: |
+          args=()
+          if [ "$SUPABASE_MIGRATIONS_ONLY" = "true" ]; then
+            args+=(--migrations-only)
+          fi
+          uv run --locked --all-packages python scripts/deploy_supabase.py "${args[@]}"
 
   pages:
     if: >-

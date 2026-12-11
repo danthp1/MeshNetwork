@@ -1,0 +1,6 @@
+.build/
+DerivedData/
+**/xcuserdata/
+Local.xcconfig
+.swiftpm/
+Packages/**/.build/

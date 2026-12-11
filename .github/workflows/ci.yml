@@ -101,6 +101,10 @@ jobs:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
           VITE_MAPBOX_PUBLIC_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.MAPBOX_PUBLIC_TOKEN || '' }}
+          # A field-test schema release must not activate the unhosted CNN backend.
+          VITE_RADIO_CACHE_ENABLED: "0"
+          VITE_RADIO_API_URL: ""
+          VITE_RADIO_REGION_ID: ""
         run: |
           if [ "$GITHUB_REF" = "refs/heads/main" ]; then
             test -n "$VITE_SUPABASE_URL"

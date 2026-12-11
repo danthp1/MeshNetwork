@@ -1,0 +1,619 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		059CFDF33FAC7906897CFCA6 /* FieldUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 560D4963FDBACBCC11D83056 /* FieldUITests.swift */; };
+		071B7529A95A2BDF972AAB53 /* PublicAppConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FE440C1F6FA3564D060B31D /* PublicAppConfiguration.swift */; };
+		290145BFB72D51B4B01EC415 /* FieldViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2139297388F9CBF961E861B6 /* FieldViews.swift */; };
+		48B8068B889AE495EFC161C4 /* FieldWireTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7DAC6E672BBDD810E72C6F /* FieldWireTests.swift */; };
+		4E420555E0E6B806FF1D84B4 /* MeshtasticBluetooth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 795F26DA3B7A1CB77F3B4371 /* MeshtasticBluetooth.swift */; };
+		6169F08F0C060B007EA43E35 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = C41917CCD7BC6E30E5D5DBB6 /* Supabase */; };
+		6DDA28B414047C5FE46B64D0 /* MapboxMaps in Frameworks */ = {isa = PBXBuildFile; productRef = CD659EF4E9B566231E8ADDD2 /* MapboxMaps */; };
+		721FD920690AD352C36108E3 /* FieldModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B7A571943AA31D010BF95D9 /* FieldModel.swift */; };
+		7AE383273D136E95092F7A75 /* LocationTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06595ADE8F78DA66DADBDAEB /* LocationTracker.swift */; };
+		89A0EF766D67CD91F18BAED8 /* FieldCore in Frameworks */ = {isa = PBXBuildFile; productRef = 6B65DD4B471A12ADDB7B2CD2 /* FieldCore */; };
+		90AAD9F5861FE780D5DAD521 /* FieldCore in Frameworks */ = {isa = PBXBuildFile; productRef = D0066E75D28CD2E7B6666BA1 /* FieldCore */; };
+		B1BE56640520ED39BF7D0A78 /* MeshNetworkFieldApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E934D86520C0ADA92A48D3A /* MeshNetworkFieldApp.swift */; };
+		C2E96EF42A96D3F0972F3AD8 /* FieldBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16A6425BD8020BA6B61CB683 /* FieldBackend.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		6979D7C7CFB02AEC9740411E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D24938C7F3F68EBA32E8299B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 418F6D798B54C9B825F1B379;
+			remoteInfo = MeshNetworkField;
+		};
+		C00631B6A10B2EF905EBCD77 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D24938C7F3F68EBA32E8299B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 418F6D798B54C9B825F1B379;
+			remoteInfo = MeshNetworkField;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		06595ADE8F78DA66DADBDAEB /* LocationTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationTracker.swift; sourceTree = "<group>"; };
+		130289DBDC79212797E95937 /* FieldCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = FieldCore; path = Packages/FieldCore; sourceTree = SOURCE_ROOT; };
+		16A6425BD8020BA6B61CB683 /* FieldBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldBackend.swift; sourceTree = "<group>"; };
+		1F7DAC6E672BBDD810E72C6F /* FieldWireTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldWireTests.swift; sourceTree = "<group>"; };
+		2139297388F9CBF961E861B6 /* FieldViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldViews.swift; sourceTree = "<group>"; };
+		560D4963FDBACBCC11D83056 /* FieldUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldUITests.swift; sourceTree = "<group>"; };
+		795F26DA3B7A1CB77F3B4371 /* MeshtasticBluetooth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshtasticBluetooth.swift; sourceTree = "<group>"; };
+		7B7A571943AA31D010BF95D9 /* FieldModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldModel.swift; sourceTree = "<group>"; };
+		7E8B037B1546CDF1F81B7E98 /* Local.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Local.xcconfig; sourceTree = "<group>"; };
+		8E934D86520C0ADA92A48D3A /* MeshNetworkFieldApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshNetworkFieldApp.swift; sourceTree = "<group>"; };
+		9FE440C1F6FA3564D060B31D /* PublicAppConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublicAppConfiguration.swift; sourceTree = "<group>"; };
+		BE2CDFDDC03893739937E06B /* MeshNetworkFieldTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MeshNetworkFieldTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C89D23D14F5C1CB63A259F21 /* MeshNetworkField.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MeshNetworkField.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D3F017B635CCD69944D8D8CA /* MeshNetworkFieldUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MeshNetworkFieldUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7F5E1D904744228D64A197F2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				89A0EF766D67CD91F18BAED8 /* FieldCore in Frameworks */,
+				6DDA28B414047C5FE46B64D0 /* MapboxMaps in Frameworks */,
+				6169F08F0C060B007EA43E35 /* Supabase in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9D4BCE2F3DCA78F204A137A3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				90AAD9F5861FE780D5DAD521 /* FieldCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		16D9BC107CDE498FFF14B5C8 /* UnitTests */ = {
+			isa = PBXGroup;
+			children = (
+				1F7DAC6E672BBDD810E72C6F /* FieldWireTests.swift */,
+			);
+			path = UnitTests;
+			sourceTree = "<group>";
+		};
+		2839DCAAACE3F5D43A014132 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				560D4963FDBACBCC11D83056 /* FieldUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		55777DFA7C418A6DCE43E668 /* ios */ = {
+			isa = PBXGroup;
+			children = (
+				7E8B037B1546CDF1F81B7E98 /* Local.xcconfig */,
+			);
+			name = ios;
+			path = .;
+			sourceTree = "<group>";
+		};
+		71957A01811AA4DA5AF39485 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				130289DBDC79212797E95937 /* FieldCore */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		7885779FC8893F8CEE52D850 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C89D23D14F5C1CB63A259F21 /* MeshNetworkField.app */,
+				BE2CDFDDC03893739937E06B /* MeshNetworkFieldTests.xctest */,
+				D3F017B635CCD69944D8D8CA /* MeshNetworkFieldUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9A0DF6E61FF3F5E7593FFCF9 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				16A6425BD8020BA6B61CB683 /* FieldBackend.swift */,
+				7B7A571943AA31D010BF95D9 /* FieldModel.swift */,
+				2139297388F9CBF961E861B6 /* FieldViews.swift */,
+				06595ADE8F78DA66DADBDAEB /* LocationTracker.swift */,
+				8E934D86520C0ADA92A48D3A /* MeshNetworkFieldApp.swift */,
+				795F26DA3B7A1CB77F3B4371 /* MeshtasticBluetooth.swift */,
+				9FE440C1F6FA3564D060B31D /* PublicAppConfiguration.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		D852C196B4BB4ED052B3935F = {
+			isa = PBXGroup;
+			children = (
+				55777DFA7C418A6DCE43E668 /* ios */,
+				71957A01811AA4DA5AF39485 /* Packages */,
+				9A0DF6E61FF3F5E7593FFCF9 /* Sources */,
+				2839DCAAACE3F5D43A014132 /* UITests */,
+				16D9BC107CDE498FFF14B5C8 /* UnitTests */,
+				7885779FC8893F8CEE52D850 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		418F6D798B54C9B825F1B379 /* MeshNetworkField */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5F032903AF66762DF4EC9B37 /* Build configuration list for PBXNativeTarget "MeshNetworkField" */;
+			buildPhases = (
+				F5ABF3BE11B826DFE509414F /* Sources */,
+				7F5E1D904744228D64A197F2 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MeshNetworkField;
+			packageProductDependencies = (
+				6B65DD4B471A12ADDB7B2CD2 /* FieldCore */,
+				CD659EF4E9B566231E8ADDD2 /* MapboxMaps */,
+				C41917CCD7BC6E30E5D5DBB6 /* Supabase */,
+			);
+			productName = MeshNetworkField;
+			productReference = C89D23D14F5C1CB63A259F21 /* MeshNetworkField.app */;
+			productType = "com.apple.product-type.application";
+		};
+		4FACA4D9DB89E629616A1CDF /* MeshNetworkFieldTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B1CE899ABDC1BFDE2A2A3FC0 /* Build configuration list for PBXNativeTarget "MeshNetworkFieldTests" */;
+			buildPhases = (
+				2F098CF08F81A90AE52F9DE6 /* Sources */,
+				9D4BCE2F3DCA78F204A137A3 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4BF14AF10ED41B092D589FDE /* PBXTargetDependency */,
+			);
+			name = MeshNetworkFieldTests;
+			packageProductDependencies = (
+				D0066E75D28CD2E7B6666BA1 /* FieldCore */,
+			);
+			productName = MeshNetworkFieldTests;
+			productReference = BE2CDFDDC03893739937E06B /* MeshNetworkFieldTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		75D10CD1890327C55B9B48A9 /* MeshNetworkFieldUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7CF3CF74E2CAA89F3FAE109E /* Build configuration list for PBXNativeTarget "MeshNetworkFieldUITests" */;
+			buildPhases = (
+				292953C5345D6C8C7F11E11F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F94DB92F382F4F43EF75AF6C /* PBXTargetDependency */,
+			);
+			name = MeshNetworkFieldUITests;
+			packageProductDependencies = (
+			);
+			productName = MeshNetworkFieldUITests;
+			productReference = D3F017B635CCD69944D8D8CA /* MeshNetworkFieldUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D24938C7F3F68EBA32E8299B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					418F6D798B54C9B825F1B379 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					4FACA4D9DB89E629616A1CDF = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					75D10CD1890327C55B9B48A9 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+						TestTargetID = 418F6D798B54C9B825F1B379;
+					};
+				};
+			};
+			buildConfigurationList = 75F4FA1757C859AB5EC872CE /* Build configuration list for PBXProject "MeshNetworkField" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = D852C196B4BB4ED052B3935F;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C951FCDDB5088D51B8B9B4EF /* XCRemoteSwiftPackageReference "mapbox-maps-ios" */,
+				37FC2B7FEDAB9B3B8D46A9A6 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+				41B0EC16B5948EE1016DE879 /* XCLocalSwiftPackageReference "Packages/FieldCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7885779FC8893F8CEE52D850 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				418F6D798B54C9B825F1B379 /* MeshNetworkField */,
+				4FACA4D9DB89E629616A1CDF /* MeshNetworkFieldTests */,
+				75D10CD1890327C55B9B48A9 /* MeshNetworkFieldUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		292953C5345D6C8C7F11E11F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				059CFDF33FAC7906897CFCA6 /* FieldUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2F098CF08F81A90AE52F9DE6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				48B8068B889AE495EFC161C4 /* FieldWireTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5ABF3BE11B826DFE509414F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C2E96EF42A96D3F0972F3AD8 /* FieldBackend.swift in Sources */,
+				721FD920690AD352C36108E3 /* FieldModel.swift in Sources */,
+				290145BFB72D51B4B01EC415 /* FieldViews.swift in Sources */,
+				7AE383273D136E95092F7A75 /* LocationTracker.swift in Sources */,
+				B1BE56640520ED39BF7D0A78 /* MeshNetworkFieldApp.swift in Sources */,
+				4E420555E0E6B806FF1D84B4 /* MeshtasticBluetooth.swift in Sources */,
+				071B7529A95A2BDF972AAB53 /* PublicAppConfiguration.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4BF14AF10ED41B092D589FDE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 418F6D798B54C9B825F1B379 /* MeshNetworkField */;
+			targetProxy = 6979D7C7CFB02AEC9740411E /* PBXContainerItemProxy */;
+		};
+		F94DB92F382F4F43EF75AF6C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 418F6D798B54C9B825F1B379 /* MeshNetworkField */;
+			targetProxy = C00631B6A10B2EF905EBCD77 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		239E1801C7205F36AEEA79D0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		2AD5AC0C9EB093433CBAADE3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.meshnetwork.MeshNetworkFieldTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MeshNetworkField.app/MeshNetworkField";
+			};
+			name = Release;
+		};
+		450E49C82494776B1CB41D60 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7E8B037B1546CDF1F81B7E98 /* Local.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.meshnetwork.fieldtest;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		68372F3105FED9B2645A76F4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.meshnetwork.MeshNetworkFieldUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = MeshNetworkField;
+			};
+			name = Release;
+		};
+		9B852E15F53035574656AA21 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.meshnetwork.MeshNetworkFieldTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MeshNetworkField.app/MeshNetworkField";
+			};
+			name = Debug;
+		};
+		A84633A00470FFEA706F44EA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		D0F2A060BD0B5667C844254D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.meshnetwork.MeshNetworkFieldUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = MeshNetworkField;
+			};
+			name = Debug;
+		};
+		D339595D625F7C146246BC62 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7E8B037B1546CDF1F81B7E98 /* Local.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.meshnetwork.fieldtest;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5F032903AF66762DF4EC9B37 /* Build configuration list for PBXNativeTarget "MeshNetworkField" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				450E49C82494776B1CB41D60 /* Debug */,
+				D339595D625F7C146246BC62 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		75F4FA1757C859AB5EC872CE /* Build configuration list for PBXProject "MeshNetworkField" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				239E1801C7205F36AEEA79D0 /* Debug */,
+				A84633A00470FFEA706F44EA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7CF3CF74E2CAA89F3FAE109E /* Build configuration list for PBXNativeTarget "MeshNetworkFieldUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D0F2A060BD0B5667C844254D /* Debug */,
+				68372F3105FED9B2645A76F4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B1CE899ABDC1BFDE2A2A3FC0 /* Build configuration list for PBXNativeTarget "MeshNetworkFieldTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9B852E15F53035574656AA21 /* Debug */,
+				2AD5AC0C9EB093433CBAADE3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		41B0EC16B5948EE1016DE879 /* XCLocalSwiftPackageReference "Packages/FieldCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/FieldCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		37FC2B7FEDAB9B3B8D46A9A6 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift.git";
+			requirement = {
+				kind = exactVersion;
+				version = 2.55.8;
+			};
+		};
+		C951FCDDB5088D51B8B9B4EF /* XCRemoteSwiftPackageReference "mapbox-maps-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/mapbox/mapbox-maps-ios.git";
+			requirement = {
+				kind = exactVersion;
+				version = 11.19.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6B65DD4B471A12ADDB7B2CD2 /* FieldCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FieldCore;
+		};
+		C41917CCD7BC6E30E5D5DBB6 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 37FC2B7FEDAB9B3B8D46A9A6 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+		CD659EF4E9B566231E8ADDD2 /* MapboxMaps */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C951FCDDB5088D51B8B9B4EF /* XCRemoteSwiftPackageReference "mapbox-maps-ios" */;
+			productName = MapboxMaps;
+		};
+		D0066E75D28CD2E7B6666BA1 /* FieldCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FieldCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = D24938C7F3F68EBA32E8299B /* Project object */;
+}

@@ -1,0 +1,4 @@
+// Copy to ignored Local.xcconfig. Only PUBLIC client keys belong here.
+SUPABASE_URL = https:/$()/ovybozhraazgetqdmezz.supabase.co
+SUPABASE_PUBLISHABLE_KEY =
+MAPBOX_PUBLIC_TOKEN =
