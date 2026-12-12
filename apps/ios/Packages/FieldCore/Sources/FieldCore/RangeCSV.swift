@@ -56,6 +56,9 @@ public enum RangeCSV {
     return try rows.dropFirst().map { row in
       guard row.count == header.count else { throw FieldError.invalid }
       let values = Dictionary(uniqueKeysWithValues: zip(header, row))
+      // Do not relabel exported artificial RSSI as a genuine CSV field measurement.
+      guard values["source"]?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() != "demo"
+      else { throw FieldError.invalid }
       for key in ["rx_rssi", "rx rssi", "rx_snr", "rx snr", "accuracy_m"] {
         if let raw = values[key], !raw.isEmpty, Double(raw) == nil { throw FieldError.invalid }
       }

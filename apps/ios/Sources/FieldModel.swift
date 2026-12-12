@@ -36,7 +36,21 @@ struct TrackRow: Codable, Identifiable {
   @Published var track: [TrackRow] = []
   @Published var center: GeoPoint?
   @Published var recording = false
+  @Published private(set) var starting = false
+  @Published var participants: [ParticipantRow] = []
+  @Published var actions: [FieldActionRow] = []
   @Published var demo = false
+  @Published private(set) var simulationMode: SimulationMode = .automatic
+  @Published var simulationWaitingForGPS = false
+  private var simulationTask: Task<Void, Never>?
+  private var simulationSequence: UInt32 = 0
+  private var simulationAnchorSet = false
+  private var simulationStarted = false
+  private var simulationStep = 0
+  private var previousSession: SessionRow?
+  private var previousCenter: GeoPoint?
+  private var previousRole: FieldRole = .tester
+  var simulationHasStarted: Bool { simulationStarted }
   @Published var busy = false
   @Published var error: String?
   @Published var authNotice: String?
@@ -47,33 +61,59 @@ struct TrackRow: Codable, Identifiable {
   @Published var appearanceSaving = false
   @Published var invitePrompt = false
   private var pendingInvite: String?
-  let ble = MeshtasticBluetooth(), gps = LocationTracker(), backend = FieldBackend()
+  let ble = MeshtasticBluetooth(), gps = LocationTracker()
+  let backend: FieldBackend
   private var pending: [FieldSample] = [], pendingTrack: [TrackRow] = []
+  private var pendingControls: [FieldControlCommand] = []
+  private var controlInFlight = false
+  private var recordingEpoch = UUID()
+  var sharedSimulation: Bool { !demo && session?.isSimulation == true }
+  var ownParticipant: ParticipantRow? { participants.first { $0.userID == userID } }
+  var testerIsRecording: Bool { participants.first { $0.role == .tester }?.state == "recording" }
+  var canSwitchTest: Bool { !recording && !starting && !busy && pendingCount == 0 }
   private var segment = UUID(), started = Date(), epoch = UUID()
   private var sampleCursor: Int64 = 0, trackCursor: Int64 = 0
   private var poll: Task<Void, Never>?
   private var archive: URL?
   private var observers = Set<AnyCancellable>()
   var canRecord: Bool {
-    !demo && session?.status != "completed" && session?.recordingKind != "import" && ble.ready
+    !demo && session?.status != "completed" && session?.recordingKind != "import"
+      && session?.isSimulation != true && ble.ready
       && ble.rangeEnabled
       && RangeProtocol.firmwareSupportsRangeTest(ble.firmware) == true && ble.node != nil
       && (role == .tester
         ? (ble.senderInterval > 0 && (session == nil || ble.node == session?.senderNodeID))
         : (ble.senderInterval == 0 && session != nil && ble.node != session?.senderNodeID))
   }
-  init() {
+  init(backend: FieldBackend? = nil) {
+    self.backend = backend ?? FieldBackend()
     role = FieldRole(rawValue: UserDefaults.standard.string(forKey: "field.role") ?? "") ?? .tester
     ble.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }.store(
       in: &observers)
     gps.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }.store(
       in: &observers)
-    ble.onDisconnect = { [weak self] in self?.pause() }
+    ble.onDisconnect = { [weak self] in
+      guard let self, !self.demo, !self.sharedSimulation else { return }
+      self.pause()
+    }
     ble.onPacket = { [weak self] p in self?.receive(p) }
     gps.onFix = { [weak self] f in self?.location(f) }
+    gps.onUnavailable = { [weak self] in
+      guard let self, self.demo || self.sharedSimulation, self.simulationMode == .gps,
+        self.recording || self.simulationWaitingForGPS
+      else { return }
+      self.pause()
+      self.error =
+        "Standort nicht erlaubt. In den iPhone-Einstellungen freigeben oder den automatischen Lauf wählen."
+    }
   }
   func chooseRole(_ value: FieldRole) {
-    guard !recording else {
+    guard session?.sharedWorkflow != true || demo else {
+      error =
+        "Die Rolle kommt aus diesem gemeinsamen Test: Ersteller = Tester, eingeladener Partner = Läufer."
+      return
+    }
+    guard !recording, !simulationWaitingForGPS else {
       error = "Aufzeichnung zuerst pausieren, bevor du die Rolle wechselst."
       return
     }
@@ -85,7 +125,7 @@ struct TrackRow: Codable, Identifiable {
       let code = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: {
         $0.name == "code"
       })?.value,
-      code.filter { $0 != "-" && !$0.isWhitespace }.count == 8
+      code.filter({ $0 != "-" && !$0.isWhitespace }).count == 8
         || (code.count == 64 && code.allSatisfy(\.isHexDigit))
     else { return }
     pendingInvite = code
@@ -154,6 +194,10 @@ struct TrackRow: Codable, Identifiable {
       track = []
       pending = []
       pendingTrack = []
+      pendingControls = []
+      participants = []
+      actions = []
+      pendingCount = 0
       projects = []
       sessions = []
     } catch { self.error = "Abmelden fehlgeschlagen. Noch angemeldet." }
@@ -274,18 +318,23 @@ struct TrackRow: Codable, Identifiable {
     return code
   }
   func adopt(_ value: SessionRow) {
+    guard !demo else { return }
     sampleCursor = 0
     trackCursor = 0
     pause()
     poll?.cancel()
     epoch = UUID()
     session = value
+    if value.sharedWorkflow { role = value.ownerID == userID ? .tester : .walker }
+    participants = []
+    actions = []
     center = value.center
     segment = UUID()
     ledger = FieldLedger()
     track = []
     pending = []
     pendingTrack = []
+    pendingControls = []
     pendingCount = 0
     if let userID {
       let folder = URL.applicationSupportDirectory.appending(
@@ -294,6 +343,7 @@ struct TrackRow: Codable, Identifiable {
       archive = folder.appending(path: "\(value.id.uuidString).json")
       restoreArchive()
     }
+    refreshPendingCount()
     let ticket = epoch
     poll = Task { [weak self] in
       while !Task.isCancelled {
@@ -304,7 +354,7 @@ struct TrackRow: Codable, Identifiable {
     }
   }
   func join(_ code: String) async {
-    guard !recording, pendingCount == 0 else {
+    guard !demo, !busy, !starting, !recording, pendingCount == 0 else {
       error = "Aufzeichnung pausieren und offene Daten zuerst synchronisieren."
       return
     }
@@ -351,6 +401,10 @@ struct TrackRow: Codable, Identifiable {
     gps.start()
   }
   func startRecording() async {
+    if session?.sharedWorkflow == true {
+      await startSharedRecording()
+      return
+    }
     guard !demo, !busy, session != nil else { return }
     guard let node = ble.node, let s = session,
       role == .tester ? node == s.senderNodeID : node != s.senderNodeID
@@ -370,30 +424,263 @@ struct TrackRow: Codable, Identifiable {
         "Range Test konnte nicht am Gerät bestätigt werden. Erneut verbinden und versuchen."
     }
   }
+  func createTest(name: String, kind: String) async -> String? {
+    guard !demo, userID != nil, canSwitchTest else {
+      error = "Anmelden, Aufzeichnung pausieren und offene Daten synchronisieren."
+      return nil
+    }
+    busy = true
+    let ticket = epoch
+    defer { busy = false }
+    do {
+      let result = try await backend.createDraft(project: projectID, name: name, kind: kind)
+      guard ticket == epoch, !demo else { return nil }
+      sessions.removeAll { $0.id == result.session.id }
+      sessions.insert(result.session, at: 0)
+      adopt(result.session)
+      syncStatus = "Test angelegt · du bist Tester · Partner mit Code einladen"
+      return result.code
+    } catch {
+      self.error =
+        "Test konnte nicht angelegt werden. Anmeldung, Internet und aktuellen Supabase-Schemastand prüfen."
+      return nil
+    }
+  }
+  func openTest(_ value: SessionRow) {
+    guard !demo, canSwitchTest else {
+      error = "Aufzeichnung pausieren und offene Daten zuerst synchronisieren."
+      return
+    }
+    adopt(value)
+  }
+  private func refreshPendingCount() {
+    pendingCount = pending.count + pendingTrack.count + pendingControls.count
+  }
+  private func queueControl(state: String, node: UInt32?) {
+    guard !demo, session?.sharedWorkflow == true else { return }
+    guard pendingControls.count < 256 else {
+      error = "Zu viele offene Statuswechsel. Internet herstellen und synchronisieren."
+      return
+    }
+    pendingControls.append(FieldControlCommand(state: state, nodeID: node))
+    refreshPendingCount()
+    persist()
+  }
+  private func flushControls(_ ticket: UUID) async throws {
+    while controlInFlight {
+      try await Task.sleep(for: .milliseconds(50))
+      guard ticket == epoch, !demo else { throw CancellationError() }
+    }
+    guard ticket == epoch, let s = session, let userID, !demo else { throw CancellationError() }
+    controlInFlight = true
+    defer { controlInFlight = false }
+    while let command = pendingControls.first {
+      let participant = try await backend.control(command, session: s.id)
+      guard ticket == epoch, self.userID == userID, participant.sessionID == s.id,
+        participant.userID == userID
+      else { throw CancellationError() }
+      pendingControls.removeAll { $0.id == command.id }
+      participants.removeAll { $0.userID == userID }
+      participants.append(participant)
+      refreshPendingCount()
+      persist()
+    }
+  }
+  private func freshGPS(_ ticket: UUID, generation: UUID) async throws -> GPSFix {
+    gps.start()
+    let deadline = Date().addingTimeInterval(30)
+    while Date() < deadline {
+      guard ticket == epoch, generation == recordingEpoch, !Task.isCancelled else {
+        throw CancellationError()
+      }
+      if let fix = gps.fix, fix.valid, fix.accuracy != nil, abs(fix.time.timeIntervalSinceNow) <= 10
+      {
+        return fix
+      }
+      if gps.status.contains("nicht erlaubt") { throw FieldError.invalid }
+      try await Task.sleep(for: .milliseconds(250))
+    }
+    throw FieldError.invalid
+  }
+  private func startSharedRecording() async {
+    guard !demo, !busy, !recording, pendingControls.isEmpty, let s = session,
+      s.sharedWorkflow, s.status != "completed", userID != nil
+    else { return }
+    let ticket = epoch
+    recordingEpoch = UUID()
+    let generation = recordingEpoch
+    starting = true
+    busy = true
+    defer {
+      starting = false
+      busy = false
+    }
+    var startQueued = false
+    do {
+      let members = try await backend.participants(s.id)
+      guard ticket == epoch, generation == recordingEpoch else { return }
+      participants = members
+      guard let own = ownParticipant else { throw FieldError.invalid }
+      role = own.role
+      let node: UInt32?
+      if s.isSimulation {
+        node = nil
+      } else {
+        guard ble.ready, let connected = ble.node else { throw FieldError.invalid }
+        try await ble.configureRangeTest(role: role)
+        node = connected
+      }
+      guard ticket == epoch, generation == recordingEpoch else { return }
+      if role == .tester, s.status == "draft" {
+        let point: GeoPoint
+        if s.isSimulation && simulationMode == .automatic {
+          point = GeoPoint(latitude: 52.51, longitude: 13.4)
+        } else {
+          point = try await freshGPS(ticket, generation: generation).point
+        }
+        let configured = try await backend.configureSender(s.id, node: node, center: point)
+        guard ticket == epoch, generation == recordingEpoch else { return }
+        session = configured
+        center = configured.center
+      } else {
+        let latest = try await backend.session(s.id)
+        guard ticket == epoch, generation == recordingEpoch else { return }
+        session = latest
+        center = latest.center
+      }
+      guard let latest = session, latest.status == "running", latest.senderNodeID != nil,
+        center != nil
+      else {
+        error = "Der Tester muss zuerst starten und den Senderstandort setzen."
+        gps.stop()
+        return
+      }
+      queueControl(state: "recording", node: node)
+      startQueued = true
+      try await flushControls(ticket)
+      guard ticket == epoch, generation == recordingEpoch, ownParticipant?.state == "recording"
+      else { return }
+      segment = UUID()
+      started = Date()
+      recording = true
+      UIApplication.shared.isIdleTimerDisabled = true
+      syncStatus = "Eigene Rolle gestartet · in Supabase bestätigt"
+      if latest.isSimulation {
+        if role == .walker { startSharedSimulation() }
+      } else {
+        gps.start()
+      }
+    } catch {
+      guard ticket == epoch else { return }
+      if startQueued { pause() } else { gps.stop() }
+      if !(error is CancellationError) {
+        self.error =
+          s.isSimulation
+          ? "Simulation nicht gestartet. Internet und Testerstatus prüfen; offene Statuswechsel werden synchronisiert."
+          : "Nicht gestartet. Eigenes Meshtastic-Gerät, Firmware, Range Test, GPS und Internet prüfen."
+      }
+    }
+  }
+  private func startSharedSimulation() {
+    simulationSequence = ledger.samples.filter { $0.source == "demo" }.map(\.sequence).max() ?? 0
+    simulationStep = Int(simulationSequence)
+    if simulationMode == .gps {
+      gps.start()
+      return
+    }
+    simulationTask = Task { [weak self] in
+      while !Task.isCancelled {
+        guard let self, self.sharedSimulation, self.recording, self.role == .walker,
+          let center = self.center
+        else { return }
+        if self.testerIsRecording {
+          self.simulateShared(
+            at: GPSFix(
+              point: SignalSimulation.point(step: self.simulationStep, center: center), accuracy: 5,
+              time: Date()))
+          self.simulationStep += 1
+        }
+        do { try await Task.sleep(for: .seconds(1)) } catch { return }
+      }
+    }
+  }
+  private func simulateShared(at fix: GPSFix) {
+    guard sharedSimulation, recording, role == .walker, testerIsRecording,
+      let s = session, let sender = s.senderNodeID, let center,
+      fix.valid, fix.accuracy != nil, abs(fix.time.timeIntervalSinceNow) <= 10
+    else { return }
+    guard ledger.samples.count < 4096, track.count < 4096 else {
+      pause()
+      error = "Simulationsspeicher voll. CSV exportieren und neuen Test anlegen."
+      return
+    }
+    simulationSequence += 1
+    let rssi = SignalSimulation.rssi(
+      distance: center.distance(to: fix.point), step: Int(simulationSequence))
+    let sample = FieldSample(
+      sessionID: s.id, segmentID: segment,
+      packet: RangePacket(
+        sender: sender, sequence: simulationSequence, receivedAt: fix.time, rssi: rssi,
+        snr: Double(rssi + 100) / 3),
+      observedAt: Date(), fix: fix, source: "demo")
+    do {
+      if try ledger.append(sample) {
+        pending.append(sample)
+        let row = TrackRow(
+          id: UUID(), sessionID: s.id, latitude: fix.point.latitude, longitude: fix.point.longitude,
+          accuracyM: fix.accuracy ?? 0, observedAt: fix.time)
+        track.append(row)
+        pendingTrack.append(row)
+        refreshPendingCount()
+        persist()
+      }
+    } catch {
+      pause()
+      self.error = "Simulation konnte nicht aufgezeichnet werden."
+    }
+  }
   func pause() {
+    let shouldReport = !demo && session?.sharedWorkflow == true && (recording || starting)
+    let boundNode =
+      session?.isSimulation == true
+      ? nil
+      : (pendingControls.last(where: { $0.state == "recording" })?.nodeID ?? ownParticipant?.nodeID)
+    recordingEpoch = UUID()
+    starting = false
+    simulationTask?.cancel()
+    simulationTask = nil
+    simulationWaitingForGPS = false
     recording = false
     UIApplication.shared.isIdleTimerDisabled = false
     gps.stop()
+    if demo { syncStatus = "Simulation pausiert · künstliche Signalwerte · nur lokal" }
+    if shouldReport {
+      queueControl(state: "paused", node: boundNode)
+      let ticket = epoch
+      Task { [weak self] in await self?.sync(ticket) }
+    }
   }
   func foreground(_ active: Bool) {
     if !active {
       pause()
       poll?.cancel()
-      syncStatus = "App pausiert · keine Funkverlust-Aussage"
+      syncStatus =
+        demo ? "Simulation pausiert · nur lokal" : "App pausiert · keine Funkverlust-Aussage"
     } else if let s = session, !demo {
-      let oldLedger = ledger
-      let oldTrack = track
-      let oldPending = pending
-      let oldPendingTrack = pendingTrack
-      adopt(s)
-      ledger = oldLedger
-      track = oldTrack
-      pending = oldPending
-      pendingTrack = oldPendingTrack
+      poll?.cancel()
+      let ticket = epoch
+      poll = Task { [weak self] in
+        while !Task.isCancelled {
+          guard let self, self.epoch == ticket, self.session?.id == s.id, !self.demo else { return }
+          await self.sync(ticket)
+          do { try await Task.sleep(for: .seconds(4)) } catch { return }
+        }
+      }
     }
   }
   private func receive(_ packet: RangePacket) {
-    guard recording, !demo, role == .walker, let session, packet.sender == session.senderNodeID
+    guard recording, !demo, role == .walker, let session, !session.isSimulation,
+      packet.sender == session.senderNodeID
     else { return }
     if let time = packet.receivedAt, time < started.addingTimeInterval(-1) { return }
     if let previous = ledger.samples.last(where: {
@@ -412,7 +699,7 @@ struct TrackRow: Codable, Identifiable {
     do {
       if try ledger.append(sample) {
         pending.append(sample)
-        pendingCount = pending.count + pendingTrack.count
+        refreshPendingCount()
         persist()
       }
     } catch {
@@ -421,6 +708,31 @@ struct TrackRow: Codable, Identifiable {
     }
   }
   private func location(_ fix: GPSFix) {
+    if sharedSimulation, role == .walker, simulationMode == .gps, recording {
+      simulateShared(at: fix)
+      return
+    }
+    if sharedSimulation { return }
+    if demo, simulationMode == .gps, recording || simulationWaitingForGPS {
+      guard fix.valid, fix.accuracy != nil, abs(fix.time.timeIntervalSinceNow) <= 10 else { return }
+      if !simulationAnchorSet {
+        center = fix.point
+        session?.latitude = fix.point.latitude
+        session?.longitude = fix.point.longitude
+        session?.name = "Simulation · iPhone-GPS"
+        simulationAnchorSet = true
+      }
+      if simulationWaitingForGPS {
+        simulationTask?.cancel()
+        simulationTask = nil
+      }
+      simulationWaitingForGPS = false
+      recording = true
+      UIApplication.shared.isIdleTimerDisabled = true
+      syncStatus = "Simulation · echtes GPS, künstliches RSSI · nur lokal"
+      simulate(at: fix)
+      return
+    }
     guard recording, role == .walker, let session, !demo else { return }
     if let last = track.last, last.fix.point.distance(to: fix.point) < 5,
       fix.time.timeIntervalSince(last.observedAt) < 10
@@ -437,15 +749,16 @@ struct TrackRow: Codable, Identifiable {
       longitude: fix.point.longitude, accuracyM: accuracy, observedAt: fix.time)
     track.append(row)
     pendingTrack.append(row)
-    pendingCount = pending.count + pendingTrack.count
+    refreshPendingCount()
     persist()
   }
   private func sync(_ ticket: UUID) async {
     guard let s = session, let userID, ticket == epoch, !demo else { return }
     do {
+      if s.sharedWorkflow { try await flushControls(ticket) }
       if !pending.isEmpty {
         let batch = Array(pending.prefix(64))
-        try await backend.save(batch, user: userID)
+        try await backend.save(batch, user: userID, simulation: s.isSimulation)
         guard ticket == epoch else { return }
         let ids = Set(batch.map(\.id))
         pending.removeAll { ids.contains($0.id) }
@@ -475,14 +788,23 @@ struct TrackRow: Codable, Identifiable {
       let latest = try await backend.session(s.id)
       guard ticket == epoch else { return }
       session = latest
+      center = latest.center
+      if latest.sharedWorkflow {
+        let members = try await backend.participants(s.id)
+        guard ticket == epoch else { return }
+        participants = members
+        let history = try await backend.actions(s.id)
+        guard ticket == epoch else { return }
+        actions = history
+      }
       if latest.status == "completed" { pause() }
-      pendingCount = pending.count + pendingTrack.count
+      refreshPendingCount()
       syncStatus = "Supabase synchronisiert · alle 4 s"
       persist()
     } catch {
       if ticket == epoch {
         syncStatus = "Sync unterbrochen · lokal gesichert, erneut in 4 s"
-        pendingCount = pending.count + pendingTrack.count
+        refreshPendingCount()
       }
     }
   }
@@ -490,7 +812,7 @@ struct TrackRow: Codable, Identifiable {
     guard let s = session, !demo else { return }
     pause()
     await sync(epoch)
-    guard pending.isEmpty, pendingTrack.isEmpty else {
+    guard pending.isEmpty, pendingTrack.isEmpty, pendingControls.isEmpty else {
       error = "Erst alle lokalen Messungen synchronisieren."
       return
     }
@@ -503,12 +825,15 @@ struct TrackRow: Codable, Identifiable {
     var track: [TrackRow]
     var pending: [FieldSample]
     var pendingTrack: [TrackRow]
+    var controls: [FieldControlCommand]? = nil
   }
   private func persist() {
     guard let archive, !demo else { return }
     do {
       let data = try JSONEncoder().encode(
-        Archive(ledger: ledger, track: track, pending: pending, pendingTrack: pendingTrack))
+        Archive(
+          ledger: ledger, track: track, pending: pending, pendingTrack: pendingTrack,
+          controls: pendingControls))
       try data.write(
         to: archive, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
     } catch {
@@ -524,12 +849,17 @@ struct TrackRow: Codable, Identifiable {
       saved.track.count <= 4096,
       saved.track.allSatisfy({ $0.fix.valid && $0.sessionID == session?.id }),
       saved.pending.allSatisfy({ $0.valid && $0.sessionID == session?.id }),
-      saved.pendingTrack.allSatisfy({ $0.fix.valid && $0.sessionID == session?.id })
+      saved.pendingTrack.allSatisfy({ $0.fix.valid && $0.sessionID == session?.id }),
+      (saved.controls?.count ?? 0) <= 256,
+      saved.ledger.samples.allSatisfy({
+        session?.isSimulation == true ? $0.source == "demo" : $0.source != "demo"
+      })
     else { return }
     ledger = saved.ledger
     track = saved.track
     pending = saved.pending
     pendingTrack = saved.pendingTrack
+    pendingControls = saved.controls ?? []
   }
   func importCSV(_ data: Data) async {
     guard !recording, session == nil, let projectID, let center, !demo else {
@@ -572,7 +902,7 @@ struct TrackRow: Codable, Identifiable {
     }
   }
   func prepareNewTest() {
-    guard !recording, pendingCount == 0 else {
+    guard !demo, canSwitchTest else {
       error = "Aufzeichnung pausieren und offene Messungen zuerst synchronisieren."
       return
     }
@@ -586,13 +916,32 @@ struct TrackRow: Codable, Identifiable {
     track = []
     pending = []
     pendingTrack = []
+    pendingControls = []
+    participants = []
+    actions = []
     Task { await loadProjects() }
   }
   func startDemo() {
+    guard !demo, !busy, !starting, !appearanceSaving, !recording, pending.isEmpty,
+      pendingTrack.isEmpty, pendingControls.isEmpty,
+      pendingCount == 0
+    else {
+      error = "Echte Aufzeichnung zuerst pausieren und synchronisieren."
+      return
+    }
+    previousSession = session
+    previousCenter = center
+    previousRole = role
     pause()
     poll?.cancel()
     epoch = UUID()
     demo = true
+    archive = nil
+    simulationMode = .automatic
+    simulationStarted = false
+    simulationAnchorSet = false
+    simulationSequence = 0
+    simulationStep = 0
     role = .walker
     let p = GeoPoint(latitude: 52.51, longitude: 13.4)
     let id = UUID()
@@ -622,6 +971,127 @@ struct TrackRow: Codable, Identifiable {
           accuracyM: 5, observedAt: t))
     }
     syncStatus = "DEMO · keine BLE-Verbindung, keine Supabase-Schreibzugriffe"
+  }
+  func startSimulation() {
+    guard demo, session != nil, center != nil else { return }
+    guard !recording, !simulationWaitingForGPS else { return }
+    if !simulationStarted {
+      resetSimulation()
+      simulationStarted = true
+    }
+    guard ledger.samples.count < 4096, track.count < 4096 else {
+      error = "Simulationsspeicher voll. Exportieren oder Simulation zurücksetzen."
+      return
+    }
+    syncStatus =
+      simulationMode == .gps
+      ? "Simulation · echtes GPS, künstliches RSSI · keine Supabase-Schreibzugriffe"
+      : "Simulation · virtueller Läufer und künstliches RSSI · keine Supabase-Schreibzugriffe"
+    if simulationMode == .gps {
+      simulationWaitingForGPS = true
+      syncStatus = "Simulation · warte auf GPS · Standortfreigabe erforderlich"
+      gps.start()
+      guard simulationWaitingForGPS else { return }
+      simulationTask = Task { [weak self] in
+        do { try await Task.sleep(for: .seconds(30)) } catch { return }
+        guard let self, self.demo, self.simulationWaitingForGPS else { return }
+        self.pause()
+        self.error =
+          "Noch kein frischer GPS-Fix. Standortfreigabe prüfen, draußen erneut starten oder automatischen Lauf wählen."
+      }
+      return
+    }
+    recording = true
+    UIApplication.shared.isIdleTimerDisabled = true
+    simulationTask = Task { [weak self] in
+      while !Task.isCancelled {
+        guard let self, self.demo, self.recording, let center = self.center else { return }
+        self.simulate(
+          at: GPSFix(
+            point: SignalSimulation.point(step: self.simulationStep, center: center), accuracy: 5,
+            time: Date()))
+        self.simulationStep += 1
+        do { try await Task.sleep(for: .seconds(1)) } catch { return }
+      }
+    }
+  }
+  func chooseSimulationMode(_ mode: SimulationMode) {
+    guard demo || sharedSimulation, !recording, !starting, !simulationWaitingForGPS,
+      mode != simulationMode
+    else { return }
+    simulationMode = mode
+    if demo { resetSimulation() }
+  }
+  func resetSimulation() {
+    guard demo, !recording, !simulationWaitingForGPS else { return }
+    pause()
+    ledger = FieldLedger()
+    track = []
+    simulationSequence = 0
+    simulationStep = 0
+    simulationStarted = false
+    simulationAnchorSet = false
+    segment = UUID()
+    let point = GeoPoint(latitude: 52.51, longitude: 13.4)
+    center = point
+    session?.latitude = point.latitude
+    session?.longitude = point.longitude
+    session?.name =
+      simulationMode == .gps ? "Simulation · warte auf iPhone-GPS" : "Simulation · Berlin"
+    syncStatus = "Simulation bereit · künstliche Signalwerte · nur lokal"
+  }
+  func leaveDemo() {
+    guard demo else { return }
+    pause()
+    poll?.cancel()
+    epoch = UUID()
+    demo = false
+    role = previousRole
+    session = nil
+    center = previousCenter
+    ledger = FieldLedger()
+    track = []
+    archive = nil
+    if let previousSession { adopt(previousSession) }
+    previousSession = nil
+    previousCenter = nil
+    syncStatus = session == nil ? "Noch kein Testlauf" : "Echten Test wieder geöffnet"
+    Task {
+      if userID == nil { await restoreAccount() } else { await loadProjects() }
+    }
+  }
+  private func simulate(at fix: GPSFix) {
+    guard demo, recording, let session, let sender = session.senderNodeID, let center, fix.valid
+    else { return }
+    guard ledger.samples.count < 4096, track.count < 4096 else {
+      pause()
+      error = "Simulationsspeicher voll. Exportieren oder Simulation zurücksetzen."
+      return
+    }
+    if let last = track.last, fix.time <= last.observedAt { return }
+    simulationSequence += 1
+    let signal = SignalSimulation.rssi(
+      distance: center.distance(to: fix.point), step: Int(simulationSequence))
+    let packet = RangePacket(
+      sender: sender, sequence: simulationSequence, receivedAt: fix.time,
+      rssi: signal, snr: Double(signal + 100) / 3)
+    do {
+      guard
+        try ledger.append(
+          FieldSample(
+            sessionID: session.id, segmentID: segment, packet: packet, observedAt: Date(), fix: fix,
+            source: "demo"))
+      else { return }
+    } catch {
+      pause()
+      self.error = "Simulation konnte nicht gespeichert werden. Zurücksetzen und erneut starten."
+      return
+    }
+    track.append(
+      TrackRow(
+        id: UUID(), sessionID: session.id, latitude: fix.point.latitude,
+        longitude: fix.point.longitude, accuracyM: fix.accuracy ?? 0, observedAt: fix.time))
+    // Simulations never enter a real-session outbox or Supabase write.
   }
 }
 extension FieldBackend {

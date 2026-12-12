@@ -28,18 +28,59 @@ struct SessionRow: Codable, Identifiable {
   var ownerID: UUID
   var name: String
   var status: String
-  var senderNodeID: UInt32
-  var latitude: Double
-  var longitude: Double
+  var senderNodeID: UInt32?
+  var latitude: Double?
+  var longitude: Double?
   var recordingKind: String
+  var workflowVersion: Int? = nil
   enum CodingKeys: String, CodingKey {
     case id, name, status, latitude, longitude
     case projectID = "project_id"
     case ownerID = "owner_id"
     case senderNodeID = "sender_node_id"
     case recordingKind = "recording_kind"
+    case workflowVersion = "workflow_version"
   }
-  var center: GeoPoint { GeoPoint(latitude: latitude, longitude: longitude) }
+  var center: GeoPoint? {
+    guard let latitude, let longitude else { return nil }
+    return GeoPoint(latitude: latitude, longitude: longitude)
+  }
+  var sharedWorkflow: Bool { workflowVersion == 2 }
+  var isSimulation: Bool { recordingKind == "simulation" }
+}
+struct ParticipantRow: Codable, Identifiable {
+  var sessionID: UUID
+  var userID: UUID
+  var role: FieldRole
+  var nodeID: UInt32?
+  var state: String
+  var revision: Int64
+  var updatedAt: Date
+  var id: UUID { userID }
+  enum CodingKeys: String, CodingKey {
+    case role, state, revision
+    case sessionID = "session_id"
+    case userID = "user_id"
+    case nodeID = "node_id"
+    case updatedAt = "updated_at"
+  }
+}
+struct FieldActionRow: Decodable, Identifiable {
+  var id: UUID
+  var userID: UUID
+  var state: String
+  var createdAt: Date
+  enum CodingKeys: String, CodingKey {
+    case id, state
+    case userID = "user_id"
+    case createdAt = "created_at"
+  }
+}
+struct FieldControlCommand: Codable, Identifiable {
+  var id = UUID()
+  var state: String
+  var nodeID: UInt32?
+  var requestedAt = Date()
 }
 struct SampleRow: Codable {
   var serverOrder: Int64?
@@ -107,6 +148,7 @@ struct SampleRow: Codable {
 }
 @MainActor final class FieldBackend {
   let client: SupabaseClient?
+  init(client: SupabaseClient?) { self.client = client }
   init() {
     let url = Bundle.main.object(forInfoDictionaryKey: "SupabaseURL") as? String ?? ""
     let key = Bundle.main.object(forInfoDictionaryKey: "SupabasePublishableKey") as? String ?? ""
@@ -258,13 +300,108 @@ struct SampleRow: Codable {
     guard result.count <= 4096, result.allSatisfy(\.valid) else { throw FieldError.capacity }
     return (result, next)
   }
-  func save(_ samples: [FieldSample], user: UUID) async throws {
+  func save(_ samples: [FieldSample], user: UUID, simulation: Bool = false) async throws {
     guard let client, !samples.isEmpty, samples.count <= 64, samples.allSatisfy(\.valid),
-      samples.allSatisfy({ $0.source != "demo" })
+      samples.allSatisfy({ simulation ? $0.source == "demo" : $0.source != "demo" })
     else { throw FieldError.invalid }
     try await client.from("field_test_samples").upsert(
       samples.map { SampleRow($0, user: user) }, onConflict: "id", ignoreDuplicates: true
     ).execute()
+  }
+  func createDraft(project: UUID?, name: String, kind: String) async throws -> CreatedFieldTest {
+    struct Params: Encodable {
+      var project: UUID?
+      var name: String
+      var kind: String
+      enum CodingKeys: String, CodingKey {
+        case project = "p_project_id"
+        case name = "p_name"
+        case kind = "p_recording_kind"
+      }
+      func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        if let project {
+          try c.encode(project, forKey: .project)
+        } else {
+          try c.encodeNil(forKey: .project)
+        }
+        try c.encode(name, forKey: .name)
+        try c.encode(kind, forKey: .kind)
+      }
+    }
+    guard let client, ["live", "simulation"].contains(kind) else { throw FieldError.invalid }
+    return try await client.rpc(
+      "create_field_test_draft", params: Params(project: project, name: name, kind: kind)
+    ).execute().value
+  }
+  func configureSender(_ session: UUID, node: UInt32?, center: GeoPoint) async throws -> SessionRow
+  {
+    struct Params: Encodable {
+      var session: UUID
+      var node: UInt32?
+      var latitude: Double
+      var longitude: Double
+      enum CodingKeys: String, CodingKey {
+        case session = "p_session_id"
+        case node = "p_node_id"
+        case latitude = "p_latitude"
+        case longitude = "p_longitude"
+      }
+      func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(session, forKey: .session)
+        if let node { try c.encode(node, forKey: .node) } else { try c.encodeNil(forKey: .node) }
+        try c.encode(latitude, forKey: .latitude)
+        try c.encode(longitude, forKey: .longitude)
+      }
+    }
+    guard let client, center.valid else { throw FieldError.invalid }
+    return try await client.rpc(
+      "configure_field_test_sender",
+      params: Params(
+        session: session, node: node, latitude: center.latitude, longitude: center.longitude)
+    ).execute().value
+  }
+  func participants(_ session: UUID) async throws -> [ParticipantRow] {
+    guard let client else { throw FieldError.invalid }
+    return try await client.from("field_test_participants").select().eq(
+      "session_id", value: session.uuidString
+    ).order("role").execute().value
+  }
+  func actions(_ session: UUID) async throws -> [FieldActionRow] {
+    guard let client else { throw FieldError.invalid }
+    return try await client.from("field_test_actions").select("id,user_id,state,created_at").eq(
+      "session_id", value: session.uuidString
+    ).order("created_at", ascending: false).limit(100).execute().value
+  }
+  func control(_ command: FieldControlCommand, session: UUID) async throws -> ParticipantRow {
+    struct Params: Encodable {
+      var session: UUID
+      var command: FieldControlCommand
+      enum CodingKeys: String, CodingKey {
+        case session = "p_session_id"
+        case state = "p_state"
+        case node = "p_node_id"
+        case id = "p_operation_id"
+        case time = "p_requested_at"
+      }
+      func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(session, forKey: .session)
+        try c.encode(command.state, forKey: .state)
+        if let node = command.nodeID {
+          try c.encode(node, forKey: .node)
+        } else {
+          try c.encodeNil(forKey: .node)
+        }
+        try c.encode(command.id, forKey: .id)
+        try c.encode(ISO8601DateFormatter().string(from: command.requestedAt), forKey: .time)
+      }
+    }
+    guard let client else { throw FieldError.invalid }
+    return try await client.rpc(
+      "set_field_test_participant_state", params: Params(session: session, command: command)
+    ).execute().value
   }
   func finish(_ session: UUID) async throws -> SessionRow {
     guard let client else { throw FieldError.invalid }

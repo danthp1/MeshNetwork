@@ -2,7 +2,7 @@
 """Real isolated Auth/RLS/REST check. Synthetic observations, no BLE/field claim.
 
 All credentials stay in memory. Exact fresh users/project are cleaned finally.
-Requires the two new field-test migrations on the approved local 553xx stack.
+Requires all field-test migrations on the approved local 553xx stack.
 """
 
 import argparse
@@ -359,6 +359,170 @@ def main():
             "old_short_code_invalid",
             status == 200 and invalid["error"] == "invalid_code",
         )
+        for kind in ("simulation", "live"):
+            status, workflow = rpc(
+                "create_field_test_draft",
+                {
+                    "p_project_id": project,
+                    "p_name": "Shared " + kind,
+                    "p_recording_kind": kind,
+                },
+                a,
+            )
+            check(
+                kind + "_draft_without_device",
+                status == 200
+                and workflow["session"]["status"] == "draft"
+                and workflow["session"]["sender_node_id"] is None,
+            )
+            wid = workflow["session"]["id"]
+            pq = "/rest/v1/field_test_participants?session_id=eq." + wid
+            aq = "/rest/v1/field_test_actions?session_id=eq." + wid
+            check(
+                kind + "_creator_assigned_tester",
+                call("GET", pq, token=a)[1][0]["role"] == "tester",
+            )
+            check(
+                kind + "_stranger_cannot_read_participants",
+                call("GET", pq, token=c)[1] == [],
+            )
+            check(
+                kind + "_stranger_cannot_read_actions",
+                call("GET", aq, token=c)[1] == [],
+            )
+            status, joined = rpc(
+                "join_field_test_by_code", {"p_code": workflow["code"]}, b
+            )
+            check(
+                kind + "_partner_joins_draft",
+                status == 200 and joined["session"]["id"] == wid,
+            )
+            members = call("GET", pq, token=b)[1]
+            check(
+                kind + "_two_assigned_roles",
+                len(members) == 2
+                and {m["role"] for m in members} == {"tester", "walker"},
+            )
+            status, third = rpc(
+                "join_field_test_by_code", {"p_code": workflow["code"]}, c
+            )
+            check(
+                kind + "_third_rejected",
+                status == 200 and third["error"] == "walker_assigned",
+            )
+            sender = {
+                "p_session_id": wid,
+                "p_node_id": None if kind == "simulation" else 123,
+                "p_latitude": 52.51,
+                "p_longitude": 13.4,
+            }
+            check(
+                kind + "_walker_cannot_configure_sender",
+                rpc("configure_field_test_sender", sender, b)[0] == 403,
+            )
+            status, configured = rpc("configure_field_test_sender", sender, a)
+            check(
+                kind + "_tester_configures_sender",
+                status == 200 and configured["status"] == "running",
+            )
+
+            def control(token, state, node, operation=None, session_id=wid):
+                return rpc(
+                    "set_field_test_participant_state",
+                    {
+                        "p_session_id": session_id,
+                        "p_state": state,
+                        "p_node_id": node,
+                        "p_operation_id": operation or str(uuid4()),
+                        "p_requested_at": datetime.now(UTC).isoformat(),
+                    },
+                    token,
+                )
+
+            tester_node = None if kind == "simulation" else 123
+            walker_node = None if kind == "simulation" else 456
+            operation = str(uuid4())
+            status, participant = control(a, "recording", tester_node, operation)
+            check(
+                kind + "_tester_start_persisted",
+                status == 200 and participant["state"] == "recording",
+            )
+            status, retry = control(a, "recording", tester_node, operation)
+            check(
+                kind + "_control_idempotent",
+                status == 200
+                and retry["revision"] == participant["revision"]
+                and len(call("GET", aq, token=a)[1]) == 1,
+            )
+            check(
+                kind + "_foreign_control_denied", control(c, "paused", None)[0] == 403
+            )
+            status, participant = control(b, "recording", walker_node)
+            check(
+                kind + "_walker_start_persisted",
+                status == 200 and participant["state"] == "recording",
+            )
+            status, participant = control(b, "paused", walker_node)
+            check(
+                kind + "_walker_pause_persisted",
+                status == 200 and participant["state"] == "paused",
+            )
+            members = call("GET", pq, token=a)[1]
+            check(
+                kind + "_pause_is_independent",
+                next(m for m in members if m["role"] == "tester")["state"]
+                == "recording",
+            )
+            check(kind + "_history_shared", len(call("GET", aq, token=b)[1]) == 3)
+            observation = sample | {
+                "id": str(uuid4()),
+                "session_id": wid,
+                "source": "demo" if kind == "simulation" else "ble",
+            }
+            check(
+                kind + "_paused_outbox_accepted",
+                call("POST", "/rest/v1/field_test_samples", observation, b)[0] == 201,
+            )
+            wq = "/rest/v1/field_test_samples?session_id=eq." + wid
+            check(
+                kind + "_observation_shared",
+                call("GET", wq, token=a)[1][0]["source"] == observation["source"],
+            )
+            wrong_source = observation | {
+                "id": str(uuid4()),
+                "source": "ble" if kind == "simulation" else "demo",
+            }
+            check(
+                kind + "_mixed_source_denied",
+                call("POST", "/rest/v1/field_test_samples", wrong_source, b)[0] == 403,
+            )
+            check(
+                kind + "_tester_cannot_forge_observation",
+                call(
+                    "POST",
+                    "/rest/v1/field_test_samples",
+                    observation | {"id": str(uuid4()), "user_id": users[0]},
+                    a,
+                )[0]
+                == 403,
+            )
+            check(
+                kind + "_role_write_denied",
+                call("PATCH", pq + "&user_id=eq." + users[1], {"role": "tester"}, b)[0]
+                == 403,
+            )
+            check(
+                kind + "_complete_persisted",
+                rpc("finish_field_test_session", {"p_session_id": wid}, a)[0] == 200,
+            )
+            check(
+                kind + "_completion_pauses_both",
+                all(m["state"] == "paused" for m in call("GET", pq, token=b)[1]),
+            )
+            check(
+                kind + "_completed_rejects_restart",
+                control(b, "recording", walker_node)[0] >= 400,
+            )
     finally:
         if call("DELETE", "/rest/v1/projects?id=eq." + project)[0] != 204:
             cleanup.append("project_cleanup_failed")

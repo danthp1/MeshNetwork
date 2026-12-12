@@ -29,12 +29,13 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.meshnetwork.fieldtest
         TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     info:
       path: Info.plist
       properties:
         CFBundleDisplayName: MeshNetwork Feldtest
-        CFBundleShortVersionString: "0.2.0"
-        CFBundleVersion: "2"
+        CFBundleShortVersionString: "0.4.0"
+        CFBundleVersion: "4"
         UILaunchScreen: {}
         NSBluetoothAlwaysUsageDescription: Verbinde dein Meshtastic-Gerät, um Range-Test-Pakete zu erfassen.
         NSLocationWhenInUseUsageDescription: Zeichne deine Laufroute und die Position empfangener Range-Test-Pakete auf.

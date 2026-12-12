@@ -9,15 +9,18 @@
 /* Begin PBXBuildFile section */
 		059CFDF33FAC7906897CFCA6 /* FieldUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 560D4963FDBACBCC11D83056 /* FieldUITests.swift */; };
 		071B7529A95A2BDF972AAB53 /* PublicAppConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FE440C1F6FA3564D060B31D /* PublicAppConfiguration.swift */; };
+		0E88696DD7F516835A73D688 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 33BA61B3A87BEB353AA495DC /* Assets.xcassets */; };
 		290145BFB72D51B4B01EC415 /* FieldViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2139297388F9CBF961E861B6 /* FieldViews.swift */; };
 		48B8068B889AE495EFC161C4 /* FieldWireTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7DAC6E672BBDD810E72C6F /* FieldWireTests.swift */; };
 		4E420555E0E6B806FF1D84B4 /* MeshtasticBluetooth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 795F26DA3B7A1CB77F3B4371 /* MeshtasticBluetooth.swift */; };
 		6169F08F0C060B007EA43E35 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = C41917CCD7BC6E30E5D5DBB6 /* Supabase */; };
 		6DDA28B414047C5FE46B64D0 /* MapboxMaps in Frameworks */ = {isa = PBXBuildFile; productRef = CD659EF4E9B566231E8ADDD2 /* MapboxMaps */; };
+		6F04C9449C4FB59B789749CB /* FieldSimulationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACFE9067D34DCA0CDE5D2B54 /* FieldSimulationTests.swift */; };
 		721FD920690AD352C36108E3 /* FieldModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B7A571943AA31D010BF95D9 /* FieldModel.swift */; };
 		7AE383273D136E95092F7A75 /* LocationTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06595ADE8F78DA66DADBDAEB /* LocationTracker.swift */; };
 		89A0EF766D67CD91F18BAED8 /* FieldCore in Frameworks */ = {isa = PBXBuildFile; productRef = 6B65DD4B471A12ADDB7B2CD2 /* FieldCore */; };
 		90AAD9F5861FE780D5DAD521 /* FieldCore in Frameworks */ = {isa = PBXBuildFile; productRef = D0066E75D28CD2E7B6666BA1 /* FieldCore */; };
+		93C0A1B224FBED5D96801D4D /* FieldWorkflowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C8B4672286B79FF425C9DEB /* FieldWorkflowTests.swift */; };
 		B1BE56640520ED39BF7D0A78 /* MeshNetworkFieldApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E934D86520C0ADA92A48D3A /* MeshNetworkFieldApp.swift */; };
 		C2E96EF42A96D3F0972F3AD8 /* FieldBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16A6425BD8020BA6B61CB683 /* FieldBackend.swift */; };
 /* End PBXBuildFile section */
@@ -45,12 +48,15 @@
 		16A6425BD8020BA6B61CB683 /* FieldBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldBackend.swift; sourceTree = "<group>"; };
 		1F7DAC6E672BBDD810E72C6F /* FieldWireTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldWireTests.swift; sourceTree = "<group>"; };
 		2139297388F9CBF961E861B6 /* FieldViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldViews.swift; sourceTree = "<group>"; };
+		33BA61B3A87BEB353AA495DC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		560D4963FDBACBCC11D83056 /* FieldUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldUITests.swift; sourceTree = "<group>"; };
 		795F26DA3B7A1CB77F3B4371 /* MeshtasticBluetooth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshtasticBluetooth.swift; sourceTree = "<group>"; };
 		7B7A571943AA31D010BF95D9 /* FieldModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldModel.swift; sourceTree = "<group>"; };
 		7E8B037B1546CDF1F81B7E98 /* Local.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Local.xcconfig; sourceTree = "<group>"; };
+		8C8B4672286B79FF425C9DEB /* FieldWorkflowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldWorkflowTests.swift; sourceTree = "<group>"; };
 		8E934D86520C0ADA92A48D3A /* MeshNetworkFieldApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshNetworkFieldApp.swift; sourceTree = "<group>"; };
 		9FE440C1F6FA3564D060B31D /* PublicAppConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublicAppConfiguration.swift; sourceTree = "<group>"; };
+		ACFE9067D34DCA0CDE5D2B54 /* FieldSimulationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldSimulationTests.swift; sourceTree = "<group>"; };
 		BE2CDFDDC03893739937E06B /* MeshNetworkFieldTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MeshNetworkFieldTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C89D23D14F5C1CB63A259F21 /* MeshNetworkField.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MeshNetworkField.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D3F017B635CCD69944D8D8CA /* MeshNetworkFieldUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MeshNetworkFieldUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -81,7 +87,9 @@
 		16D9BC107CDE498FFF14B5C8 /* UnitTests */ = {
 			isa = PBXGroup;
 			children = (
+				ACFE9067D34DCA0CDE5D2B54 /* FieldSimulationTests.swift */,
 				1F7DAC6E672BBDD810E72C6F /* FieldWireTests.swift */,
+				8C8B4672286B79FF425C9DEB /* FieldWorkflowTests.swift */,
 			);
 			path = UnitTests;
 			sourceTree = "<group>";
@@ -124,6 +132,7 @@
 		9A0DF6E61FF3F5E7593FFCF9 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
+				33BA61B3A87BEB353AA495DC /* Assets.xcassets */,
 				16A6425BD8020BA6B61CB683 /* FieldBackend.swift */,
 				7B7A571943AA31D010BF95D9 /* FieldModel.swift */,
 				2139297388F9CBF961E861B6 /* FieldViews.swift */,
@@ -155,6 +164,7 @@
 			buildConfigurationList = 5F032903AF66762DF4EC9B37 /* Build configuration list for PBXNativeTarget "MeshNetworkField" */;
 			buildPhases = (
 				F5ABF3BE11B826DFE509414F /* Sources */,
+				ED07D3B872EDA384AF59446B /* Resources */,
 				7F5E1D904744228D64A197F2 /* Frameworks */,
 			);
 			buildRules = (
@@ -259,6 +269,17 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		ED07D3B872EDA384AF59446B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0E88696DD7F516835A73D688 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		292953C5345D6C8C7F11E11F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -272,7 +293,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6F04C9449C4FB59B789749CB /* FieldSimulationTests.swift in Sources */,
 				48B8068B889AE495EFC161C4 /* FieldWireTests.swift in Sources */,
+				93C0A1B224FBED5D96801D4D /* FieldWorkflowTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

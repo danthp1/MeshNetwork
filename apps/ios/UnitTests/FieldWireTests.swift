@@ -45,6 +45,6 @@ final class FieldWireTests: XCTestCase {
     let row = try JSONDecoder().decode(SessionRow.self, from: raw)
     XCTAssertEqual(row.projectID, project)
     XCTAssertEqual(row.senderNodeID, 123)
-    XCTAssertTrue(row.center.valid)
+    XCTAssertTrue(row.center?.valid == true)
   }
 }

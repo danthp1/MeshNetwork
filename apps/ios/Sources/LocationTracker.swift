@@ -6,6 +6,7 @@ import FieldCore
   @Published var fix: GPSFix?
   @Published var status = "GPS nicht gestartet"
   var onFix: ((GPSFix) -> Void)?
+  var onUnavailable: (() -> Void)?
   private let manager = CLLocationManager()
   private var requested = false
   override init() {
@@ -16,6 +17,12 @@ import FieldCore
   }
   func start() {
     requested = true
+    guard manager.authorizationStatus != .denied && manager.authorizationStatus != .restricted
+    else {
+      status = "GPS-Zugriff nicht erlaubt · iPhone-Einstellungen prüfen"
+      onUnavailable?()
+      return
+    }
     manager.requestWhenInUseAuthorization()
     if manager.authorizationStatus == .authorizedWhenInUse
       || manager.authorizationStatus == .authorizedAlways
@@ -41,6 +48,7 @@ extension LocationTracker: @preconcurrency CLLocationManagerDelegate {
     } else if manager.authorizationStatus == .denied || manager.authorizationStatus == .restricted {
       status = "GPS-Zugriff nicht erlaubt"
       fix = nil
+      if requested { onUnavailable?() }
     }
   }
   func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {

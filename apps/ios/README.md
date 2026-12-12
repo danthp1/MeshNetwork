@@ -1,6 +1,76 @@
 # MeshNetwork Feldtest — SwiftUI / iPhone
 
-## Version 0.2: einfacher Ablauf
+## Version 0.4: gemeinsamer Test für zwei Nutzer
+
+1. Beide iPhones melden sich mit **zwei bestehenden Supabase-Konten** an.
+2. Auf **Karte → Test anlegen** Namen und Typ wählen: **Feldtest** oder
+   **Simulation**. Das Anlegen braucht weder BLE noch GPS. Der Ersteller wird
+   serverseitig Tester; ein privater Test und ein Einladungs-Code entstehen atomar.
+3. Der zweite Nutzer wählt **Beitreten**, gibt den Code ein (oder scannt den QR)
+   und wird Läufer. Ein dritter Nutzer ist ausgeschlossen. Beide Rollen sind in
+   Supabase gespeichert und können nicht über den lokalen Rollen-Picker gefälscht
+   werden. Gespeicherte Tests lassen sich direkt auf der Karte wieder öffnen.
+4. Feldtest: Jeder verbindet unter **Einstellungen → Bluetooth und GPS** genau
+   sein eigenes Meshtastic-Gerät. Beim ersten Start setzt der Tester mit frischem
+   GPS den festen Mittelpunkt und bindet die Sender-Node. Der Läufer muss eine
+   andere Node benutzen. Node-Bindungen bleiben innerhalb des Tests unverändert.
+5. **Meinen Teil starten / pausieren** steuert nur die eigene Rolle. Beide sehen
+   den zuletzt in Supabase bestätigten Partnerstatus (4-s-Abgleich). Start/Pause
+   werden mit idempotenter Operations-ID in einer unveränderlichen Historie
+   gespeichert. Das Protokoll zeigt Statuswechsel und Pakete.
+6. Shared-Simulation: Kein LoRa nötig. Tester startet zuerst (Autolauf setzt eine
+   ausdrücklich virtuelle Berliner Fläche; GPS-Modus nimmt echten Standort).
+   Läufer startet anschließend mit Autolauf oder eigenem GPS. Künstliche Pakete
+   entstehen nur, wenn beide Rollen als gestartet gemeldet sind. Sie werden
+   ausschließlich in einem `recording_kind="simulation"`-Test gespeichert.
+7. Aufzeichnung im Vordergrund; Appwechsel pausiert lokal. Offline liegen
+   Messungen, Route und Statusbefehle im geschützten Account-/Session-Archiv und
+   werden später synchronisiert. Start benötigt eine Serverbestätigung. Status
+   ist kein Hardware-Liveness-Nachweis; bei Offline-Geräten kann er veraltet sein.
+
+Echte Tests erlauben nur `source="ble"`, Simulationen nur `source="demo"`;
+keine Vermischung und kein Import von Demo-CSV als Feldmessung. Der lokal flüchtige
+Demo-Modus auf der Anmeldung bleibt zusätzlich verfügbar. Die feste Senderposition
+und die Route des Läufers sind gespeichert; nur der Läufer liefert RSSI/SNR.
+Pause betrifft die App-Aufzeichnung, nicht garantiert die Firmware-Sendeaktivität;
+Range Test nach dem Versuch in der Meshtastic-App abschalten. Echte BLE/Admin/RF-
+und GPS-Feldqualifikation bleibt offen.
+
+Lokale Evidenz: **23 Core-Tests, 17 native App-/DTO-Tests, 6 Simulator-UI-Tests,
+103 echte Auth/RLS/REST-Prüfungen und 70 SQL-Assertions bestanden**. iPhoneOS-
+Release-Build und Swift-Format-Lint bestanden. Evidenz unter `.build/`, insbesondere
+`native-tests-v04-summary.json`, `backend-checks-v04.json` und
+`sql-workflow-v04.log`. Produktionsrelease und Installation werden separat verifiziert.
+
+## Lokale Demo (seit Version 0.3)
+
+Das App-Icon verwendet die hochgeladene Originalgrafik aus
+`Assets/FieldIconOriginal.jpg`, ohne nachgezeichnetes Motiv. Der äußere graue
+Mockup-Rand wird beschnitten; das Asset ist 1024×1024 px und ohne Transparenz.
+
+1. Auf der Anmeldung **Oberfläche als Demo ansehen** wählen; angemeldet im
+   Testmenü **Ohne LoRa simulieren**. Laufende echte Messungen vorher pausieren
+   und offene Daten synchronisieren.
+2. **Automatischer Lauf** bewegt einen virtuellen Läufer jede Sekunde durch die
+   Berliner Testfläche. **Mein iPhone-GPS** verwendet deine echte Route und setzt
+   den Mittelpunkt beim ersten frischen Standort. Nur RSSI/SNR sind künstlich.
+3. **Simulation starten**, dann **Simulation pausieren / fortsetzen**. Pause
+   behält die Punkte. Zurücksetzen oder Moduswechsel beginnt einen neuen Lauf;
+   vorher bei Bedarf CSV exportieren. Appwechsel pausiert die Simulation.
+4. Bei verweigertem GPS erscheint ein Hinweis; ohne ersten Fix nach 30 Sekunden
+   endet das Warten. Der automatische Lauf braucht keine Standortfreigabe.
+5. **Demo verlassen** stoppt GPS/Timer und öffnet den vorherigen echten Test
+   wieder, sofern einer offen war. Die Rolle wird wiederhergestellt.
+
+Alle Pakete **dieser lokalen Demo** tragen `source="demo"`. Sie bleiben flüchtig/lokal,
+gelangen weder in die echte Outbox noch in Supabase; CSV markiert sie als Demo
+und lässt sich nicht als echter Feldtest reimportieren.
+Maximal 4.096 Pakete/Routenpunkte. Mapbox benötigt für die Basiskarte Internet.
+Kein kalibriertes Funkmodell und keine RF-/CNN-Feldqualifikation. Die lokale Demo
+ist keine Supabase-Session; für zwei Nutzer den neuen Simulationstest anlegen.
+Unbesuchte oder ungenaue Rasterzellen bleiben leer.
+
+## Einfacher Feldtest-Ablauf
 
 - Native Liquid Glass ab iOS 26, Material-Fallback für ältere Geräte. Beschriftete
   Login-/Registrierungsfelder mit Fokusführung und E-Mail-Bestätigungsstatus.
@@ -24,10 +94,6 @@
   aus ignorierter lokaler Konfiguration. Keine Token-Verschleierung und keine
   Umgehung der GitHub-Push-Protection, niemals ein Service-/Secret-Key.
 
-Die älteren Detailabschnitte unten beschreiben die Basiskomponenten. Für Version
-0.2 sind zusätzlich `20261211123000_field_test_easy_sharing.sql` und die Angaben
-dieses Abschnitts maßgeblich. Aktuelle Evidenz: 20 Core-Tests, 3 DTO-Tests,
-4 Simulator-UI-Tests, 25 SQL-Assertions und 55 echte lokale Auth/RLS/REST-Checks.
 Simulator-RSSI ist synthetisch; Hardware- und Produktionsstatus separat prüfen.
 
 Native iOS-App für zwei Meshtastic-Geräte und zwei Teilnehmer. Verwendet
@@ -51,17 +117,17 @@ Komponenten; keine dekorativen Reichweitenkreise oder fremden Font-CDNs.
   der SDK-Keychain; Logout ist gerätelokal und meldet den Partner nicht ab.
 - Private Testläufe, eingeladener Läufer oder dasselbe Konto auf beiden iPhones,
   unveränderliche Messungen und GPS-Routen. 4-s-Sync mit serverseitigen Cursorn,
-  nicht wiederholtem Download kompletter Logs. Einladung ist ein einmal
-  angezeigter 256-bit-Code, in der DB nur als Hash, 24 h gültig; Rotation ersetzt
-  den alten Link. Beigetretene Mitglieder bleiben berechtigt.
+  nicht wiederholtem Download kompletter Logs. Die aktuelle Einladung ist ein
+  achtstelliger Code/QR, in der DB nur als Hash, eine Stunde gültig; Rotation
+  ersetzt den alten Link. Beigetretene Mitglieder bleiben berechtigt.
 - Geschütztes, account-/session-scoped lokales JSON-Outbox-Archiv, maximal
   4.096 Messungen und 4.096 Routenpunkte. Erst nach erfolgreichem Upload als
   synchronisiert markiert. CSV-Import nur in einen separaten Importlauf; kein
   Empfangspunkt wird als Senderposition verwendet. CSV-/Share-Export.
 - Bestehende Supabase-`user_preferences`: Theme lesen/speichern, vorhandene
   Accent-Präferenz nicht überschreiben. Die native Basispalette bleibt Lavender.
-- Klar markierte Demo ohne BLE, GPS oder Supabase-Schreibzugriffe.
-- Schwebende Bottom-Navigation: Test, Messungen, Geräte, Einstellungen.
+- Klar markierte Demo ohne BLE oder Supabase-Schreibzugriffe; GPS optional.
+- Schwebende Bottom-Navigation: Karte, Protokoll, Einstellungen.
   Die Rollenwahl liegt ausschließlich unter Einstellungen und gilt pro iPhone;
   eine laufende Aufzeichnung muss vor dem Rollenwechsel pausiert werden.
 
@@ -84,8 +150,8 @@ xcodebuild -project MeshNetworkField.xcodeproj -scheme MeshNetworkField \
 des bestehenden Supabase-Projekts schon vorbereitet. Auch der bereits öffentlich
 ausgelieferte Mapbox-Token ist hier vorbereitet; Style-Abruf ohne Origin-Trick
 und native Simulator-Karte wurden geprüft. Keine Service-/Secret-Keys,
-Passwörter oder JWTs in diese Datei. Ein eigener öffentlicher Mapbox-Token lässt
-sich auch in der App unter **Einstellungen** setzen.
+Passwörter oder JWTs in diese Datei. Einen eigenen öffentlichen Mapbox-Token
+in `Local.xcconfig` setzen und die App neu bauen; kein manueller Token-Dialog.
 Web-URL-beschränkte Tokens nicht als automatisch native-kompatibel annehmen.
 Mapbox-Tarif/Attribution beachten; Logo und Attribution bleiben im SDK erhalten.
 
@@ -96,7 +162,7 @@ oder das Launch-Argument `--demo` öffnen.
 
 ## Supabase-Schema
 
-Drei additive Migrationen, keine Änderungen an bisherigen Migrationen:
+Fünf additive Migrationen, keine Änderungen an bisherigen Migrationen:
 
 1. `20261211120000_field_test_sessions.sql`: Sessions, Mitglieder, private
    Invite-Hashes, Messungen und Routen; Owner-/Member-RLS, Auth-only RPCs.
@@ -105,24 +171,30 @@ Drei additive Migrationen, keine Änderungen an bisherigen Migrationen:
 3. `20261211122000_field_test_sync_cursors.sql`: per-session, nach dem Session-
    Lock zugewiesene Sync-Cursor; kein clientseitiges Fälschen der Reihenfolge.
 
-**Stand:** im isolierten lokalen 553xx-Stack angewendet und geprüft, noch nicht
-in Produktion deployt. Vor dem echten gemeinsamen Versuch über das vorhandene
-geprüfte GitOps-Verfahren veröffentlichen. Bis dahin funktionieren bestehender
-Login/Projekte, aber neue Produktions-Testläufe noch nicht. Keine ungeprüften
-Produktionsdaten oder neuen Compute-/API-Hosts wurden angelegt.
+4. `20261211123000_field_test_easy_sharing.sql`: atomare Session/Einladung,
+   kurze Codes, Ablauf/Rate-Limit und automatische private Feldtest-Projekte.
+5. `20261211180000_field_test_shared_workflow.sql`: Lobby ohne BLE/GPS,
+   serverseitige Tester-/Läufer-Zuordnung, lokale Node-Bindungen, dauerhafte
+   idempotente Start/Pause-Historie und strikt getrennte Simulationstests.
+
+**Stand:** lokal geprüft und in Produktion über den erfolgreichen
+[GitOps-Run 48825366300](https://github.com/danthp1/MeshNetwork/actions/runs/48825366300)
+für `f583a31` veröffentlicht. Migration-only, bestehende Produktionskonfiguration
+erhalten, CNN-Dienste weiter deaktiviert. Echter BLE-/RF-Test bleibt offen.
 
 ## Ablauf auf zwei iPhones
 
 1. Firmware fixieren und Range-Test-Unterstützung prüfen. Port 66 ist im
    aktuellen Protobuf-Stand ab **2.8 als entfernt** markiert; App blockiert 2.8.
-2. In der offiziellen Meshtastic-App **auf beiden Geräten** Range Test aktivieren.
-   Fester Sender: geeignetes Senderintervall >0; Läufer: Intervall 0. Gleiche
-   Region, Kanal/Preset und Antennenaufbau prüfen. Duty Cycle beachten; keine
-   pauschale Zulassungs-/Sendeleistungszusage. Die App schreibt keine Funk-/Admin-
-   oder Firmwareeinstellungen. Danach die offizielle App von BLE trennen.
-3. In MeshNetwork anmelden, Gerät unter **Geräte** verbinden und GPS erlauben.
-   Beim Sender am tatsächlichen Node **Sender hier setzen**, bestehendes Projekt
-   wählen und Testlauf anlegen. Senderposition danach nicht verändern.
+2. In der offiziellen Meshtastic-App Region, Kanal/Preset und Antennenaufbau
+   prüfen. Duty Cycle beachten; keine pauschale Zulassungs-/Sendeleistungszusage.
+   Danach die offizielle App von BLE trennen. MeshNetwork konfiguriert Range Test
+   am jeweils lokal verbundenen Gerät: Tester 60 s, Läufer 0, mit Readback;
+   andere Funkparameter bleiben unverändert. Noch nicht hardwareverifiziert.
+3. In MeshNetwork anmelden, Rolle unter **Einstellungen** wählen, unter
+   **Bluetooth und GPS** das Gerät verbinden und GPS erlauben. Beim Sender
+   **Test starten**: frisches GPS setzt den Mittelpunkt, Session und Einladung
+   entstehen atomar. Projekt optional. Senderposition danach nicht verändern.
 4. Partner mit bestehendem Konto per Einladung beitreten lassen — oder auf beiden
    iPhones dasselbe Konto nutzen und den gespeicherten Lauf öffnen. Rolle Läufer
    wählen; der verbundene Empfänger muss eine andere Node-ID als der Sender haben.
@@ -137,8 +209,9 @@ RSSI/SNR und Paketzeit bleiben roh. GPS wird nur zugeordnet, wenn seine Genauigk
 Gerätezeit bleiben Pakete ungeortet; Gerätezeit vor dem Versuch prüfen, z.B. über
 die offizielle App. Sequenzlücken sind **keine bestätigte RF-Verlustquote**; BLE,
 FIFO, Sendepause und Aufzeichnungsausfälle können ebenfalls fehlen. Keine
-unabhängige Feld-/CNN-Trainingsqualifikation. Karte zeigt höchstens die letzten
-300 georteten Empfänge, Tabelle die letzten 100; Export enthält alle gespeicherten.
+unabhängige Feld-/CNN-Trainingsqualifikation. Karte färbt die zuletzt gemessene
+RSSI-Zelle bei GPS-Genauigkeit ≤15 m; Tabelle zeigt die letzten 100 Pakete,
+Export enthält alle gespeicherten.
 
 ## Verifikation
 
@@ -147,7 +220,12 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-pa
 python3 scripts/check_backend.py --local-dir /path/to/isolated-553xx-worktree
 ```
 
-14 Core-Tests, 3 native DTO-Tests, 3 Simulator-UI-Tests und 51 echte lokale Auth/RLS/REST-Checks bestanden
+Für Version 0.3 bestanden **23 Core-Tests, 10 native App-/DTO-Tests und
+5 Simulator-UI-Tests**, Swift-Format-Lint und iPhone-Release-Build. Resultate:
+`.build/core-tests-v03.log`, `.build/native-tests-v03-summary.json` und
+`.build/DerivedData/Logs/Test/Test-MeshNetworkField-2026.12.11_17-50-37-+0100.xcresult`.
+Icon und iPhoneOS-Plattform sind im Paket geprüft (`.build/ipa-v03-report.json`). Der vorherige
+Backend-Gate bestand 25 SQL-Assertions und 55 echte lokale Auth/RLS/REST-Checks
 (synthetische Beobachtungen, kein Hardware-Nachweis). Der Backend-Gate prüft drei
 Konten, Einladungsrotation, Besitzer/Partner/Fremdzugriff, null-GPS, Duplikate,
 CSV-/BLE-Trennung, 4.096-Row-Grenze, unveränderlichen Sender/Abschluss und Cursor.
@@ -163,3 +241,9 @@ und notwendige Frameworks, keine lokalen Archive oder Kontopasswörter. Sie muss
 von Sideloadly mit deinem Konto signiert werden. Apple-ID-/2FA-Bestätigung ist
 ein Nutzerschritt; ohne erfolgreiche Installation wird kein Hardware-Erfolg
 behauptet. Bestehende fremde Apps werden nicht gelöscht.
+
+Aktuelle IPA: **0.3.0 / Build 3**, Originalicon und interaktive Simulation;
+über Sideloadly installiert. `devicectl` bestätigt Version 0.3.0 / Build 3 auf
+dem verbundenen iPhone, Bundle-ID `com.meshnetwork.fieldtest.W6967Z72BC`.
+Bei weiteren Updates über die vorhandene Version installieren, ohne die App
+vorher zu löschen. Echte GPS-/BLE-/RF-Feldversuche bleiben separat zu prüfen.

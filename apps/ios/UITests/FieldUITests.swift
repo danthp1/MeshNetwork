@@ -1,17 +1,47 @@
 import XCTest
 
 final class FieldUITests: XCTestCase {
+  func testVisibleCreateTestFormWithoutBluetooth() {
+    let app = XCUIApplication()
+    app.launchArguments = ["--lobby-preview", "--no-mapbox"]
+    app.launch()
+    let create = app.buttons["new-test"]
+    XCTAssertTrue(create.waitForExistence(timeout: 10))
+    XCTAssertTrue(create.isEnabled)
+    XCTAssertTrue(app.buttons["join-test"].isEnabled)
+    create.tap()
+    XCTAssertTrue(app.textFields["test-name"].waitForExistence(timeout: 5))
+    XCTAssertTrue(app.buttons["create-test-submit"].isEnabled)
+    XCTAssertTrue(app.buttons["Abbrechen"].exists)
+  }
+  func testAutomaticSimulationStartPauseAndReset() {
+    let app = XCUIApplication()
+    app.launchArguments = ["--demo", "--no-mapbox"]
+    app.launch()
+    let record = app.buttons["record"]
+    XCTAssertTrue(record.waitForExistence(timeout: 10))
+    record.tap()
+    XCTAssertTrue(app.staticTexts["Simulation läuft"].waitForExistence(timeout: 5))
+    XCTAssertFalse(app.buttons["simulation-reset"].isEnabled)
+    record.tap()
+    XCTAssertTrue(app.staticTexts["Simulation bereit / pausiert"].waitForExistence(timeout: 5))
+    XCTAssertEqual(record.label, "Simulation fortsetzen")
+    app.buttons["simulation-reset"].tap()
+    XCTAssertTrue(app.staticTexts["0 Pakete"].exists)
+    XCTAssertEqual(record.label, "Simulation starten")
+  }
+
   func testDemoHasHonestMetricsAndNoBluetoothOrRecordingClaim() {
     let app = XCUIApplication()
     app.launchArguments = ["--demo", "--no-mapbox"]
     app.launch()
     XCTAssertTrue(app.staticTexts["DEMO · keine Feldmessung"].waitForExistence(timeout: 10))
     XCTAssertTrue(app.staticTexts["16 Pakete"].exists)
-    XCTAssertFalse(app.buttons["record"].isEnabled)
+    XCTAssertTrue(app.buttons["record"].isEnabled)
     XCTAssertTrue(app.staticTexts["2 × 2 km · Karte noch nicht konfiguriert"].exists)
     XCTAssertTrue(app.buttons["nav-settings"].exists)
     app.buttons["nav-measurements"].tap()
-    XCTAssertTrue(app.staticTexts["Empfangene Range-Test-Pakete"].exists)
+    XCTAssertTrue(app.staticTexts["Simulierte Pakete"].exists)
   }
   func testFloatingNavigationAndRoleSettings() {
     let app = XCUIApplication()
