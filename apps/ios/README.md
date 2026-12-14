@@ -40,7 +40,10 @@ Lokale Evidenz: **23 Core-Tests, 17 native App-/DTO-Tests, 6 Simulator-UI-Tests,
 103 echte Auth/RLS/REST-Prüfungen und 70 SQL-Assertions bestanden**. iPhoneOS-
 Release-Build und Swift-Format-Lint bestanden. Evidenz unter `.build/`, insbesondere
 `native-tests-v04-summary.json`, `backend-checks-v04.json` und
-`sql-workflow-v04.log`. Produktionsrelease und Installation werden separat verifiziert.
+`sql-workflow-v04.log`. Der
+[GitOps-Release 48961927193](https://github.com/danthp1/MeshNetwork/actions/runs/48961927193)
+für `73556e9` ist erfolgreich, einschließlich Datenbankprüfungen und Supabase-
+Deployment. `devicectl` bestätigt 0.4.0 / Build 4 auf dem verbundenen iPhone.
 
 ## Lokale Demo (seit Version 0.3)
 
@@ -242,8 +245,9 @@ von Sideloadly mit deinem Konto signiert werden. Apple-ID-/2FA-Bestätigung ist
 ein Nutzerschritt; ohne erfolgreiche Installation wird kein Hardware-Erfolg
 behauptet. Bestehende fremde Apps werden nicht gelöscht.
 
-Aktuelle IPA: **0.3.0 / Build 3**, Originalicon und interaktive Simulation;
-über Sideloadly installiert. `devicectl` bestätigt Version 0.3.0 / Build 3 auf
+Aktuelle IPA: **0.4.0 / Build 4**, Originalicon, lokale Demo und gemeinsamer
+Feld-/Simulationstest. Über Sideloadly installiert: `devicectl` bestätigt
+Version 0.4.0 / Build 4 auf
 dem verbundenen iPhone, Bundle-ID `com.meshnetwork.fieldtest.W6967Z72BC`.
 Bei weiteren Updates über die vorhandene Version installieren, ohne die App
 vorher zu löschen. Echte GPS-/BLE-/RF-Feldversuche bleiben separat zu prüfen.
