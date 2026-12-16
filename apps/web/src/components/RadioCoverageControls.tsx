@@ -298,12 +298,6 @@ export function RadioCoverageControls({
                 </div>
             </div>
             <div className="radio-controls-body">
-                <p>
-                    <a href={`${import.meta.env.BASE_URL}#/client-radio`}>
-                        Ohne Rechenserver: Browser-Pilot öffnen
-                    </a>{" "}
-                    · eigener fixer Standort, nicht dieses Szenario.
-                </p>
                 <p role="status">
                     {mode === "demo"
                         ? "Demodaten · kein berechnetes CNN-Ergebnis"

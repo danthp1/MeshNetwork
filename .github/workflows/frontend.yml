@@ -1,0 +1,90 @@
+name: Verify frontend release
+
+on:
+  workflow_call:
+    secrets:
+      MAPBOX_PUBLIC_TOKEN:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Start isolated local Supabase (no production credentials)
+        run: ./scripts/supabase start
+      - name: Test existing schema and row-level security
+        run: |
+          ./scripts/supabase test db
+          ./scripts/supabase db lint --schema public,private --level error --fail-on error
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "24"
+      - name: Test real local login and persisted preferences
+        working-directory: apps/web
+        env:
+          E2E_SUPABASE_LOCAL: "1"
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm run test:e2e -- auth.spec.ts preferences.spec.ts
+      - name: Stop only the local test stack
+        if: always()
+        run: ./scripts/supabase stop
+
+  site:
+    needs: auth
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.1
+        with:
+          version: "0.9.18"
+          python-version: "3.13"
+          enable-cache: true
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install frontend
+        run: npm ci --prefix apps/web
+      - name: Lint, format and unit tests
+        run: |
+          npm run lint --prefix apps/web
+          npm run format:check --prefix apps/web
+          npm run test --prefix apps/web
+      - name: Install test browser
+        working-directory: apps/web
+        run: npx playwright install --with-deps chromium
+      - name: Frontend navigation, static markers and synthetic radio regressions
+        working-directory: apps/web
+        env:
+          E2E_RADIO_MOCKS: "1"
+        run: npm run test:e2e
+      - name: Build for the existing production Auth and Pages target
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_MAPBOX_PUBLIC_TOKEN: ${{ secrets.MAPBOX_PUBLIC_TOKEN }}
+          MESHNETWORK_REQUIRE_MAPBOX_TOKEN: "1"
+          VITE_RADIO_CACHE_ENABLED: "0"
+          VITE_RADIO_API_URL: ""
+          VITE_RADIO_REGION_ID: ""
+        run: |
+          test -n "$VITE_SUPABASE_URL"
+          test -n "$VITE_SUPABASE_PUBLISHABLE_KEY"
+          npm run build --prefix apps/web
+      - name: Preserve existing published documentation
+        run: uv run --locked --group docs python scripts/build_site.py
+      - name: Check documentation search, themes and Pages paths
+        run: uv run --locked --group docs python scripts/check_docs.py
+      - name: Upload the tested static artifact only
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: site

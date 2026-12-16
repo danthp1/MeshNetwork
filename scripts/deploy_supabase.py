@@ -1,5 +1,6 @@
 """Deploy the configured Supabase target using temporary CLI database credentials."""
 
+import argparse
 import json
 import os
 import subprocess
@@ -9,6 +10,9 @@ from check_gitops import validate_environment, validate_managed_diff
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--migrations-only", action="store_true")
+    args = parser.parse_args()
     root = Path(__file__).resolve().parent.parent
     config = json.loads((root / "infra/production/environment.json").read_text())
     validate_environment(config)
@@ -44,6 +48,9 @@ def main() -> None:
     run("link", ref, "--yes")
     run("db", "push", "--remote", "--dry-run")
     run("db", "push", "--remote", "--yes")
+    if args.migrations_only:
+        print("Supabase migrations deployed; production configuration left unchanged.")
+        return
     production_dir = str(root / "infra/production")
     run("config", "diff", f"--remote={ref}", "--workdir", production_dir)
     run("config", "push", f"--remote={ref}", "--workdir", production_dir, "--yes")
