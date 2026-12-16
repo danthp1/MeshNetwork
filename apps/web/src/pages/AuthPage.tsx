@@ -37,7 +37,10 @@ export function AuthPage() {
             <Navigate
                 replace
                 to={
-                    requested?.startsWith("/scenarios")
+                    requested?.startsWith("/scenarios") ||
+                    requested === "/client-radio" ||
+                    requested === "/client-mesh" ||
+                    requested === "/client-mesh/new"
                         ? requested
                         : "/scenarios"
                 }
@@ -99,6 +102,9 @@ export function AuthPage() {
                     <span>MeshNetwork</span>
                 </Link>
                 <MotionToggle />
+                <Link to="/client-radio" className="quiet-link">
+                    Browser-Funkmodell
+                </Link>
                 <a
                     href={`${import.meta.env.BASE_URL}docs/`}
                     className="quiet-link"

@@ -1,0 +1,130 @@
+{
+  "budget_bounds_db": [
+    100.0,
+    145.0
+  ],
+  "coverage_meaning": "qualified Sionna score, not packet probability",
+  "coverage_score_threshold": 0.39,
+  "evaluation_budget_db": 130.52059991327963,
+  "feature_bounds": {
+    "blocked_fresnel_fraction": [
+      0.0,
+      0.953125
+    ],
+    "building_count": [
+      0.0,
+      51.0
+    ],
+    "building_fraction": [
+      0.0,
+      0.9921875
+    ],
+    "diffraction_loss_db": [
+      0.0,
+      57.610809326171875
+    ],
+    "free_space_path_loss_db": [
+      50.59518814086914,
+      96.2689437866211
+    ],
+    "frequency_ghz": [
+      0.8695250153541565,
+      0.8695250153541565
+    ],
+    "log10_distance_m": [
+      0.9684773683547974,
+      3.2521653175354004
+    ],
+    "max_roof_excess_m": [
+      -11.348599433898926,
+      210.28529357910156
+    ],
+    "mean_roof_excess_m": [
+      -87.96562957763672,
+      25.708703994750977
+    ],
+    "minimum_clearance_m": [
+      -210.2508544921875,
+      79.81999969482422
+    ],
+    "roof_exit_fraction": [
+      0.0,
+      1.0
+    ],
+    "rooftop_edge_diffraction_db": [
+      0.0,
+      50.51036071777344
+    ],
+    "rx_height_agl_m": [
+      1.5,
+      8.0
+    ],
+    "tx_height_agl_m": [
+      5.0,
+      150.0
+    ],
+    "tx_roof_clearance_m": [
+      0.15000152587890625,
+      150.0485382080078
+    ],
+    "unknown_height_fraction": [
+      0.0,
+      0.7734375
+    ]
+  },
+  "feature_names": [
+    "log10_distance_m",
+    "frequency_ghz",
+    "tx_height_agl_m",
+    "rx_height_agl_m",
+    "building_count",
+    "diffraction_loss_db",
+    "minimum_clearance_m",
+    "rooftop_edge_diffraction_db",
+    "free_space_path_loss_db",
+    "tx_roof_clearance_m",
+    "roof_exit_fraction",
+    "building_fraction",
+    "blocked_fresnel_fraction",
+    "max_roof_excess_m",
+    "mean_roof_excess_m",
+    "unknown_height_fraction"
+  ],
+  "graph_filename": "model.onnx",
+  "graph_sha256": "0358ecab9d37ab75fb66acec6efddcf016364950100971483c3a7f7923437189",
+  "heldout_dataset_previously_evaluated": true,
+  "model_kind": "profile_cnn_radio_v1",
+  "network_config": {
+    "learning_rate": 0.001,
+    "width_multiplier": 1.0
+  },
+  "operating_point_rule": "calibration_selection_with_validation_constraints",
+  "parameter_count": 13155,
+  "profile_channels": [
+    "terrain_clearance",
+    "roof_clearance",
+    "building_occupancy",
+    "assumed_height",
+    "fresnel_clearance",
+    "relative_position"
+  ],
+  "profile_length": 128,
+  "release_status": "experimental",
+  "schema_version": 1,
+  "seed": 20261209,
+  "selected_epoch": 13,
+  "selected_false_weight": 1.0,
+  "simulation_interval_allowance_db": 8.876092910766602,
+  "source_dataset_sha256": "6b25030c91d730e07f98666919d44c33f188cc003917aa77f0ce948b86e3dc70",
+  "source_reference_quality_passed": false,
+  "targets": {
+    "batch_points": 1600,
+    "max_batch_inference_seconds": 0.1,
+    "max_false_coverage_fraction": 0.05,
+    "max_path_loss_mae_db": 8.0,
+    "min_coverage_recall": 0.8,
+    "min_predicted_positive_points": 20
+  },
+  "test_evaluation_deferred": false,
+  "test_evaluation_report_sha256": "37bd83fd7ad1aa6f988b1a72a50c903dd616da9d3bf15ff6694c6b8fbc10e5a7"
+}

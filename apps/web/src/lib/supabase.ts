@@ -32,7 +32,7 @@ export async function fetchScenarios(): Promise<Scenario[]> {
     const { data, error } = await supabase
         .from("scenarios")
         .select(
-            "id,project_id,name,objective,max_hops,minimum_link_margin_db,created_at,settings,projects(name),radio_profiles(spreading_factor,frequency_hz,bandwidth_hz),scenario_sites(is_required)",
+            "id,project_id,name,objective,max_hops,minimum_link_margin_db,created_at,settings,projects!scenarios_project_id_fkey(name),radio_profiles!scenarios_project_id_radio_profile_id_fkey(spreading_factor,frequency_hz,bandwidth_hz),scenario_sites!scenario_sites_project_id_scenario_id_fkey(is_required)",
         )
         .order("created_at", { ascending: false })
         .limit(100);

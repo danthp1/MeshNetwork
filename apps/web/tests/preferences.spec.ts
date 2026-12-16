@@ -25,7 +25,7 @@ test("modal appearance settings autosave in Supabase and survive reload", async 
             encoding: "utf8",
         }),
     );
-    const local = "http://127.0.0.1:54321";
+    const local = process.env.E2E_SUPABASE_URL ?? status.API_URL;
     const headers = {
         apikey: status.SERVICE_ROLE_KEY,
         Authorization: `Bearer ${status.SERVICE_ROLE_KEY}`,

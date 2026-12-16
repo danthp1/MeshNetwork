@@ -39,8 +39,12 @@ import { supabase } from "@/lib/supabase";
 
 export function AppSidebar({
     mode,
+    onLogin,
     ...props
-}: ComponentProps<typeof Sidebar> & { mode: "live" | "demo" }) {
+}: ComponentProps<typeof Sidebar> & {
+    mode: "live" | "demo" | "planner";
+    onLogin?: () => void;
+}) {
     const auth = useAppSelector((state) => state.workspace.auth);
     const settingsOpen = useAppSelector(
         (state) => state.preferences.settingsOpen,
@@ -50,9 +54,16 @@ export function AppSidebar({
     const navigate = useNavigate();
     const { setOpenMobile, isMobile } = useSidebar();
     const [error, setError] = useState("");
-    const base = mode === "demo" ? "/demo" : "/scenarios";
     const signedIn = auth.status === "authenticated" && Boolean(auth.userId);
-    const name = signedIn ? auth.displayName || "Mein Konto" : "Demo Workspace";
+    const base =
+        mode === "demo" || (mode === "planner" && !signedIn)
+            ? "/demo"
+            : "/scenarios";
+    const name = signedIn
+        ? auth.displayName || "Mein Konto"
+        : mode === "planner"
+          ? "Lokale Planung"
+          : "Demo Workspace";
     const initials = name
         .split(/\s+/)
         .map((part) => part[0])
@@ -82,7 +93,11 @@ export function AppSidebar({
                         <div className="flex items-center gap-1">
                             <SidebarMenuButton size="lg" asChild>
                                 <Link
-                                    to={base}
+                                    to={
+                                        mode === "planner"
+                                            ? "/client-mesh"
+                                            : base
+                                    }
                                     onClick={() => setOpenMobile(false)}
                                 >
                                     <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
@@ -93,9 +108,11 @@ export function AppSidebar({
                                             MeshNetwork
                                         </span>
                                         <span className="text-xs text-muted-foreground">
-                                            {mode === "demo"
-                                                ? "Öffentliche Demo"
-                                                : "Privater Workspace"}
+                                            {mode === "planner"
+                                                ? "Mesh-Planer"
+                                                : mode === "demo"
+                                                  ? "Öffentliche Demo"
+                                                  : "Privater Workspace"}
                                         </span>
                                     </div>
                                 </Link>
@@ -115,8 +132,42 @@ export function AppSidebar({
                         <SidebarMenuItem>
                             <SidebarMenuButton
                                 asChild
+                                tooltip="Mesh-Planungen"
+                                isActive={pathname.startsWith("/client-mesh")}
+                            >
+                                <Link
+                                    to="/client-mesh"
+                                    onClick={() => setOpenMobile(false)}
+                                >
+                                    <Network />
+                                    <span>Mesh-Planungen</span>
+                                </Link>
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
+                        {mode !== "planner" && (
+                            <SidebarMenuItem>
+                                <SidebarMenuButton
+                                    asChild
+                                    tooltip="Browser-Funkmodell"
+                                >
+                                    <Link
+                                        to="/client-radio"
+                                        onClick={() => setOpenMobile(false)}
+                                    >
+                                        <RadioTower />
+                                        <span>Browser-Funkmodell</span>
+                                    </Link>
+                                </SidebarMenuButton>
+                            </SidebarMenuItem>
+                        )}
+                        <SidebarMenuItem>
+                            <SidebarMenuButton
+                                asChild
                                 tooltip="Szenarien"
-                                isActive={!pathname.endsWith("/settings")}
+                                isActive={
+                                    pathname.startsWith(base) &&
+                                    !pathname.endsWith("/settings")
+                                }
                             >
                                 <Link
                                     to={base}
@@ -129,29 +180,36 @@ export function AppSidebar({
                         </SidebarMenuItem>
                     </SidebarMenu>
                 </SidebarGroup>
-                <SidebarGroup>
-                    <SidebarGroupLabel>Projekt</SidebarGroupLabel>
-                    <SidebarMenu>
-                        <SidebarMenuItem>
-                            <SidebarMenuButton asChild tooltip="Dokumentation">
-                                <a href={`${import.meta.env.BASE_URL}docs/`}>
-                                    <BookOpen />
-                                    <span>Dokumentation</span>
-                                </a>
-                            </SidebarMenuButton>
-                        </SidebarMenuItem>
-                        <SidebarMenuItem>
-                            <SidebarMenuButton asChild tooltip="LoRaMesh">
-                                <a
-                                    href={`${import.meta.env.BASE_URL}docs/docs/LORA_MESH/`}
+                {mode !== "planner" && (
+                    <SidebarGroup>
+                        <SidebarGroupLabel>Projekt</SidebarGroupLabel>
+                        <SidebarMenu>
+                            <SidebarMenuItem>
+                                <SidebarMenuButton
+                                    asChild
+                                    tooltip="Dokumentation"
                                 >
-                                    <RadioTower />
-                                    <span>LoRaMesh-Grundlagen</span>
-                                </a>
-                            </SidebarMenuButton>
-                        </SidebarMenuItem>
-                    </SidebarMenu>
-                </SidebarGroup>
+                                    <a
+                                        href={`${import.meta.env.BASE_URL}docs/`}
+                                    >
+                                        <BookOpen />
+                                        <span>Dokumentation</span>
+                                    </a>
+                                </SidebarMenuButton>
+                            </SidebarMenuItem>
+                            <SidebarMenuItem>
+                                <SidebarMenuButton asChild tooltip="LoRaMesh">
+                                    <a
+                                        href={`${import.meta.env.BASE_URL}docs/docs/LORA_MESH/`}
+                                    >
+                                        <RadioTower />
+                                        <span>LoRaMesh-Grundlagen</span>
+                                    </a>
+                                </SidebarMenuButton>
+                            </SidebarMenuItem>
+                        </SidebarMenu>
+                    </SidebarGroup>
+                )}
             </SidebarContent>
             <SidebarFooter>
                 <SidebarMenu>
@@ -210,7 +268,8 @@ export function AppSidebar({
                                     <DropdownMenuItem
                                         onSelect={() => {
                                             setOpenMobile(false);
-                                            navigate("/login");
+                                            if (onLogin) onLogin();
+                                            else navigate("/login");
                                         }}
                                     >
                                         <LogIn />

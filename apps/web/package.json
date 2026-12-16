@@ -4,12 +4,15 @@
     "version": "0.0.0",
     "type": "module",
     "scripts": {
+        "predev": "node scripts/stage-client-runtime.mjs",
+        "prebuild": "node scripts/stage-client-runtime.mjs",
         "dev": "vite",
         "build": "tsc -b && vite build",
         "lint": "oxlint",
         "preview": "vite preview",
         "test": "vitest run",
         "test:e2e": "playwright test",
+        "test:client": "playwright test --config client.playwright.config.ts",
         "test:docs": "playwright test --config docs.playwright.config.ts",
         "format": "prettier --write src tests tests-docs *.ts *.json index.html",
         "format:check": "prettier --check src tests tests-docs *.ts *.json index.html"
@@ -26,6 +29,7 @@
         "cn": "^0.5.2",
         "lucide-react": "^1.86.0",
         "mapbox-gl": "^3.36.1",
+        "onnxruntime-web": "1.31.1",
         "radix-ui": "^1.8.1",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",

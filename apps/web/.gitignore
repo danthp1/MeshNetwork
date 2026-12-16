@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Generated runtime binaries are staged from the pinned npm dependency.
+/public/client-radio/runtime/
+/test-results-client-radio/
+/test-results-client-private/

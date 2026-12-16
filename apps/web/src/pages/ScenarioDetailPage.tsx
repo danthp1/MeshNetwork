@@ -15,6 +15,9 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
 import { ScenarioMapViewer } from "@/components/ScenarioMapViewer";
+import { RadioCoverageControls } from "@/components/RadioCoverageControls";
+import { radioResources } from "@/lib/radio-client";
+import { publicMapboxToken } from "@/lib/mapbox-config";
 import { ErrorState, LoadingState } from "@/components/States";
 import {
     loadDetail,
@@ -28,6 +31,7 @@ export function ScenarioDetailPage() {
     const { id = "" } = useParams();
     const dispatch = useAppDispatch();
     const state = useAppSelector((value) => value.workspace);
+    const radio = useAppSelector((value) => value.radio);
     useEffect(() => {
         const request = dispatch(loadDetail({ id, mode: state.mode }));
         return () => request.abort();
@@ -43,6 +47,32 @@ export function ScenarioDetailPage() {
         return <LoadingState text="Szenario wird geöffnet …" />;
     const detail = state.detail;
     const site = detail.sites.find((item) => item.id === state.selectedSite);
+    const sourceSite = site ?? detail.sites[0];
+    const resource =
+        radio.status === "ready" &&
+        radio.entryId &&
+        state.auth.userId &&
+        radio.scenarioId === detail.scenario.id &&
+        radio.sourceSiteId === sourceSite?.id
+            ? radioResources.get(
+                  {
+                      userId: state.auth.userId,
+                      projectId: detail.scenario.project_id,
+                      scenarioId: detail.scenario.id,
+                      sourceSiteId: sourceSite.id,
+                      epoch: radioResources.epoch,
+                  },
+                  radio.entryId,
+              )
+            : undefined;
+    let mapConfigured = false;
+    try {
+        mapConfigured = Boolean(
+            publicMapboxToken(import.meta.env.VITE_MAPBOX_PUBLIC_TOKEN),
+        );
+    } catch {
+        /* Invalid public configuration uses fallback. */
+    }
     function exportScenario() {
         const url = URL.createObjectURL(
             new Blob([JSON.stringify(detail, null, 2)], {
@@ -170,6 +200,9 @@ export function ScenarioDetailPage() {
                                     variant={
                                         detail.scenario.settings.illustration
                                     }
+                                    radio={resource}
+                                    radioMode={radio.mode}
+                                    rawGrid={radio.rawGrid}
                                 />
                                 <div className="map-legend">
                                     <span>
@@ -186,7 +219,9 @@ export function ScenarioDetailPage() {
                                     </span>
                                     <span>
                                         <i className="legend-coverage" />{" "}
-                                        Qualitative Reichweite nach Klick
+                                        {resource
+                                            ? "CNN-Modellschätzung · keine Feldzusage"
+                                            : "Qualitative Reichweite · kein CNN"}
                                     </span>
                                     <span className="sketch-disclaimer">
                                         {detail.scenario.settings.example
@@ -195,6 +230,12 @@ export function ScenarioDetailPage() {
                                     </span>
                                 </div>
                             </Card>
+                            <RadioCoverageControls
+                                detail={detail}
+                                site={sourceSite}
+                                resource={resource}
+                                fallback={!mapConfigured}
+                            />
                             {site && (
                                 <div className="selected-site">
                                     <MapPin size={18} />
@@ -228,7 +269,7 @@ export function ScenarioDetailPage() {
                                     <p>
                                         {detail.runs.length
                                             ? `${detail.runs.length} Lauf/Läufe gespeichert. Letzter Status: ${detail.runs[0].status}.`
-                                            : "Dieses Szenario ist vorbereitet. Die Funkberechnung wird im nächsten Entwicklungsschritt angebunden."}
+                                            : "Noch kein Planungslauf. Die experimentelle CNN-Funkfläche ist davon getrennt."}
                                     </p>
                                     <a
                                         href={`${import.meta.env.BASE_URL}docs/plans/ROADMAP/`}

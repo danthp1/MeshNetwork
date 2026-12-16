@@ -14,6 +14,8 @@ export default defineConfig(({ mode }) => {
     return {
         base: "/MeshNetwork/",
         plugins: [react(), tailwindcss()],
+        worker: { format: "es" },
+        optimizeDeps: { include: ["onnxruntime-web/wasm"] },
         define: {
             "import.meta.env.VITE_MAPBOX_PUBLIC_TOKEN": JSON.stringify(
                 token ?? "",

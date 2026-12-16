@@ -9,6 +9,8 @@ import {
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { demoDetail } from "@/lib/demo";
 import { ScenarioMapViewer } from "./ScenarioMapViewer";
+import type { RadioResource } from "@/lib/radio-artifacts";
+import type { RawGrid } from "@/lib/radio-display";
 
 const mock = vi.hoisted(() => {
     type Callback = (...args: any[]) => void;
@@ -25,9 +27,11 @@ const mock = vi.hoisted(() => {
         this.handlers = new globalThis.Map<string, Callback>();
         this.interactions = new globalThis.Map<string, any>();
         this.sources = new globalThis.Map<string, any>();
+        this.layers = new globalThis.Map<string, any>();
         this.fitBounds = vi.fn();
         this.setConfigProperty = vi.fn();
         this.setPaintProperty = vi.fn();
+        this.setLayoutProperty = vi.fn();
         this.setFeatureState = vi.fn();
         this.queryRenderedFeatures = vi.fn(
             (box: [[number, number], [number, number]]) => {
@@ -60,10 +64,17 @@ const mock = vi.hoisted(() => {
                 this.interactions.delete(id),
             ),
             addSource: vi.fn((id: string, source: any) =>
-                this.sources.set(id, { ...source, setData: vi.fn() }),
+                this.sources.set(id, {
+                    ...source,
+                    setData: vi.fn(),
+                    updateImage: vi.fn(),
+                }),
             ),
             getSource: vi.fn((id: string) => this.sources.get(id)),
-            addLayer: vi.fn(),
+            removeSource: vi.fn((id: string) => this.sources.delete(id)),
+            addLayer: vi.fn((layer: any) => this.layers.set(layer.id, layer)),
+            getLayer: vi.fn((id: string) => this.layers.get(id)),
+            removeLayer: vi.fn((id: string) => this.layers.delete(id)),
             on: (event: string, callback: Callback) =>
                 this.handlers.set(event, callback),
             once: (event: string, callback: Callback) =>
@@ -326,4 +337,236 @@ it("cancels an unmounted viewer before the lazy import initializes a map", async
     view.unmount();
     await act(async () => {});
     expect(mock.Map).not.toHaveBeenCalled();
+});
+
+function syntheticResource(): RadioResource {
+    const raw: RawGrid = {
+        type: "FeatureCollection",
+        features: [
+            {
+                type: "Feature",
+                geometry: {
+                    type: "Polygon",
+                    coordinates: [
+                        [
+                            [13.4, 52.5],
+                            [13.401, 52.5],
+                            [13.401, 52.501],
+                            [13.4, 52.501],
+                            [13.4, 52.5],
+                        ],
+                    ],
+                },
+                properties: {
+                    cell_id: "a".repeat(64),
+                    row: 0,
+                    column: 0,
+                    geometry: 0,
+                    domain: 0,
+                    reference: 0,
+                    estimated_path_loss_db: 90.123,
+                    path_found_score: 0.8,
+                    scale_db: 10,
+                    score: 0.7,
+                    margin_db: 40,
+                    model_criterion: 2,
+                    sampling: "cell_center",
+                },
+            },
+        ],
+    };
+    return {
+        raw,
+        visible: raw,
+        masked: { type: "FeatureCollection", features: [] },
+        classes: { type: "FeatureCollection", features: [] },
+        contours: { type: "FeatureCollection", features: [] },
+        rasterUrl: "blob:synthetic-north-top",
+        bytes: 1000,
+        loadMs: 1,
+        manifest: {
+            entry_id: "11111111-1111-4111-8111-111111111111",
+            grid: {
+                corners_wgs84: [
+                    [13.39, 52.52],
+                    [13.42, 52.52],
+                    [13.42, 52.49],
+                    [13.39, 52.49],
+                ],
+            },
+        },
+    } as unknown as RadioResource;
+}
+it("updates CNN sources/visibility on the existing map, hides qualitative rings and keeps image orientation", async () => {
+    const view = render(
+        <ScenarioMapViewer
+            sites={sites}
+            selected={sites[0].id}
+            onSelect={vi.fn()}
+        />,
+    );
+    const map = await mapReady(),
+        radio = syntheticResource();
+    const props = { sites, selected: sites[0].id, onSelect: vi.fn(), radio };
+    view.rerender(<ScenarioMapViewer {...props} radioMode="raw" />);
+    expect(
+        map.sources.get("mesh-coverage-preview").setData.mock.calls.at(-1)[0]
+            .features,
+    ).toHaveLength(0);
+    expect(screen.queryByText("Reichweitenvorschau")).toBeNull();
+    expect(map.sources.get("mesh-radio-raw").setData).toHaveBeenCalledWith(
+        radio.visible,
+    );
+    expect(map.addSource).toHaveBeenCalledWith(
+        "mesh-radio-raster",
+        expect.objectContaining({
+            url: radio.rasterUrl,
+            coordinates: radio.manifest.grid.corners_wgs84,
+        }),
+    );
+    const updates = map.sources.get("mesh-radio-raw").setData.mock.calls.length;
+    view.rerender(<ScenarioMapViewer {...props} radioMode="smooth" rawGrid />);
+    expect(map.setLayoutProperty).toHaveBeenCalledWith(
+        "mesh-radio-raster-fill",
+        "visibility",
+        "visible",
+    );
+    expect(
+        map.sources.get("mesh-radio-raster").updateImage,
+    ).not.toHaveBeenCalled();
+    expect(map.sources.get("mesh-radio-raw").setData.mock.calls).toHaveLength(
+        updates,
+    );
+    act(() =>
+        map.handlers.get("mousemove")({
+            lngLat: { lng: 13.4005, lat: 52.5005 },
+        }),
+    );
+    expect(
+        screen.getByText("Rohzelle 1/1 · 90,12 dB", { exact: true }),
+    ).toBeVisible();
+    await act(async () => {
+        document.documentElement.dataset.theme = "light";
+    });
+    expect(mock.Map).toHaveBeenCalledTimes(1);
+    view.unmount();
+    expect(map.remove).toHaveBeenCalledTimes(1);
+});
+it("keeps static square sketch markers and a separate geographic numeric fallback", () => {
+    vi.stubEnv("VITE_MAPBOX_PUBLIC_TOKEN", "");
+    const view = render(
+        <ScenarioMapViewer
+            sites={sites}
+            selected={sites[0].id}
+            onSelect={vi.fn()}
+            radio={syntheticResource()}
+        />,
+    );
+    expect(view.container.querySelector(".mesh-glyph-art")).toBeNull();
+    expect(
+        screen.getByRole("button", { name: "Standort Hauptgebäude auswählen" }),
+    ).toBeVisible();
+    expect(
+        view.container.querySelector(".network-sketch .radio-geo-preview"),
+    ).toBeNull();
+    expect(mock.Map).not.toHaveBeenCalled();
+});
+
+it("removes A's raster across A→empty→B without PNG, including theme and late style callbacks", async () => {
+    const a = syntheticResource(),
+        b = {
+            ...syntheticResource(),
+            rasterUrl: undefined,
+            manifest: {
+                ...a.manifest,
+                entry_id: "22222222-2222-4222-8222-222222222222",
+            },
+        };
+    const props = {
+        sites,
+        selected: sites[0].id,
+        onSelect: vi.fn(),
+        radioMode: "smooth" as const,
+    };
+    const view = render(<ScenarioMapViewer {...props} radio={a} />);
+    const map = await mapReady(),
+        lateStyle = map.handlers.get("style.load"),
+        lateLoad = map.handlers.get("load");
+    expect(map.sources.get("mesh-radio-raster").url).toBe(a.rasterUrl);
+    view.rerender(<ScenarioMapViewer {...props} />);
+    expect(map.getSource("mesh-radio-raster")).toBeUndefined();
+    expect(map.getLayer("mesh-radio-raster-fill")).toBeUndefined();
+    expect(map.removeLayer.mock.invocationCallOrder[0]).toBeLessThan(
+        map.removeSource.mock.invocationCallOrder[0],
+    );
+    view.rerender(<ScenarioMapViewer {...props} radio={b} />);
+    await act(async () => {
+        document.documentElement.dataset.theme = "light";
+    });
+    act(() => {
+        lateStyle();
+        lateLoad();
+    });
+    expect(map.getSource("mesh-radio-raster")).toBeUndefined();
+    expect(map.getLayer("mesh-radio-raster-fill")).toBeUndefined();
+    expect(map.sources.get("mesh-radio-raw").setData).toHaveBeenLastCalledWith(
+        b.visible,
+    );
+    expect(
+        map.addSource.mock.calls.filter(
+            ([id]: [string]) => id === "mesh-radio-raster",
+        ),
+    ).toHaveLength(1);
+    expect(mock.Map).toHaveBeenCalledTimes(1);
+    view.unmount();
+    const additions = map.addSource.mock.calls.length;
+    act(() => lateStyle());
+    expect(map.addSource).toHaveBeenCalledTimes(additions);
+    expect(map.remove).toHaveBeenCalledTimes(1);
+});
+
+it("style arrival/reload uses the current entry and replaces raster ownership without a new map", async () => {
+    const a = syntheticResource(),
+        b = {
+            ...syntheticResource(),
+            rasterUrl: "blob:synthetic-entry-b",
+            manifest: {
+                ...a.manifest,
+                entry_id: "22222222-2222-4222-8222-222222222222",
+            },
+        };
+    const props = {
+        sites,
+        selected: sites[0].id,
+        onSelect: vi.fn(),
+        radioMode: "smooth" as const,
+    };
+    const view = render(<ScenarioMapViewer {...props} radio={a} />);
+    await waitFor(() => expect(mock.Map).toHaveBeenCalledTimes(1));
+    const map = mock.instances[0],
+        style = map.handlers.get("style.load");
+    view.rerender(<ScenarioMapViewer {...props} radio={b} />);
+    act(() => {
+        style();
+        map.handlers.get("load")();
+    });
+    expect(map.sources.get("mesh-radio-raster").url).toBe(b.rasterUrl);
+    expect(
+        map.addSource.mock.calls.some(
+            ([, source]: [string, any]) => source.url === a.rasterUrl,
+        ),
+    ).toBe(false);
+    const oldSource = map.getSource("mesh-radio-raster");
+    // Simulate a style replacement removing SDK-owned sources/layers, then a late/repeated event.
+    map.sources.clear();
+    map.layers.clear();
+    act(() => style());
+    expect(map.getSource("mesh-radio-raster")).not.toBe(oldSource);
+    expect(map.getSource("mesh-radio-raster").url).toBe(b.rasterUrl);
+    view.rerender(<ScenarioMapViewer {...props} radio={a} />);
+    expect(map.getSource("mesh-radio-raster").url).toBe(a.rasterUrl);
+    expect(map.removeSource).toHaveBeenCalledWith("mesh-radio-raster");
+    act(() => style());
+    expect(map.getSource("mesh-radio-raster").url).toBe(a.rasterUrl);
+    expect(mock.Map).toHaveBeenCalledTimes(1);
 });

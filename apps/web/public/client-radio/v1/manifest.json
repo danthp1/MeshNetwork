@@ -1,0 +1,110 @@
+{
+  "schema": "meshnetwork-browser-pilot-v1",
+  "model_sha256": "0358ecab9d37ab75fb66acec6efddcf016364950100971483c3a7f7923437189",
+  "metadata_sha256": "c15a1b844ad33ef4fa72fe4a70f20a37e154469751e5be6dc6231fcf369e5b9b",
+  "source_hashes": {
+    "buildings": "00b0b098ac1f167278c812901c188422b81a27b6b93fc71ba27cd363dc6ee7f1",
+    "terrain": "9fb7dd6cad571a0bfd340c86d23ce14ec0f3699d3e7fae0c9ca1d4f1c91207e5",
+    "dataset": "3a833ac92a1f66dce3c9777c98cd283f9aa29b02acb3792bfbc825d8f5cde9e8"
+  },
+  "feature_names": [
+    "log10_distance_m",
+    "frequency_ghz",
+    "tx_height_agl_m",
+    "rx_height_agl_m",
+    "building_count",
+    "diffraction_loss_db",
+    "minimum_clearance_m",
+    "rooftop_edge_diffraction_db",
+    "free_space_path_loss_db",
+    "tx_roof_clearance_m",
+    "roof_exit_fraction",
+    "building_fraction",
+    "blocked_fresnel_fraction",
+    "max_roof_excess_m",
+    "mean_roof_excess_m",
+    "unknown_height_fraction"
+  ],
+  "grid": {
+    "grid_version": "berlin-2km-50m-v1",
+    "epsg": 25833,
+    "origin_easting_m": 380000.0,
+    "origin_northing_m": 5818000.0,
+    "rows": 40,
+    "columns": 40,
+    "cell_size_m": 50,
+    "row_order": "south_to_north",
+    "sampling": "cell_center",
+    "corner_order": "nw_ne_se_sw",
+    "corners_wgs84": [
+      [
+        13.231504158762919,
+        52.51688531393793
+      ],
+      [
+        13.260964206404406,
+        52.517321975718815
+      ],
+      [
+        13.261673615314907,
+        52.499349901733495
+      ],
+      [
+        13.232225570245978,
+        52.49891352170277
+      ]
+    ]
+  },
+  "transmitter": {
+    "source_site_id": "00000000-0000-4000-8000-000000000001",
+    "source_building_id": null,
+    "source_building_sha256": null,
+    "easting_m": 381000.0,
+    "northing_m": 5819000.0,
+    "ground_elevation_m": 49.70000076293945,
+    "height_agl_m": 50.0,
+    "absolute_elevation_m": 99.70000076293945,
+    "ground_source": "berlin-dgm1-dhhn2016-floor1m-v1",
+    "height_source": "site-mounting-height-agl-v1",
+    "vertical_datum": "EPSG:7837",
+    "geometry_rule_version": "pilot-geometry-161tri-400roof-v1"
+  },
+  "transmitter_wgs84": [
+    13.246591887682031,
+    52.50811860198809
+  ],
+  "frequency_hz": 869525000,
+  "receiver_height_agl_m": 1.5,
+  "antenna_pattern": "isotropic",
+  "profile_count": 93,
+  "files": {
+    "profiles.f32": {
+      "bytes": 285696,
+      "sha256": "d15e8a832de863f70af62428b2271886b1719513308de2692b166aaca1374543"
+    },
+    "features.f32": {
+      "bytes": 5952,
+      "sha256": "9944bb74d71310f3442b45fdcf2575f0de16d2482fcf6f416280f21fa6848886"
+    },
+    "indices.i32": {
+      "bytes": 372,
+      "sha256": "f45a43934b26459e70fd506cd2025f3cbb72f8c8da10b1266718b80cac576d01"
+    },
+    "masks.u8": {
+      "bytes": 4800,
+      "sha256": "a67bedd2d08dceeb080ba5cc11e9eb1a92f5a78302793eb7ac9dc070b4badd95"
+    },
+    "model.onnx": {
+      "bytes": 57070,
+      "sha256": "0358ecab9d37ab75fb66acec6efddcf016364950100971483c3a7f7923437189"
+    },
+    "model.json": {
+      "bytes": 3143,
+      "sha256": "c15a1b844ad33ef4fa72fe4a70f20a37e154469751e5be6dc6231fcf369e5b9b"
+    }
+  },
+  "release_status": "experimental",
+  "field_validated": false,
+  "source_statement": "Fixed virtual transmitter; pinned OSM/DGM geometry, not a field measurement or a user's scenario.",
+  "attribution": "\u00a9 OpenStreetMap contributors; Geoportal Berlin / DGM1. No teacher or heldout reference labels are included."
+}

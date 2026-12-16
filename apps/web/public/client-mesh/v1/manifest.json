@@ -1,0 +1,2228 @@
+{
+  "schema": "meshnetwork-browser-mesh-v1",
+  "grid": {
+    "grid_version": "berlin-2km-50m-v1",
+    "epsg": 25833,
+    "origin_easting_m": 380000.0,
+    "origin_northing_m": 5818000.0,
+    "rows": 40,
+    "columns": 40,
+    "cell_size_m": 50,
+    "row_order": "south_to_north",
+    "sampling": "cell_center",
+    "corner_order": "nw_ne_se_sw",
+    "corners_wgs84": [
+      [
+        13.231504158762919,
+        52.51688531393793
+      ],
+      [
+        13.260964206404406,
+        52.517321975718815
+      ],
+      [
+        13.261673615314907,
+        52.499349901733495
+      ],
+      [
+        13.232225570245978,
+        52.49891352170277
+      ]
+    ]
+  },
+  "model_sha256": "0358ecab9d37ab75fb66acec6efddcf016364950100971483c3a7f7923437189",
+  "metadata_sha256": "c15a1b844ad33ef4fa72fe4a70f20a37e154469751e5be6dc6231fcf369e5b9b",
+  "source_hashes": {
+    "buildings": "00b0b098ac1f167278c812901c188422b81a27b6b93fc71ba27cd363dc6ee7f1",
+    "terrain": "9fb7dd6cad571a0bfd340c86d23ce14ec0f3699d3e7fae0c9ca1d4f1c91207e5",
+    "dataset": "3a833ac92a1f66dce3c9777c98cd283f9aa29b02acb3792bfbc825d8f5cde9e8"
+  },
+  "geometry_sha256": "0aadc1ee3742ecc9abb71d23a45241e6f6ca7733eaa66aafe41f15483d866e0a",
+  "profile": "berlin-medium-fast-prior-v2",
+  "profile_sha256": "fd67a415087d346b44c3385d04ee28edec93a38bc7fbd11192d53e05dc57b1ef",
+  "budget_db": 130.52059991327963,
+  "link_origin": "analytical_provisional",
+  "coverage_origin": "frozen_cnn_outdoor_rx1.5",
+  "candidates": [
+    {
+      "id": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "building_id": "osm-way-96285363",
+      "x": 381977.09393828816,
+      "y": 5819806.361239731,
+      "wgs84": [
+        13.260695525920168,
+        52.5155769740574
+      ],
+      "absolute_elevation_m": 80.33000183105469,
+      "roof_height_m": 20.0,
+      "building_height_m": 18.0,
+      "footprint_m2": 2567.0924629591154,
+      "eligible": true,
+      "eligibility_reason": "source_height_and_ground_known",
+      "profile_count": 96,
+      "files": {
+        "profiles.f32": {
+          "bytes": 294912,
+          "sha256": "21332ecb26eabd9142dd275b84ccc359ea5e3fd56fa7075abdfeba2c3ff6b241"
+        },
+        "features.f32": {
+          "bytes": 6144,
+          "sha256": "1acfef5eb53ac4fbaebb166ec4b2a2add61c9a755916b46bcd77c4063b23a42d"
+        },
+        "indices.i32": {
+          "bytes": 384,
+          "sha256": "12cd611c7dd894ae060be28c9f355ba99be437d3d7efdaeb801f720f35b2d4b0"
+        },
+        "masks.u8": {
+          "bytes": 4800,
+          "sha256": "8c08173070abb517d342ab136a0720dddc0f78a2a9a40fc7a26d80cdf3b2954b"
+        }
+      }
+    },
+    {
+      "id": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "building_id": "osm-way-96132204",
+      "x": 381771.2937112787,
+      "y": 5819297.068595147,
+      "wgs84": [
+        13.257845220008317,
+        52.51095586393027
+      ],
+      "absolute_elevation_m": 69.63000106811523,
+      "roof_height_m": 11.0,
+      "building_height_m": 9.0,
+      "footprint_m2": 2365.492753028333,
+      "eligible": true,
+      "eligibility_reason": "source_height_and_ground_known",
+      "profile_count": 75,
+      "files": {
+        "profiles.f32": {
+          "bytes": 230400,
+          "sha256": "e07f608062cadc428229e3bf35f8cd9b80598d2c9d41e205636561d86501a536"
+        },
+        "features.f32": {
+          "bytes": 4800,
+          "sha256": "f1545151077771cd96b4fa356c99b96c7c2cb73cae17f8741cf8b60d93cbcedf"
+        },
+        "indices.i32": {
+          "bytes": 300,
+          "sha256": "dcfad7cdde098f95723354cefbece032507a82c5e278e3fc04d4c59c38277898"
+        },
+        "masks.u8": {
+          "bytes": 4800,
+          "sha256": "9a54b0a205ad3b18494cee88b3f9d98cafb988d3f40acaafbe192e82744d4666"
+        }
+      }
+    },
+    {
+      "id": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "building_id": "osm-way-96855215",
+      "x": 381341.19908492896,
+      "y": 5818747.995989825,
+      "wgs84": [
+        13.251706624461951,
+        52.5059284593962
+      ],
+      "absolute_elevation_m": 58.90999984741211,
+      "roof_height_m": 8.0,
+      "building_height_m": 6.0,
+      "footprint_m2": 393.9748066562729,
+      "eligible": true,
+      "eligibility_reason": "source_height_and_ground_known",
+      "profile_count": 132,
+      "files": {
+        "profiles.f32": {
+          "bytes": 405504,
+          "sha256": "5599052450c723b80723258cf769064add16fe29fe3f4bec96ed29584ac356d6"
+        },
+        "features.f32": {
+          "bytes": 8448,
+          "sha256": "a11cc39d26586c29818e1a23c1cbd8896b06479ba0528eca8436fbe6cbee049d"
+        },
+        "indices.i32": {
+          "bytes": 528,
+          "sha256": "e5aaed35d6a4bdd3b6543c23f358f1958a31fb1a43ef7935b30e49ebf019bef2"
+        },
+        "masks.u8": {
+          "bytes": 4800,
+          "sha256": "9e4263b34744c59b1f146078bca997f994bc4b1563ad5d07a2aa6d59d31fdcad"
+        }
+      }
+    },
+    {
+      "id": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "building_id": "osm-way-283809983",
+      "x": 380366.6117433002,
+      "y": 5819906.686672645,
+      "wgs84": [
+        13.236937874671106,
+        52.51612740037766
+      ],
+      "absolute_elevation_m": 69.08999633789062,
+      "roof_height_m": 5.0,
+      "building_height_m": 3.0,
+      "footprint_m2": 129.54751206534237,
+      "eligible": true,
+      "eligibility_reason": "source_height_and_ground_known",
+      "profile_count": 258,
+      "files": {
+        "profiles.f32": {
+          "bytes": 792576,
+          "sha256": "a6fa99c061ba8267f880259b5f086b31f4dd7bdf0d0661facb4bf34194c43e13"
+        },
+        "features.f32": {
+          "bytes": 16512,
+          "sha256": "29086e52679bf851aca84b8361b322dd674b89bc7b1b9768d9343bc2cf7fd3ce"
+        },
+        "indices.i32": {
+          "bytes": 1032,
+          "sha256": "c7e24cd8f613aa274d02cce9dee13c508cf52122dde4e52483bfa4fdf9a3e362"
+        },
+        "masks.u8": {
+          "bytes": 4800,
+          "sha256": "acb55cabde48d5a4ceb431237e98a604b74bfb585577ded78c9c11100fb0ee25"
+        }
+      }
+    },
+    {
+      "id": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "building_id": "osm-way-96853966",
+      "x": 380916.08657357015,
+      "y": 5818899.910949269,
+      "wgs84": [
+        13.245391920038672,
+        52.50720088417863
+      ],
+      "absolute_elevation_m": 58.56999969482422,
+      "roof_height_m": 8.0,
+      "building_height_m": 6.0,
+      "footprint_m2": 599.7756006211143,
+      "eligible": true,
+      "eligibility_reason": "source_height_and_ground_known",
+      "profile_count": 80,
+      "files": {
+        "profiles.f32": {
+          "bytes": 245760,
+          "sha256": "d1e35cd76c21d5003d314ac25a8c601b10de8693794d2fbd9186564e760cae35"
+        },
+        "features.f32": {
+          "bytes": 5120,
+          "sha256": "0503b3be419f919932d1e3f8234482dc3a143857892885af96edbbf3e6876805"
+        },
+        "indices.i32": {
+          "bytes": 320,
+          "sha256": "0b6580af3050a9330fac99e333f1cd6ab74db3c439fd293e7cf486fcdca95a0d"
+        },
+        "masks.u8": {
+          "bytes": 4800,
+          "sha256": "47dc10cbb530fdf1cc4e79de4daeb9bfbe785f0ab424263db27205f5097b6c46"
+        }
+      }
+    },
+    {
+      "id": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "building_id": "osm-way-24296022",
+      "x": 380659.9924536733,
+      "y": 5819738.264305981,
+      "wgs84": [
+        13.24131971399236,
+        52.514678282559
+      ],
+      "absolute_elevation_m": 84.20999908447266,
+      "roof_height_m": 23.0,
+      "building_height_m": 21.0,
+      "footprint_m2": 37616.171400519546,
+      "eligible": true,
+      "eligibility_reason": "source_height_and_ground_known",
+      "profile_count": 313,
+      "files": {
+        "profiles.f32": {
+          "bytes": 961536,
+          "sha256": "24f360186b104f42b91520cdd615216e3cb8febb652966e07a2bbe98ab1c4d89"
+        },
+        "features.f32": {
+          "bytes": 20032,
+          "sha256": "766527efef3701b38bde1883cda4069cdcd94edf0e41a9a626f4da68ac66ec8b"
+        },
+        "indices.i32": {
+          "bytes": 1252,
+          "sha256": "a23c2c4beff6ac8494497643536b9914cf2bc16026ed6dbdb9efd34d6918a411"
+        },
+        "masks.u8": {
+          "bytes": 4800,
+          "sha256": "a13ee30d5ce789a820849a0beaf8ab0a61ff9173c9939f8ea9699e566ab09c45"
+        }
+      }
+    },
+    {
+      "id": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "building_id": "osm-way-51191324",
+      "x": 380313.2819511385,
+      "y": 5819064.086199891,
+      "wgs84": [
+        13.236455563650006,
+        52.50854415996365
+      ],
+      "absolute_elevation_m": 69.94999694824219,
+      "roof_height_m": 5.0,
+      "building_height_m": 3.0,
+      "footprint_m2": 2417.8777499348985,
+      "eligible": true,
+      "eligibility_reason": "source_height_and_ground_known",
+      "profile_count": 195,
+      "files": {
+        "profiles.f32": {
+          "bytes": 599040,
+          "sha256": "6c569748936cf585eefe5c9216c51aa21c69843ccfc4e09e51181bea111027ea"
+        },
+        "features.f32": {
+          "bytes": 12480,
+          "sha256": "8bbd4178c3ac1c4c192bb15964ae80dd2a3a5e4d5e08f96ed84e6cb749e2d5f8"
+        },
+        "indices.i32": {
+          "bytes": 780,
+          "sha256": "8df8f25e8d0ccd47e162177e59a14a401b7e580f03345862050b1e38116cb134"
+        },
+        "masks.u8": {
+          "bytes": 4800,
+          "sha256": "a28aa2d7693e392c183e9a9ebb470cee04ba6b37797a581ba5338f9c2e2ef70f"
+        }
+      }
+    },
+    {
+      "id": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "building_id": "osm-relation-12449318",
+      "x": 381358.67638578895,
+      "y": 5819071.987914482,
+      "wgs84": [
+        13.25184846162366,
+        52.50884365180388
+      ],
+      "absolute_elevation_m": 66.13999938964844,
+      "roof_height_m": 17.0,
+      "building_height_m": 15.0,
+      "footprint_m2": 3237.339757628162,
+      "eligible": true,
+      "eligibility_reason": "source_height_and_ground_known",
+      "profile_count": 127,
+      "files": {
+        "profiles.f32": {
+          "bytes": 390144,
+          "sha256": "0958ce1182a665157f767c17202e5e14f8e68380247be338e15ab3ae1798217b"
+        },
+        "features.f32": {
+          "bytes": 8128,
+          "sha256": "c11156a28076d6734965d9518ed1822858ea451cbdfb1e1a6062feb64494b9ac"
+        },
+        "indices.i32": {
+          "bytes": 508,
+          "sha256": "ef54e147724b33f6ab9e4935c625cd51e03fd447d84884114ec4cea7c4d9549e"
+        },
+        "masks.u8": {
+          "bytes": 4800,
+          "sha256": "fe0375aba222b284e81407fd2c3c11b35e3bc1c2f345486b3092fc4f0185700d"
+        }
+      }
+    },
+    {
+      "id": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "building_id": "osm-way-96291367",
+      "x": 381015.7093090615,
+      "y": 5819936.291714456,
+      "wgs84": [
+        13.246488284006983,
+        52.51653551105881
+      ],
+      "absolute_elevation_m": 71.06000137329102,
+      "roof_height_m": 8.0,
+      "building_height_m": 6.0,
+      "footprint_m2": 278.30202038997004,
+      "eligible": true,
+      "eligibility_reason": "source_height_and_ground_known",
+      "profile_count": 213,
+      "files": {
+        "profiles.f32": {
+          "bytes": 654336,
+          "sha256": "60430a77e825a4333c978466efa7220665889b2f27713f1f225d50545cc06716"
+        },
+        "features.f32": {
+          "bytes": 13632,
+          "sha256": "ee7136bfec1c79f924c8593aeecd45faa5af9dcafda64c956ad17e0023faf5bb"
+        },
+        "indices.i32": {
+          "bytes": 852,
+          "sha256": "0cc6d025761dce5d937152780f541c2d2bc34bba72c4cc9a53fed7173c2ecd25"
+        },
+        "masks.u8": {
+          "bytes": 4800,
+          "sha256": "add662f264ee9172eb32bf0e2bd94525d149692b63cdcf3fdb3a40bdb538b185"
+        }
+      }
+    },
+    {
+      "id": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "building_id": "osm-relation-14290172",
+      "x": 380180.4709697397,
+      "y": 5818998.486857772,
+      "wgs84": [
+        13.234523273663285,
+        52.50792551905492
+      ],
+      "absolute_elevation_m": 67.25,
+      "roof_height_m": 5.0,
+      "building_height_m": 3.0,
+      "footprint_m2": 4087.5039466493567,
+      "eligible": true,
+      "eligibility_reason": "source_height_and_ground_known",
+      "profile_count": 0,
+      "files": {
+        "profiles.f32": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "features.f32": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "indices.i32": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "masks.u8": {
+          "bytes": 4800,
+          "sha256": "d97e02d9a7eaeab0ec5aea8838f5059acc001291402c68f65ca3bc4e2c4af048"
+        }
+      }
+    },
+    {
+      "id": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "building_id": "osm-way-24675722",
+      "x": 381883.85107221134,
+      "y": 5818229.472651241,
+      "wgs84": [
+        13.259881978419005,
+        52.50138681056255
+      ],
+      "absolute_elevation_m": 64.0099983215332,
+      "roof_height_m": 8.0,
+      "building_height_m": 6.0,
+      "footprint_m2": 1915.2903853332655,
+      "eligible": true,
+      "eligibility_reason": "source_height_and_ground_known",
+      "profile_count": 0,
+      "files": {
+        "profiles.f32": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "features.f32": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "indices.i32": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "masks.u8": {
+          "bytes": 4800,
+          "sha256": "d97e02d9a7eaeab0ec5aea8838f5059acc001291402c68f65ca3bc4e2c4af048"
+        }
+      }
+    },
+    {
+      "id": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "building_id": "osm-way-620121012",
+      "x": 381637.76775338955,
+      "y": 5818915.159466456,
+      "wgs84": [
+        13.256014531044151,
+        52.5074950508041
+      ],
+      "absolute_elevation_m": 63.470001220703125,
+      "roof_height_m": 5.0,
+      "building_height_m": 3.0,
+      "footprint_m2": 685.6894613611672,
+      "eligible": true,
+      "eligibility_reason": "source_height_and_ground_known",
+      "profile_count": 80,
+      "files": {
+        "profiles.f32": {
+          "bytes": 245760,
+          "sha256": "5d24cec5a4fc0fac0490dc3c448e5edda2b2a66fc34e5db92d2e5eeb22efa0bd"
+        },
+        "features.f32": {
+          "bytes": 5120,
+          "sha256": "4c5447c534268abd93506ada8708fcc8f153acd330f613438015b07082a9e028"
+        },
+        "indices.i32": {
+          "bytes": 320,
+          "sha256": "ec582c6ba883a37f2a3706913c14a842ab64af02ae9b3116d2209d59326d2f3b"
+        },
+        "masks.u8": {
+          "bytes": 4800,
+          "sha256": "0e16a41e063af4309e8a5c22c656cd2cd7ebb8c8dd99a25d38e5f8c80a9714c4"
+        }
+      }
+    },
+    {
+      "id": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "building_id": "osm-way-8080757",
+      "x": 380822.49789018463,
+      "y": 5819236.215043759,
+      "wgs84": [
+        13.24389318664058,
+        52.51020244860426
+      ],
+      "absolute_elevation_m": 119.96999877929687,
+      "roof_height_m": 54.94,
+      "building_height_m": 52.94,
+      "footprint_m2": 3159.561535557341,
+      "eligible": true,
+      "eligibility_reason": "source_height_and_ground_known",
+      "profile_count": 256,
+      "files": {
+        "profiles.f32": {
+          "bytes": 786432,
+          "sha256": "0ca9a40054ef891a424d9a79762f8ecb17f673878cb338019323365488eb40fd"
+        },
+        "features.f32": {
+          "bytes": 16384,
+          "sha256": "f8a77fc9f8dd11d5de561dbb1c9ae4a41d1ae7e49ae6cb86dce6c2deaee5f99e"
+        },
+        "indices.i32": {
+          "bytes": 1024,
+          "sha256": "039db9406329c457d17e332e7bc87cfbd052833e47418c55b87a8409d613bc72"
+        },
+        "masks.u8": {
+          "bytes": 4800,
+          "sha256": "e3963737f74105c84a72e76dde50d0b1fad474d26d1bda704fe7f6d38b0d9b10"
+        }
+      }
+    }
+  ],
+  "links": [
+    {
+      "source": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "target": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "distance_m": 549.3020401064163,
+      "path_loss_db": 115.317857,
+      "margin_db": 25.202743,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "target": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "distance_m": 1234.706145906274,
+      "path_loss_db": 121.201564,
+      "margin_db": 19.319036,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "target": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "distance_m": 1613.604069424229,
+      "path_loss_db": 119.467555,
+      "margin_db": 21.053045,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "target": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "distance_m": 1395.4887162082343,
+      "path_loss_db": 125.538938,
+      "margin_db": 14.981662,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "target": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "distance_m": 1318.8606875485214,
+      "path_loss_db": 152.269396,
+      "margin_db": -11.748796,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "target": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "distance_m": 1821.8788552900692,
+      "path_loss_db": 146.981405,
+      "margin_db": -6.460805,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "target": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "distance_m": 960.0752314671283,
+      "path_loss_db": 113.664176,
+      "margin_db": 26.856424,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing",
+        "receiver_inside_building_no_indoor_model"
+      ]
+    },
+    {
+      "source": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "target": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "distance_m": 970.1249061720904,
+      "path_loss_db": 111.869988,
+      "margin_db": 28.650612,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "target": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "distance_m": 1969.9023092890075,
+      "path_loss_db": 147.391445,
+      "margin_db": -6.870845,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "target": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "distance_m": 1579.6429509810414,
+      "path_loss_db": 130.794518,
+      "margin_db": 9.726082,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "target": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "distance_m": 953.6156775386302,
+      "path_loss_db": 124.50372,
+      "margin_db": 16.01688,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "target": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "distance_m": 1287.6951188375356,
+      "path_loss_db": 115.190594,
+      "margin_db": 25.330006,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "target": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "distance_m": 549.3020401064163,
+      "path_loss_db": 115.317857,
+      "margin_db": 25.202743,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "target": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "distance_m": 697.4683602358913,
+      "path_loss_db": 117.309799,
+      "margin_db": 23.210801,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "target": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "distance_m": 1531.262757196221,
+      "path_loss_db": 142.515299,
+      "margin_db": -1.994699,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "target": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "distance_m": 942.9281224285195,
+      "path_loss_db": 122.081711,
+      "margin_db": 18.438889,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "target": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "distance_m": 1195.6772726843287,
+      "path_loss_db": 152.413044,
+      "margin_db": -11.892444,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "target": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "distance_m": 1476.5090887652134,
+      "path_loss_db": 125.109171,
+      "margin_db": 15.411429,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "target": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "distance_m": 470.0152870947645,
+      "path_loss_db": 103.372665,
+      "margin_db": 37.147935,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing",
+        "receiver_inside_building_no_indoor_model"
+      ]
+    },
+    {
+      "source": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "target": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "distance_m": 989.7039886416756,
+      "path_loss_db": 114.766715,
+      "margin_db": 25.753885,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "target": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "distance_m": 1618.6006452770916,
+      "path_loss_db": 127.584326,
+      "margin_db": 12.936273,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "target": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "distance_m": 1073.5130455394617,
+      "path_loss_db": 125.571431,
+      "margin_db": 14.949169,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "target": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "distance_m": 404.5785016628897,
+      "path_loss_db": 109.653996,
+      "margin_db": 30.866604,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "target": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "distance_m": 950.7453207048025,
+      "path_loss_db": 111.633375,
+      "margin_db": 28.887225,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "target": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "distance_m": 1234.706145906274,
+      "path_loss_db": 121.201564,
+      "margin_db": 19.319036,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "target": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "distance_m": 697.4683602358913,
+      "path_loss_db": 117.309799,
+      "margin_db": 23.210801,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "target": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "distance_m": 1514.0622790747238,
+      "path_loss_db": 143.859456,
+      "margin_db": -3.338856,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "target": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "distance_m": 451.44080699119894,
+      "path_loss_db": 102.899863,
+      "margin_db": 37.620736,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "target": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "distance_m": 1201.9458442249452,
+      "path_loss_db": 152.972572,
+      "margin_db": -12.451972,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "target": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "distance_m": 1075.4192925736618,
+      "path_loss_db": 124.411381,
+      "margin_db": 16.109219,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "target": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "distance_m": 324.4629767610056,
+      "path_loss_db": 99.0271,
+      "margin_db": 41.493499,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing",
+        "receiver_inside_building_no_indoor_model"
+      ]
+    },
+    {
+      "source": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "target": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "distance_m": 1232.0674995190923,
+      "path_loss_db": 114.672773,
+      "margin_db": 25.847827,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "target": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "distance_m": 1187.4491283064374,
+      "path_loss_db": 132.849937,
+      "margin_db": 7.670663,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "target": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "distance_m": 750.558213569801,
+      "path_loss_db": 120.55758,
+      "margin_db": 19.96302,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "target": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "distance_m": 340.4359015025667,
+      "path_loss_db": 100.441217,
+      "margin_db": 40.079383,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "target": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "distance_m": 712.3263114989646,
+      "path_loss_db": 112.350903,
+      "margin_db": 28.169697,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "target": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "distance_m": 1613.604069424229,
+      "path_loss_db": 119.467555,
+      "margin_db": 21.053045,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "target": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "distance_m": 1531.262757196221,
+      "path_loss_db": 142.515299,
+      "margin_db": -1.994699,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "target": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "distance_m": 1514.0622790747238,
+      "path_loss_db": 143.859456,
+      "margin_db": -3.338856,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "target": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "distance_m": 1146.961179063262,
+      "path_loss_db": 140.744803,
+      "margin_db": -0.224203,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "target": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "distance_m": 338.2873553824261,
+      "path_loss_db": 148.514543,
+      "margin_db": -7.993943,
+      "feasibility": "insufficient_link_margin",
+      "reasons": []
+    },
+    {
+      "source": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "target": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "distance_m": 844.2864581509357,
+      "path_loss_db": 119.245125,
+      "margin_db": 21.275474,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "target": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "distance_m": 1296.5007796967943,
+      "path_loss_db": 145.933519,
+      "margin_db": -5.412919,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing",
+        "receiver_inside_building_no_indoor_model"
+      ]
+    },
+    {
+      "source": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "target": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "distance_m": 649.7723511953188,
+      "path_loss_db": 107.434518,
+      "margin_db": 33.086082,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "target": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "distance_m": 927.078902422399,
+      "path_loss_db": 127.037053,
+      "margin_db": 13.483547,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "target": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "distance_m": 2261.650294538623,
+      "path_loss_db": 148.231092,
+      "margin_db": -7.710492,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "target": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "distance_m": 1612.130206465711,
+      "path_loss_db": 144.191205,
+      "margin_db": -3.670605,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "target": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "distance_m": 810.7801083288741,
+      "path_loss_db": 134.508687,
+      "margin_db": 6.011913,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "target": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "distance_m": 1395.4887162082343,
+      "path_loss_db": 125.538938,
+      "margin_db": 14.981662,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "target": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "distance_m": 942.9281224285195,
+      "path_loss_db": 122.081711,
+      "margin_db": 18.438889,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "target": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "distance_m": 451.44080699119894,
+      "path_loss_db": 102.899863,
+      "margin_db": 37.620736,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "target": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "distance_m": 1146.961179063262,
+      "path_loss_db": 140.744803,
+      "margin_db": -0.224203,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "target": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "distance_m": 876.5960009920808,
+      "path_loss_db": 162.427037,
+      "margin_db": -21.906437,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "target": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "distance_m": 624.7614950855906,
+      "path_loss_db": 125.298404,
+      "margin_db": 15.222196,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "target": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "distance_m": 474.8644267964508,
+      "path_loss_db": 125.532956,
+      "margin_db": 14.987644,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing",
+        "receiver_inside_building_no_indoor_model"
+      ]
+    },
+    {
+      "source": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "target": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "distance_m": 1041.1579034304036,
+      "path_loss_db": 117.056002,
+      "margin_db": 23.464597,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "target": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "distance_m": 742.1910308915877,
+      "path_loss_db": 128.156559,
+      "margin_db": 12.364041,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "target": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "distance_m": 1177.3086410507935,
+      "path_loss_db": 125.400185,
+      "margin_db": 15.120415,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "target": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "distance_m": 721.8422560240557,
+      "path_loss_db": 108.403584,
+      "margin_db": 32.117016,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "target": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "distance_m": 349.0834937781326,
+      "path_loss_db": 136.557343,
+      "margin_db": 3.963257,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "target": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "distance_m": 1318.8606875485214,
+      "path_loss_db": 152.269396,
+      "margin_db": -11.748796,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "target": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "distance_m": 1195.6772726843287,
+      "path_loss_db": 152.413044,
+      "margin_db": -11.892444,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "target": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "distance_m": 1201.9458442249452,
+      "path_loss_db": 152.972572,
+      "margin_db": -12.451972,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "target": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "distance_m": 338.2873553824261,
+      "path_loss_db": 148.514543,
+      "margin_db": -7.993943,
+      "feasibility": "insufficient_link_margin",
+      "reasons": []
+    },
+    {
+      "source": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "target": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "distance_m": 876.5960009920808,
+      "path_loss_db": 162.427037,
+      "margin_db": -21.906437,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "target": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "distance_m": 758.1057256735862,
+      "path_loss_db": 144.714089,
+      "margin_db": -4.193489,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "target": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "distance_m": 965.4446990196832,
+      "path_loss_db": 149.896969,
+      "margin_db": -9.376369,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing",
+        "receiver_inside_building_no_indoor_model"
+      ]
+    },
+    {
+      "source": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "target": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "distance_m": 407.1232438889393,
+      "path_loss_db": 142.270405,
+      "margin_db": -1.749805,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "target": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "distance_m": 881.596010898677,
+      "path_loss_db": 146.223143,
+      "margin_db": -5.702543,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "target": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "distance_m": 1942.751187255218,
+      "path_loss_db": 157.333399,
+      "margin_db": -16.812799,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "target": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "distance_m": 1278.1025442369769,
+      "path_loss_db": 153.893332,
+      "margin_db": -13.372732,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "target": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "distance_m": 527.6944936166235,
+      "path_loss_db": 127.026802,
+      "margin_db": 13.493798,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "target": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "distance_m": 1821.8788552900692,
+      "path_loss_db": 146.981405,
+      "margin_db": -6.460805,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "target": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "distance_m": 1476.5090887652134,
+      "path_loss_db": 125.109171,
+      "margin_db": 15.411429,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "target": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "distance_m": 1075.4192925736618,
+      "path_loss_db": 124.411381,
+      "margin_db": 16.109219,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "target": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "distance_m": 844.2864581509357,
+      "path_loss_db": 119.245125,
+      "margin_db": 21.275474,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "target": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "distance_m": 624.7614950855906,
+      "path_loss_db": 125.298404,
+      "margin_db": 15.222196,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "target": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "distance_m": 758.1057256735862,
+      "path_loss_db": 144.714089,
+      "margin_db": -4.193489,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "target": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "distance_m": 1045.4242971595656,
+      "path_loss_db": 129.300237,
+      "margin_db": 11.220363,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing",
+        "receiver_inside_building_no_indoor_model"
+      ]
+    },
+    {
+      "source": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "target": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "distance_m": 1119.8868928585978,
+      "path_loss_db": 123.135529,
+      "margin_db": 17.385071,
+      "feasibility": "uncertain_margin",
+      "reasons": []
+    },
+    {
+      "source": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "target": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "distance_m": 148.12842558587678,
+      "path_loss_db": 103.444016,
+      "margin_db": 37.076584,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "target": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "distance_m": 1778.5576008824503,
+      "path_loss_db": 129.066706,
+      "margin_db": 11.453894,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "target": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "distance_m": 1332.8322521218547,
+      "path_loss_db": 126.296698,
+      "margin_db": 14.223902,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "target": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "distance_m": 537.5213590825994,
+      "path_loss_db": 106.82666,
+      "margin_db": 33.69394,
+      "feasibility": "provisional_feasible",
+      "reasons": []
+    },
+    {
+      "source": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "target": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "distance_m": 960.0752314671283,
+      "path_loss_db": 113.664176,
+      "margin_db": 26.856424,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "target": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "distance_m": 470.0152870947645,
+      "path_loss_db": 103.372665,
+      "margin_db": 37.147935,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "target": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "distance_m": 324.4629767610056,
+      "path_loss_db": 99.0271,
+      "margin_db": 41.493499,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "target": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "distance_m": 1296.5007796967943,
+      "path_loss_db": 145.933519,
+      "margin_db": -5.412919,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "target": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "distance_m": 474.8644267964508,
+      "path_loss_db": 125.532956,
+      "margin_db": 14.987644,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "target": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "distance_m": 965.4446990196832,
+      "path_loss_db": 149.896969,
+      "margin_db": -9.376369,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "target": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "distance_m": 1045.4242971595656,
+      "path_loss_db": 129.300237,
+      "margin_db": 11.220363,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "target": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "distance_m": 929.8642236198278,
+      "path_loss_db": 111.372969,
+      "margin_db": 29.147631,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "target": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "distance_m": 1180.4958313121037,
+      "path_loss_db": 131.519722,
+      "margin_db": 9.000878,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "target": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "distance_m": 992.7942485996538,
+      "path_loss_db": 123.864105,
+      "margin_db": 16.656495,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "target": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "distance_m": 320.136148504908,
+      "path_loss_db": 118.881655,
+      "margin_db": 21.638945,
+      "feasibility": "provisional_feasible",
+      "reasons": []
+    },
+    {
+      "source": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "target": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "distance_m": 560.7654849747939,
+      "path_loss_db": 106.580304,
+      "margin_db": 33.940296,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "target": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "distance_m": 970.1249061720904,
+      "path_loss_db": 111.869988,
+      "margin_db": 28.650612,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "target": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "distance_m": 989.7039886416756,
+      "path_loss_db": 114.766715,
+      "margin_db": 25.753885,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "target": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "distance_m": 1232.0674995190923,
+      "path_loss_db": 114.672773,
+      "margin_db": 25.847827,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "target": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "distance_m": 649.7723511953188,
+      "path_loss_db": 107.434518,
+      "margin_db": 33.086082,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "target": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "distance_m": 1041.1579034304036,
+      "path_loss_db": 117.056002,
+      "margin_db": 23.464597,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "target": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "distance_m": 407.1232438889393,
+      "path_loss_db": 142.270405,
+      "margin_db": -1.749805,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "target": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "distance_m": 1119.8868928585978,
+      "path_loss_db": 123.135529,
+      "margin_db": 17.385071,
+      "feasibility": "uncertain_margin",
+      "reasons": []
+    },
+    {
+      "source": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "target": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "distance_m": 929.8642236198278,
+      "path_loss_db": 111.372969,
+      "margin_db": 29.147631,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing",
+        "receiver_inside_building_no_indoor_model"
+      ]
+    },
+    {
+      "source": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "target": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "distance_m": 1255.8268322874987,
+      "path_loss_db": 128.37969,
+      "margin_db": 12.14091,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "target": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "distance_m": 1914.9155165378943,
+      "path_loss_db": 131.127662,
+      "margin_db": 9.392938,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "target": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "distance_m": 1195.6871564359253,
+      "path_loss_db": 117.446394,
+      "margin_db": 23.074205,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "target": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "distance_m": 726.2492666010475,
+      "path_loss_db": 128.568028,
+      "margin_db": 11.952572,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "target": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "distance_m": 1969.9023092890075,
+      "path_loss_db": 147.391445,
+      "margin_db": -6.870845,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "target": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "distance_m": 1618.6006452770916,
+      "path_loss_db": 127.584326,
+      "margin_db": 12.936273,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "target": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "distance_m": 1187.4491283064374,
+      "path_loss_db": 132.849937,
+      "margin_db": 7.670663,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "target": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "distance_m": 927.078902422399,
+      "path_loss_db": 127.037053,
+      "margin_db": 13.483547,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "target": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "distance_m": 742.1910308915877,
+      "path_loss_db": 128.156559,
+      "margin_db": 12.364041,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "target": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "distance_m": 881.596010898677,
+      "path_loss_db": 146.223143,
+      "margin_db": -5.702543,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "target": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "distance_m": 148.12842558587678,
+      "path_loss_db": 103.444016,
+      "margin_db": 37.076584,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "target": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "distance_m": 1180.4958313121037,
+      "path_loss_db": 131.519722,
+      "margin_db": 9.000878,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing",
+        "receiver_inside_building_no_indoor_model"
+      ]
+    },
+    {
+      "source": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "target": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "distance_m": 1255.8268322874987,
+      "path_loss_db": 128.37969,
+      "margin_db": 12.14091,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "target": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "distance_m": 1868.9265965633888,
+      "path_loss_db": 135.425744,
+      "margin_db": 5.094856,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "target": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "distance_m": 1459.6771457345267,
+      "path_loss_db": 134.787122,
+      "margin_db": 5.733478,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "target": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "distance_m": 684.6263630541094,
+      "path_loss_db": 108.063643,
+      "margin_db": 32.456957,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "target": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "distance_m": 1579.6429509810414,
+      "path_loss_db": 130.794518,
+      "margin_db": 9.726082,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "target": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "distance_m": 1073.5130455394617,
+      "path_loss_db": 125.571431,
+      "margin_db": 14.949169,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "target": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "distance_m": 750.558213569801,
+      "path_loss_db": 120.55758,
+      "margin_db": 19.96302,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "target": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "distance_m": 2261.650294538623,
+      "path_loss_db": 148.231092,
+      "margin_db": -7.710492,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "target": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "distance_m": 1177.3086410507935,
+      "path_loss_db": 125.400185,
+      "margin_db": 15.120415,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "target": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "distance_m": 1942.751187255218,
+      "path_loss_db": 157.333399,
+      "margin_db": -16.812799,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "target": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "distance_m": 1778.5576008824503,
+      "path_loss_db": 129.066706,
+      "margin_db": 11.453894,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "target": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "distance_m": 992.7942485996538,
+      "path_loss_db": 123.864105,
+      "margin_db": 16.656495,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing",
+        "receiver_inside_building_no_indoor_model"
+      ]
+    },
+    {
+      "source": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "target": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "distance_m": 1914.9155165378943,
+      "path_loss_db": 131.127662,
+      "margin_db": 9.392938,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "target": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "distance_m": 1868.9265965633888,
+      "path_loss_db": 135.425744,
+      "margin_db": 5.094856,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "target": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "distance_m": 728.5076584093939,
+      "path_loss_db": 120.30172,
+      "margin_db": 20.21888,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "target": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "distance_m": 1462.8741647490856,
+      "path_loss_db": 123.777971,
+      "margin_db": 16.742629,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "target": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "distance_m": 953.6156775386302,
+      "path_loss_db": 124.50372,
+      "margin_db": 16.01688,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "target": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "distance_m": 404.5785016628897,
+      "path_loss_db": 109.653996,
+      "margin_db": 30.866604,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "target": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "distance_m": 340.4359015025667,
+      "path_loss_db": 100.441217,
+      "margin_db": 40.079383,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "target": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "distance_m": 1612.130206465711,
+      "path_loss_db": 144.191205,
+      "margin_db": -3.670605,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "target": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "distance_m": 721.8422560240557,
+      "path_loss_db": 108.403584,
+      "margin_db": 32.117016,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "target": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "distance_m": 1278.1025442369769,
+      "path_loss_db": 153.893332,
+      "margin_db": -13.372732,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "target": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "distance_m": 1332.8322521218547,
+      "path_loss_db": 126.296698,
+      "margin_db": 14.223902,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "target": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "distance_m": 320.136148504908,
+      "path_loss_db": 118.881655,
+      "margin_db": 21.638945,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "receiver_inside_building_no_indoor_model"
+      ]
+    },
+    {
+      "source": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "target": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "distance_m": 1195.6871564359253,
+      "path_loss_db": 117.446394,
+      "margin_db": 23.074205,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "target": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "distance_m": 1459.6771457345267,
+      "path_loss_db": 134.787122,
+      "margin_db": 5.733478,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "target": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "distance_m": 728.5076584093939,
+      "path_loss_db": 120.30172,
+      "margin_db": 20.21888,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "target": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "distance_m": 876.208670105303,
+      "path_loss_db": 110.676045,
+      "margin_db": 29.844555,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "target": "30f7fd71-3e92-5ba4-b997-e981204b93aa",
+      "distance_m": 1287.6951188375356,
+      "path_loss_db": 115.190594,
+      "margin_db": 25.330006,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "target": "3e967c2d-c702-5c81-8600-cfb7cf899ce7",
+      "distance_m": 950.7453207048025,
+      "path_loss_db": 111.633375,
+      "margin_db": 28.887225,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "target": "679f214f-f6b6-5fa9-92da-37e6f1e78829",
+      "distance_m": 712.3263114989646,
+      "path_loss_db": 112.350903,
+      "margin_db": 28.169697,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "target": "6aefb823-7f2d-5386-b67a-005bf04c19a5",
+      "distance_m": 810.7801083288741,
+      "path_loss_db": 134.508687,
+      "margin_db": 6.011913,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "target": "6dfbf549-644a-56cd-a945-1f47d3587a91",
+      "distance_m": 349.0834937781326,
+      "path_loss_db": 136.557343,
+      "margin_db": 3.963257,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "target": "721dfb69-5c87-59a6-bf55-be35d6cfd662",
+      "distance_m": 527.6944936166235,
+      "path_loss_db": 127.026802,
+      "margin_db": 13.493798,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "target": "73898a58-0131-561c-ab9a-ec50bda069a4",
+      "distance_m": 537.5213590825994,
+      "path_loss_db": 106.82666,
+      "margin_db": 33.69394,
+      "feasibility": "provisional_feasible",
+      "reasons": []
+    },
+    {
+      "source": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "target": "a2bdafb4-25c8-5c8c-b590-698a08c09460",
+      "distance_m": 560.7654849747939,
+      "path_loss_db": 106.580304,
+      "margin_db": 33.940296,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing",
+        "receiver_inside_building_no_indoor_model"
+      ]
+    },
+    {
+      "source": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "target": "b2b28dae-2737-54b9-9cef-93abcf8154ce",
+      "distance_m": 726.2492666010475,
+      "path_loss_db": 128.568028,
+      "margin_db": 11.952572,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "target": "c726edf0-ebb6-5866-aee0-b3a201ae624c",
+      "distance_m": 684.6263630541094,
+      "path_loss_db": 108.063643,
+      "margin_db": 32.456957,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "target": "d902ebd6-a444-5a6c-8b7b-b7d163841579",
+      "distance_m": 1462.8741647490856,
+      "path_loss_db": 123.777971,
+      "margin_db": 16.742629,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    },
+    {
+      "source": "e9fab6e7-f189-5dea-a8d5-48b2b6b43c0e",
+      "target": "df9ffe7c-ad28-55aa-a8d8-6c6984109afc",
+      "distance_m": 876.208670105303,
+      "path_loss_db": 110.676045,
+      "margin_db": 29.844555,
+      "feasibility": "uncertain_missing_geometry",
+      "reasons": [
+        "obstacle_height_or_ground_missing"
+      ]
+    }
+  ],
+  "field_validated": false,
+  "development_only": true,
+  "gnn_model": {
+    "bytes": 90663,
+    "sha256": "59a5abc91d96b518f79d97f764827b29e2c9d3fbb07d087a4f40c1ef7b5007f2"
+  },
+  "vertices": {
+    "bytes": 26896,
+    "sha256": "81a5a73dace7c693bc98d79edad69d3b1f32734bf6cfe851809cbb432280eb7a"
+  }
+}

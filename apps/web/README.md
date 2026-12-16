@@ -1,78 +1,94 @@
-# MeshNetwork frontend
+# MeshNetwork Web
 
-Vite + React + TypeScript, shadcn/ui (Radix), Lucide and Zustand.
-Minimal UI with Inter, light/dark/system appearance and selectable accent colors. Design decisions:
-[`../../DESIGN.md`](../../DESIGN.md).
+## Mesh-Pilot und private Rückspeicherung
 
-## Start
+Der lokale `#/client-mesh`-Ablauf beginnt mit **Neue Planung** und führt durch
+freien Polygon-Entwurf, optionale GeoJSON-/JSON-/CSV-Importe und Zielparameter.
+Gebäude zählen auf Nutzerannahme als Personen-Proxy; alternativ nach Grundfläche
+gewichtet. Nodes markieren Gebäude, ein Start berechnet den gesamten Vorschlag.
+Nicht quellenabgedeckte Gebiete bleiben ausdrücklich nicht berechenbar.
+Transparente Regeln leiten Aufgaben ab,
+das GNN rankt Standorte; es ist noch kein gelerntes Objective-/Resilienzmodell.
+CNN-Outdoorprofile werden wiederverwendet, Dachlinks bleiben analytisch-vorläufig.
+Details/Grenzen: [CLIENT_MESH.md](CLIENT_MESH.md).
+Ein expliziter Postgres-Speicherbutton ist für Funk- und Mesh-Client-Ergebnisse
+implementiert; er benötigt Anmeldung und die neue private RPC-Migration.
+Ergebnisse werden immer separat und `client_unverified` gespeichert.
 
-```bash
-cd apps/web
+## Browser-Funkmodell
+
+Der öffentliche Prototyp liegt unter `#/client-radio`. Er verwendet den
+unveränderten ONNX-Graphen (57.070 Bytes), ONNX Runtime Web **1.31.1 / WASM**
+und einen eigenen Web Worker. Kein Python-Server, keine GPU, kein Service-Key.
+Modell und Eingaben werden per SHA-256 geprüft. Die WASM-Datei ist zusätzlich
+rund 14,8 MB groß und wird erst beim Start geladen; nur das Modell ist winzig.
+
+Der vorbereitete Pilot ist **fest**: Berlin, 2×2 km, 40×40 Zellen à 50 m,
+Sender bei 13.246592° E / 52.508119° N, 50 m AGL, RX 1,5 m, 869,525 MHz und
+isotrope Antennen. Neue Positionen/Höhen brauchen neu erzeugte Profile. Er ist
+nicht mit einem ausgewählten Nutzerszenario oder dem nativen 15-m-Feldraster
+gleichzusetzen.
+
+Unter den strikten Geometrieprüfungen sind 93 Zellen auswertbar; 1.507 bleiben
+maskiert. Maskiert heißt **unbekannt/nicht auswertbar**, nicht bewiesener
+Nichtempfang. OOD-/Referenzmasken bleiben unabhängig. Kein Glätten über Lücken,
+keine Paketempfangswahrscheinlichkeit und keine Feldqualifikation.
+
+Budgetänderungen rechnen nur die Ableitung neu und verwenden dieselben CNN-
+Koeffizienten. Abbruch beendet den Worker; ein alter Lauf kann kein spätes
+Ergebnis veröffentlichen. Große Arrays bleiben außerhalb von Zustand und
+DevTools, der vorhandene Zustand-/Redux-Middleware-Store bleibt alleiniger Store.
+
+Ergebnisse sind lokale **Client-Modellvorhersagen**, nicht serverseitig bestätigte
+Radio-Cache-Artefakte. Modell-CSV enthält Quelle, Modell-/Profilhash und Budget.
+Keine automatische Supabase-Speicherung oder Vermischung mit echten Feldmessungen;
+die neue manuelle Rückspeicherung nutzt ausschließlich private Client-Läufe.
+Die bestehende Supabase-Feldtestfunktion bleibt unverändert.
+
+```sh
 npm ci
-cp .env.example .env.local
-# Set the URL and browser-safe Publishable Key in .env.local.
-npm run dev
-```
-
-Open `http://localhost:5173/MeshNetwork/`. GitHub Pages uses the same base path.
-Only `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` enter the browser.
-Never place an API secret, database password or CLI token in `VITE_*` variables.
-
-## First workflow
-
-- Sign in with an **application user** (not your Supabase dashboard account or DB password).
-- Registration requires confirming the email; production email delivery depends
-  on Supabase's SMTP configuration/limits.
-- Click “Beispielprojekt anlegen” once to create three private synthetic scenarios.
-- Open a scenario, inspect its sites/radio profile, and optionally export JSON.
-- A public `/#/demo` preview is separate from authenticated project data.
-- Sketches and example values are not OSM data or calculated radio predictions.
-
-The central Zustand store uses the `redux()` and `devtools()` middleware.
-Redux Toolkit provides reducer/async-command helpers only; there is no separate
-Redux store or React-Redux provider. Redux DevTools
-are enabled in all builds; auth summaries are sanitized, and passwords/access/
-refresh tokens never enter Redux actions or state. Supabase owns session storage.
-Logout/account changes clear private workspace data and ignore stale responses.
-
-Auth-only glyph artwork rotates slowly and is clearly visible outside the quiet
-form center. Scenario nodes reuse its palette as simple static squares, without
-satellites. The store-controlled pause button and reduced-motion preference stop auth motion.
-Animation never represents live packets or a computed radio connection.
-
-## Checks
-
-The floating navigation comes from shadcn `sidebar-04` with an avatar menu at
-the bottom. Open **Einstellungen** to preview and save appearance preferences.
-Supabase `user_preferences` is the canonical store; local preview alone is not
-persisted. Account changes discard old preference responses. Demo changes are
-preview-only and cannot be saved to the database.
-
-```bash
-npm run lint
-npm run format:check
-npm run test
-npm run test:e2e
 npm run build
+npm run test
+npx playwright install chromium
+npm run test:client
 ```
 
-For real login tests against an already running, migrated **local** Supabase:
+`predev`/`prebuild` kopieren ausschließlich die benötigten WASM-/MJS-Dateien aus
+dem gepinnten npm-Paket nach `public/client-radio/runtime/`; keine CDN-Abhängigkeit.
+Das vorbereitete Eingabepaket unter `public/client-radio/v1/` ist etwa 360 KB groß.
+Die Python-Paritätsreferenz liegt nur in `tests/fixtures/client-radio/` und wird
+**nicht** an den Browser ausgeliefert. Der Browser berechnet seine Koeffizienten
+selbst. Die Referenz wurde aus denselben label-freien Profilen mit dem gefrorenen
+CPU-Modell erzeugt, nicht aus einem erneut ausgewerteten geografischen Holdout.
 
-```bash
-E2E_SUPABASE_LOCAL=1 npm run test:e2e
-```
+Die Browser-Tests führen echte WASM-Inferenz aus, vergleichen alle 93 gültigen
+Zellen gegen Python und prüfen Masken, Downloadfreiheit bei Budgetwechsel,
+Abbruch und SHA-korrupte Eingaben. Mobile Chromium-Emulation ist kein Nachweis
+auf einem echten iPhone/Safari. Die native SwiftUI-Modellintegration steht aus.
 
-Settings open as a modal with an internal sidebar, not a separate page. Mode and
-complete color-scheme selections autosave to Supabase for authenticated users;
-guest selections persist locally in the browser and survive reload. Account
-preferences always take precedence over guest settings. Existing `accent_color`
-identifiers remain database-compatible.
+Aktueller Stand: **nur lokal, nicht veröffentlicht** (Nutzerentscheidung).
+167 Web-Unit-Tests sowie je vier Browser-Prüfungen mit Entwicklungsserver und
+Produktions-Build bestanden. Die maximale beobachtete Verlust-Abweichung zu
+Python betrug rund `0.00000763 dB`. Das ist eine numerische Paritätsprüfung,
+keine erneute Modellwahl oder geografische/physikalische Qualifikation.
+Evidenz: `.build/client-radio-report.json` im Repository-Stamm.
 
-Scenario planning includes a lazily loaded Mapbox Standard 3D viewer when
-`VITE_MAPBOX_PUBLIC_TOKEN` contains a public `pk.` token. Without it, the same
-static-square site selection remains available as an offline schematic. Mapbox
-is viewer-only; analytical OSM/building data remains a separate future dataset.
+Lokaler Aufruf auf dem Entwicklungs-Mac:
+`http://127.0.0.1:5187/MeshNetwork/#/client-radio`.
+Dieser Loopback-Link ist nicht direkt vom iPhone erreichbar. Für Tests dort
+muss der lokale Dienst bewusst über LAN/Tailscale zugänglich gemacht werden;
+Router-Ports oder öffentliches Hosting wurden nicht eingerichtet.
 
-These tests create and remove temporary local users only, never cloud users.
-CI verifies desktop/mobile navigation and real login/scenario persistence. The
-main release builds this app and publishes documentation alongside it at `/docs/`.
+## Quellen und Lizenzen
+
+- Modellgraph und Metadaten sind die eingefrorene experimentelle MeshNetwork-
+  Baseline; kein neues Training oder Gewichtsumbau für den Browser.
+- ONNX Runtime Web: MIT, Copyright Microsoft Corporation; Lizenztext siehe
+  `public/client-radio/NOTICE.txt` und das offizielle Projekt.
+- OSM: © OpenStreetMap contributors, ODbL 1.0; die OSM-abgeleiteten Pilotdaten
+  stehen unter ODbL 1.0. https://www.openstreetmap.org/copyright
+- Berlin DGM1: Geoportal Berlin, Datenlizenz Deutschland – Zero 2.0 laut
+  ursprünglichem Quell-Descriptor; https://gdi.berlin.de/data/dgm1/atom/0.atom
+  und https://www.govdata.de/dl-de/zero-2-0
+- Das Paket enthält weder private Projekte noch rohe Lehrer-/Trainings-/Holdout-
+  Labels. Die Vollstadt-Building-Datei und die rohe DGM-ZIP werden nicht ausgeliefert.
