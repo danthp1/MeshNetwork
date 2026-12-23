@@ -117,6 +117,6 @@ jobs:
       - name: Check documentation search, themes and Pages paths
         run: uv run --locked --group docs python scripts/check_docs.py
       - name: Upload tested Pages artifact
-        uses: actions/upload-pages-artifact@v5.0.0
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: site
